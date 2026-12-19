@@ -168,7 +168,8 @@ button.bay span{width:30px;height:30px;border-radius:50%;background:radial-gradi
 .isl.cur svg{filter:drop-shadow(0 0 10px rgba(255,240,150,.9))}
 .isl .chest{position:absolute;right:16px;top:16px;width:30px;height:26px}
 .wave{position:absolute;pointer-events:none;opacity:.35}
-#mapIn .mscene{position:absolute;left:0;display:block;content-visibility:auto}
+#mapIn .mscene{position:absolute;left:0;display:block}
+#mapIn .mscene svg{display:block}
 #mapIn>svg.route{z-index:1}
 .plq{position:absolute;z-index:2;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:0;padding:4px;cursor:pointer;display:grid;place-items:center;
   --f1:#ffffff;--f2:#c9d1d8;--f3:#7f8a94;--tx:#2a3442;--ring:conic-gradient(from 210deg,#fdfdfd,#8e979f,#e9edf0,#6f7880,#fdfdfd,#a5aeb5,#fdfdfd);
@@ -269,6 +270,7 @@ button.bay span{width:30px;height:30px;border-radius:50%;background:radial-gradi
 
 /* ===== Glas-Look: Knöpfe, Fenster, Leisten ===== */
 :root{--gsh:0 6px 18px rgba(10,25,45,.28)}
+.mapside button{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .ib,.coinpill,#tools button,.mapside button{background:linear-gradient(rgba(255,255,255,.9),rgba(232,239,246,.74));-webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(20,40,70,.06),var(--gsh);transition:transform .12s ease}
 .ib:active,.coinpill:active,#tools button:active,.mapside button:active{transform:scale(.95)}
 .ib{width:44px;height:44px;border-radius:15px}
@@ -757,6 +759,7 @@ function load(n,from,kind='lvl',ev=0){
   const ok=kind==='lvl'&&!!from&&from.v===BP.LVER&&BP.valid(from.st,L);
   G={n,kind,ev,isl,st:ok?BP.clone(from.st):BP.fresh(L),hist:ok&&Array.isArray(from.hist)?from.hist.filter(s=>BP.valid(s,L)):[],helps:ok?from.helps|0:0,over:false,auto:false,hk:null,hid:-1,cs:30,mode:null,tAcc:0,tRun:performance.now()};
   if(kind==='lvl')save.last=n;
+  if(save.view){save.view=null;store()}
   ['ovWin','ovLose','ovMenu','ovShop','ovSet','ovInfo','ovMap','ovChest','ovLeave','ovDaily','ovStats','ovEvent','ovChal','ovRestart'].forEach(id=>$(id).hidden=true);coachOff();
   if(kind==='event'){$('title').textContent=`Event ${ev+1}/7`;$('isln').textContent=isl.name}
   else if(kind==='chal'){$('title').textContent='Challenge';tick()}
@@ -1435,19 +1438,20 @@ let mapKey='';
 // Karte sofort öffnen, aufwendiges Zeichnen kurz danach (und nur, wenn sich etwas geändert hat)
 function map(){
   ['ovWin','ovLose','ovMenu','ovShop','ovSet','ovInfo','ovLeave'].forEach(id=>$(id).hidden=true);updDot();
-  {const m=$('ovMap'),was=m.hidden;m.hidden=false;if(was&&!RM)m.animate([{opacity:0,transform:'scale(1.06)'},{opacity:1,transform:'none'}],{duration:340,easing:'cubic-bezier(.2,.8,.2,1)'})}
+  $('ovMap').hidden=false;save.view='map';store();
   const key=[save.unlocked,JSON.stringify(save.stars),JSON.stringify(save.chests),JSON.stringify(save.deco),G&&G.kind==='lvl'&&G.n,$('mapScroll').clientWidth].join('|');
   if(key===mapKey){scrollMap();return}
   $('mapIn').innerHTML='<p class="mapload">Karte wird geladen …</p>';
   setTimeout(()=>{buildMap();mapKey=key},30);
 }
-function scrollMap(){const c=$('mapIn').querySelector('.plq.cur'),sc=$('mapScroll');if(c)requestAnimationFrame(()=>{sc.scrollTop=Math.max(0,parseFloat(c.style.top)-sc.clientHeight/2)})}
+function scrollMap(){const c=$('mapIn').querySelector('.plq.cur'),sc=$('mapScroll');if(c)sc.scrollTop=Math.max(0,parseFloat(c.style.top)-sc.clientHeight/2);mapVis()}
 function buildMap(){
   const sc=$('mapScroll'),Wd=Math.min(520,sc.clientWidth||innerWidth),box=$('mapIn'),gap=80;
-  let y=24,scenes='',ui='',ferry='',tot=0,curY=null,prev=null;const boats=[];
+  let y=24,scenes='',ui='',ferry='',tot=0,curY=null,prev=null;const boats=[];MSC=[];
   W.ISLANDS.forEach((isl,k)=>{
     const locked=isl.first>save.unlocked,S=W.scene(isl,Wd,locked,save.deco[isl.i]||[]),{st,done,max}=islStats(isl),ch=save.chests[isl.i]|0;tot+=st;
-    scenes+=`<svg class="mscene" style="top:${y}px" width="${Wd}" height="${S.h}" viewBox="0 0 ${Wd} ${S.h}" aria-hidden="true">${S.svg}</svg>`;
+    MSC.push({y,h:S.h,svg:`<svg width="${Wd}" height="${S.h}" viewBox="0 0 ${Wd} ${S.h}">${S.svg}</svg>`,on:false});
+    scenes+=`<div class="mscene" data-k="${k}" style="top:${y}px;width:${Wd}px;height:${S.h}px" aria-hidden="true"></div>`;
     ui+=`<button class="islname" data-i="${k}" style="left:${S.first.x}px;top:${y+S.first.y-70}px">${isl.name}<small>${locked?'gesperrt':`${done}/${isl.size} · ★ ${st}/${max}`}</small></button>`;
     S.nodes.forEach(nd=>{const n=nd.n,sn=save.stars[n]|0,lock=n>save.unlocked,cur=G&&G.kind==='lvl'&&n===G.n,t=BP.tierOf(n);
       ui+=`<button class="plq t${t}${sn?' done':''}${lock?' lock':''}${cur?' cur':''}" data-n="${n}" style="left:${nd.x}px;top:${y+nd.y}px" aria-label="Level ${n}, ${['normal','schwierig','super schwierig'][t]}${sn?`, ${sn} Sterne`:''}${lock?', gesperrt':''}">`+
@@ -1471,8 +1475,18 @@ function buildMap(){
       `<rect x="-15" y="-3.6" width="6" height="3.2" rx="1" fill="#c0392b"/><rect x="-7" y="-3.6" width="6" height="3.2" rx="1" fill="#2f6fd6"/><rect x="1" y="-3.6" width="6" height="3.2" rx="1" fill="#e9ecef"/><rect x="-15" y=".6" width="6" height="3.2" rx="1" fill="#f6c90e"/><rect x="-7" y=".6" width="6" height="3.2" rx="1" fill="#2c3e50"/>`+
       `<rect x="11" y="-4" width="6" height="8" rx="1.5" fill="#e9edf0"/><rect x="15" y="-3" width="1.6" height="6" fill="#26374c"/></g>`).join('')+`</svg>`+ui;
   $('mapStars').innerHTML=`★ ${tot}/${N*3}`;
-  if(curY!=null)requestAnimationFrame(()=>{sc.scrollTop=Math.max(0,curY-sc.clientHeight/2)});
+  if(curY!=null)sc.scrollTop=Math.max(0,curY-sc.clientHeight/2);
+  mapVis();
 }
+// Nur Inseln in Sichtweite zeichnen: spart auf dem iPhone viel Speicher
+let MSC=[],mvT=0;
+function mapVis(){
+  const sc=$('mapScroll'),a=sc.scrollTop-sc.clientHeight*.75,b=sc.scrollTop+sc.clientHeight*1.75,els=$('mapIn').querySelectorAll('.mscene');
+  MSC.forEach((m,k)=>{const vis=m.y+m.h>a&&m.y<b,el=els[k];if(!el)return;
+    if(vis&&!m.on){el.innerHTML=m.svg;m.on=true}
+    else if(!vis&&m.on&&(m.y+m.h<a-sc.clientHeight||m.y>b+sc.clientHeight)){el.innerHTML='';m.on=false}});
+}
+$('mapScroll').addEventListener('scroll',()=>{if(!mvT)mvT=requestAnimationFrame(()=>{mvT=0;mapVis()})},{passive:true});
 function islandPanel(i){
   const isl=W.ISLANDS[i],{st,done,max}=islStats(isl),ch=save.chests[i]|0,s=save.stars;
   $('islT').textContent=isl.name;
@@ -1574,10 +1588,6 @@ $('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b
 function zoomInto(el,go){
   const m=$('ovMap'),r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;go();
   if(RM)return;
-  const keep=[...document.querySelectorAll('.ov:not([hidden])')];
-  m.hidden=false;m.style.transformOrigin=`${x}px ${y}px`;
-  const a=m.animate([{transform:'none',opacity:1},{transform:'scale(2.6)',opacity:0}],{duration:380,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'});
-  a.onfinish=()=>{m.hidden=true;a.cancel();m.style.transformOrigin=''};
   $('app').animate([{transform:'scale(.94)',filter:'blur(3px)'},{transform:'none',filter:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'});
 }
 $('mapIn').addEventListener('click',e=>{const nd=e.target.closest('.plq'),il=e.target.closest('.islname,.mchest');
@@ -1604,7 +1614,7 @@ $('dClaim').addEventListener('click',claimDaily);
 $('dChest').addEventListener('click',openDailyChest);
 $('dClose').addEventListener('click',()=>$('ovDaily').hidden=true);
 $('stClose').addEventListener('click',()=>$('ovStats').hidden=true);
-$('mapX').addEventListener('click',()=>{$('ovMap').hidden=true;if(G&&BP.won(G.st,L))$('ovWin').hidden=false});
+$('mapX').addEventListener('click',()=>{$('ovMap').hidden=true;save.view=null;store();if(G&&BP.won(G.st,L))$('ovWin').hidden=false});
 $('chestOk').addEventListener('click',showChest);
 $('menu').addEventListener('click',()=>{if(G&&!G.over&&G.hist.length)$('ovLeave').hidden=false;else map()});
 $('leaveYes').addEventListener('click',()=>{$('ovLeave').hidden=true;finishAnim();clearMode();persist();map()});
@@ -1662,9 +1672,11 @@ function start(){
   setTimeout(()=>checkAch(true),2500);
   setTimeout(showChest,600);
   const tryDaily=()=>{updDot();if(!dailyState().canClaim)return;if(!save.tut||(G&&G.tut))return setTimeout(tryDaily,1500);if(!$('ovChest').hidden||!$('ovInfo').hidden||!$('coach').hidden)return setTimeout(tryDaily,700);openDaily()};setTimeout(tryDaily,900);
-  const c=save.cur;
+  const c=save.cur,view=save.view;
   if(c&&c.n>=1&&c.n<=save.unlocked)load(c.n,c);
   else load(Math.min(Math.max(save.last|0||1,1),save.unlocked));
+  // War vor dem Neuladen die Karte offen, wieder dort weitermachen
+  if(view==='map')map();
 }
 window.claude?.hot?.snapshot(()=>({n:G?G.n:1}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start();
