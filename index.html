@@ -47,6 +47,11 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 #stop{margin:0 10px;border-radius:18px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.35);position:relative;z-index:1;background:#cfc8b8}
 #snake{height:var(--sh,146px);background:repeating-linear-gradient(90deg,transparent 0 31px,rgba(0,0,0,.07) 31px 32px),repeating-linear-gradient(transparent 0 31px,rgba(0,0,0,.07) 31px 32px),linear-gradient(#d8d2c4,#c9c1b0);border-top:6px solid #4a6b55;box-shadow:inset 0 6px 8px -4px rgba(0,0,0,.35)}
 #qc{position:absolute;left:0;top:0;pointer-events:none;z-index:2}
+#swb{position:absolute;z-index:4;width:44px;height:44px;border-radius:12px;border:2px solid #fff;background:linear-gradient(#ffb238,#e07a00);box-shadow:0 3px 8px rgba(0,0,0,.45);cursor:pointer;display:grid;place-items:center;padding:0}
+#swb svg{width:24px;height:24px;transition:transform .2s}
+#swb[data-a="1"] svg{transform:scaleX(-1)}
+#swb span{position:absolute;bottom:-15px;font-size:10px;font-weight:800;color:#fff;text-shadow:0 1px 2px #000}
+#swb.hint{animation:hint .7s ease-in-out infinite}
 .sign{position:absolute;left:6px;width:28px;height:45px;z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
 #qn{position:absolute;right:8px;top:12px;font-weight:700;font-size:14px;background:var(--ink);color:#fff;border-radius:999px;padding:2px 10px;z-index:3}
 #bays{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:5px;padding:6px 8px 0;
@@ -62,7 +67,8 @@ button.bay span{width:30px;height:30px;border-radius:50%;background:radial-gradi
 #intro{margin:8px 16px 0;font-size:14px;text-align:center;background:rgba(255,255,255,.88);box-shadow:0 3px 8px rgba(0,0,0,.25);border-radius:12px;padding:6px 10px}
 #lotwrap{position:relative;flex:1;min-height:0;overflow:hidden;
   background:radial-gradient(60px 60px at 8% 12%,rgba(30,60,20,.55),transparent 70%),radial-gradient(70px 70px at 94% 80%,rgba(30,60,20,.5),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .35 0 0 0 0 .1 0 0 0 .45 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),#5f7a43}
-#grid{position:absolute}
+#grid{position:absolute;z-index:1}
+#bgd{position:absolute;left:0;top:0;pointer-events:none}
 #ground{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 .bus{position:absolute;padding:0;border:0;background:none;cursor:pointer}
 .bus[hidden]{display:none}
@@ -185,11 +191,32 @@ button.bay span{width:30px;height:30px;border-radius:50%;background:radial-gradi
 #mapIn .node.lock{background:radial-gradient(circle at 35% 30%,#b9c0c7,#7d868f);color:#4b545c;border-color:#c8ced4}
 #mapIn .node.cur{box-shadow:0 0 0 4px rgba(255,255,255,.5),0 0 18px 6px rgba(255,236,140,.9);animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.1)}}
+.mapload{color:#fff;text-align:center;padding:60px 0;font-weight:700}
 .islname{position:absolute;z-index:2;transform:translateX(-50%);border:0;background:rgba(10,30,50,.72);color:#fff;border-radius:12px;padding:5px 12px;font:800 15px Rubik,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.35)}
 .islname small{display:block;font-size:11px;font-weight:600;opacity:.9}
 .mchest{position:absolute;z-index:2;width:44px;height:36px;margin:-18px 0 0 -22px;border:0;background:none;padding:0;cursor:pointer}
 .mchest svg{width:44px;height:36px}
 .mchest span{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font:800 13px Rubik,sans-serif;color:#fff;text-shadow:0 1px 2px #000}
+/* Kartenknöpfe rechts */
+.mapwrap{position:relative}
+.mapside{position:absolute;right:10px;top:calc(env(safe-area-inset-top) + 84px);display:flex;flex-direction:column;gap:10px;z-index:3}
+.mapside button{position:relative;width:58px;height:58px;border:0;border-radius:16px;background:linear-gradient(#fdfdfd,#d9e0e7);box-shadow:inset 0 1px 0 #fff,0 4px 10px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;color:#2a3442;font:600 10px Rubik,sans-serif}
+.mapside svg{width:26px;height:26px}
+.mapside .dot{position:absolute;top:-4px;right:-4px;width:16px;height:16px;border-radius:50%;background:#e03131;border:2px solid #fff;animation:pulse 1.2s ease-in-out infinite}
+.mapside .dot[hidden]{display:none}
+/* Tägliche Belohnung und Statistik */
+#dCal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+#dCal div{border-radius:12px;background:#eef1f4;padding:6px 2px;font-size:11px;font-weight:700;color:#56657a;display:flex;flex-direction:column;align-items:center;gap:2px}
+#dCal div b{font-size:15px;color:#2a3442;display:flex;align-items:center;gap:2px}
+#dCal div.got{background:#d3f0dc;color:#2b8a3e}
+#dCal div.now{background:#fff1c7;box-shadow:inset 0 0 0 2px #e0a210;color:#8a5a00}
+#dCal .gift{width:18px;height:18px}
+#dCal div.big{grid-column:span 2;background:#f4e4ff}
+.dchest{border-top:1px solid #e3e9ef;margin-top:12px;padding-top:10px}
+.dbar{height:12px;border-radius:99px;background:#e3e9ef;overflow:hidden;margin:6px 0}
+.dbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd43b,#f08c00);border-radius:99px;transition:width .4s}
+#stList{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;text-align:left;margin:8px 0 16px}
+#stList b{text-align:right}
 /* Inselansicht und Truhe */
 .tiers{display:flex;justify-content:center;gap:8px;margin:0 0 12px;flex-wrap:wrap}
 .tiers span{font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;background:#eef1f4;color:#56657a}
@@ -206,7 +233,7 @@ button.bay span{width:30px;height:30px;border-radius:50%;background:radial-gradi
 <body>
 <div id="app">
   <header>
-    <button class="ib" id="menu" aria-label="Levelauswahl"><svg viewBox="0 0 24 24" fill="#23324a"><rect x="3" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2"/></svg></button>
+    <button class="ib" id="menu" aria-label="Zurück zur Inselkarte"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button class="ib" id="setb" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     <div class="htitle"><h1 id="title">Level 1</h1><div id="stars" role="img"></div><div class="isln" id="isln"></div></div>
     <button class="coinpill" id="coins" aria-label="Münzen und Boni"><svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="url(#coing)"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#c88d12" stroke-width="1.4"/></svg><span id="cn">0</span></button>
@@ -231,9 +258,10 @@ button.bay span{width:30px;height:30px;border-radius:50%;background:radial-gradi
     <span id="qn" aria-label="Wartende Fahrgäste">0</span>
     <div id="bays"></div>
     <canvas id="qc" aria-hidden="true"></canvas>
+    <button id="swb" hidden data-a="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M9 7l-5 5 5 5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Weiche</span></button>
   </section>
   <p id="intro">Tippe einen Bus an: Er fährt in Pfeilrichtung los, wenn der Weg frei ist. Fahrgäste steigen nur in Busse ihrer Farbe. Die Zahl auf dem Dach zeigt die Plätze.</p>
-  <div id="lotwrap"><div id="modebar" hidden><span id="modet"></span><button id="modeX">Abbrechen</button></div><div id="grid"><svg id="ground" aria-hidden="true"></svg><svg id="feat" aria-hidden="true"></svg></div></div>
+  <div id="lotwrap"><svg id="bgd" aria-hidden="true"></svg><div id="modebar" hidden><span id="modet"></span><button id="modeX">Abbrechen</button></div><div id="grid"><svg id="ground" aria-hidden="true"></svg><svg id="feat" aria-hidden="true"></svg></div></div>
   <nav id="tools" aria-label="Werkzeuge">
     <button id="undo"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Zurück<i class="price" id="pu"></i></button>
     <button id="hintb"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="#fff6c9"/></svg>Hinweis<i class="price" id="ph"></i></button>
@@ -248,10 +276,19 @@ button.bay span{width:30px;height:30px;border-radius:50%;background:radial-gradi
 <div id="toast" role="status"></div>
 <div class="ov" id="ovWin" hidden><div class="card"><div id="winStars"></div><h2 id="winT">Geschafft!</h2><p id="winP"></p><p class="reward" id="winC"></p><button class="btn" id="next">Nächstes Level</button><button class="btn alt" id="replay">Nochmal</button><button class="btn alt" id="winMenu">Levelauswahl</button></div></div>
 <div class="ov" id="ovLose" hidden><div class="card"><h2>Stau an der Haltestelle</h2><p>Alle Buchten sind belegt und kein Bus passt zum nächsten Fahrgast.</p><button class="btn" id="lundo">Zug zurücknehmen</button><button class="btn" id="lbonus">Bonus einsetzen</button><button class="btn alt" id="retry">Neu starten</button></div></div>
-<div class="ov map" id="ovMap" hidden><div class="mapwrap"><div class="maphead"><h2>Inselkarte</h2><span id="mapStars"></span><button class="ib" id="mapX" aria-label="Karte schließen"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="mapScroll"><div id="mapIn"></div></div></div></div>
+<div class="ov map" id="ovMap" hidden><div class="mapwrap"><div class="maphead"><h2>Inselkarte</h2><span id="mapStars"></span><button class="ib" id="mapX" aria-label="Karte schließen"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="mapScroll"><div id="mapIn"></div></div>
+  <nav class="mapside" aria-label="Menü">
+    <button id="mDaily" aria-label="Tägliche Belohnung"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2" fill="#ffe27a"/><path d="M12 8v13M3 13h18"/><path d="M12 8c-2-4-6-4-6-1.5S10 8 12 8zm0 0c2-4 6-4 6-1.5S14 8 12 8z"/></svg><span>Täglich</span><i class="dot" id="mDot" hidden></i></button>
+    <button id="mShop" aria-label="Shop und Boni"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.5 11h-13z" fill="#ffd2e3"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/></svg><span>Shop</span></button>
+    <button id="mStats" aria-label="Statistik"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-6"/></svg><span>Statistik</span></button>
+    <button id="mSet" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Optionen</span></button>
+  </nav></div></div>
 <div class="ov" id="ovMenu" hidden><div class="card"><h2 id="islT">Insel</h2><p id="lvsum"></p><div class="tiers" id="tiers"></div><div id="lv"></div><button class="btn alt" id="close">Zur Karte</button></div></div>
 <div class="ov" id="ovChest" hidden style="z-index:5"><div class="card"><h2 id="chestT">Insel abgeschlossen!</h2><p id="chestP"></p><svg id="chestArt" viewBox="0 0 150 120"></svg><ul id="chestList"></ul><button class="btn" id="chestOk">Einsammeln</button></div></div>
 <div class="ov" id="ovShop" hidden><div class="card shop"><h2>Boni</h2><p class="bal"><span id="scoin"></span><b id="sc">0</b> Münzen</p><div id="shopl"></div><p class="note">Ein eingesetzter Bonus zählt als Hilfe und kann einen Stern kosten. Münzen gibt es für jeden Sieg: 10 pro Stern, bei Wiederholung ein Drittel.</p><button class="btn alt" id="shopClose">Schließen</button></div></div>
+<div class="ov" id="ovLeave" hidden><div class="card"><h2>Level verlassen?</h2><p>Dein Spielstand wird gespeichert. Du kannst später genau hier weitermachen.</p><button class="btn" id="leaveYes">Zur Inselkarte</button><button class="btn alt" id="leaveNo">Weiterspielen</button></div></div>
+<div class="ov" id="ovDaily" hidden><div class="card daily"><h2>Tägliche Belohnung</h2><p id="dSub"></p><div id="dCal"></div><button class="btn" id="dClaim">Abholen</button><div class="dchest"><b>Tagestruhe</b><div class="dbar"><i id="dBar"></i></div><p id="dTxt"></p><button class="btn alt" id="dChest">Truhe öffnen</button></div><button class="btn alt" id="dClose">Schließen</button></div></div>
+<div class="ov" id="ovStats" hidden><div class="card stats"><h2>Statistik</h2><div id="stList"></div><button class="btn alt" id="stClose">Schließen</button></div></div>
 <div class="ov" id="ovInfo" hidden><div class="card info"><div id="infoB"></div><button class="btn" id="infoOk">Verstanden</button></div></div>
 <div class="ov" id="ovSet" hidden><div class="card set"><h2>Einstellungen</h2>
   <label class="srow" for="sMusic">Musik<input type="checkbox" class="tg" id="sMusic"></label>
@@ -277,7 +314,7 @@ const $=id=>document.getElementById(id);
 // ---------- Gespeicherte Daten ----------
 let save={unlocked:1,done:[],last:1,stars:{},cur:null,points:{},coins:0,inv:{},coinsInit:false,settings:{}};
 try{Object.assign(save,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-for(const k of['stars','points','inv','settings','chests'])if(!save[k]||typeof save[k]!=='object')save[k]={};
+for(const k of['stars','points','inv','settings','chests','stat'])if(!save[k]||typeof save[k]!=='object')save[k]={};
 if(!Array.isArray(save.done))save.done=[];
 save.unlocked=Math.min(N,Math.max(save.unlocked|0||1,...save.done.map(n=>n+1)));
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
@@ -362,34 +399,80 @@ function busSVG(L,dir,ci,cap,filled,type=0,hidden=false,label){
 }
 const busOf=(b,cap,filled)=>busSVG(b.len,cap?'u':b.dir,b.color,cap,filled,b.type,!cap&&b.hidden&&!b.shown,b.cap);
 
-// ---------- Warteschlange als Schlangenlinie (Canvas) ----------
-const QV={walk:['#ebe5d6','#f7f3ea'],qs:0,qt:0,q:[],walkers:[],segs:[],total:0,sp:19,W:0,H:0,run:0,last:0,front:{x:0,y:0},path:null};
-function buildSnake(){
+// ---------- Warteschlange (Canvas): Wegform je Level, ein oder zwei Wege ----------
+const QV={walk:['#ebe5d6','#f7f3ea'],lanes:[],sp:19,W:0,H:0,run:0,last:0,front:{x:0,y:0},mode:null,gate:null,v:null};
+// Ecken einer Linie abrunden und dicht abtasten
+function roundPoly(pts,r){
+  const out=[];const push=(x,y)=>out.push({x,y});
+  push(pts[0].x,pts[0].y);
+  for(let i=1;i<pts.length-1;i++){const a=pts[i-1],b=pts[i],c=pts[i+1];
+    const l1=Math.hypot(b.x-a.x,b.y-a.y),l2=Math.hypot(c.x-b.x,c.y-b.y),rr=Math.min(r,l1/2,l2/2);
+    const p1={x:b.x+(a.x-b.x)*rr/l1,y:b.y+(a.y-b.y)*rr/l1},p2={x:b.x+(c.x-b.x)*rr/l2,y:b.y+(c.y-b.y)*rr/l2};
+    push(p1.x,p1.y);for(let t=1;t<=8;t++){const u=t/8,v=1-u;push(v*v*p1.x+2*v*u*b.x+u*u*p2.x,v*v*p1.y+2*v*u*b.y+u*u*p2.y)}}
+  const z=pts[pts.length-1];push(z.x,z.y);
+  // dicht abtasten
+  const d=[out[0]];for(let i=1;i<out.length;i++){const a=out[i-1],b=out[i],l=Math.hypot(b.x-a.x,b.y-a.y),n=Math.max(1,Math.ceil(l/3));for(let k=1;k<=n;k++)d.push({x:a.x+(b.x-a.x)*k/n,y:a.y+(b.y-a.y)*k/n})}
+  const cum=[0];for(let i=1;i<d.length;i++)cum.push(cum[i-1]+Math.hypot(d[i].x-d[i-1].x,d[i].y-d[i-1].y));
+  return {pts:d,cum,total:cum[cum.length-1]};
+}
+// Serpentine von der Front weg: rows Reihen zwischen x0 und x1
+function serp(F,x0,x1,top,bot,rows,firstDir){
+  const g=(bot-top)/(rows-1),P=[{x:F.x,y:F.y}];let dir=firstDir,y=bot;
+  P.push({x:dir>0?x1:x0,y});
+  for(let r=1;r<rows;r++){y=bot-g*r;P.push({x:dir>0?x1:x0,y});dir=-dir;P.push({x:dir>0?x1+40:x0-40,y})}
+  P[P.length-1].x=dir>0?QV.W+40:-40;return P;
+}
+function buildPaths(){
   const st=$('stop'),c=$('qc'),dpr=devicePixelRatio||1,W=st.clientWidth,H=st.clientHeight,sh=$('snake').offsetHeight;
   QV.W=W;QV.H=H;c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';c.style.height=H+'px';
-  const m=14,top=7+m+16,bot=sh-12,rows=3,gap=(bot-top)/(rows-1),r=gap/2,x0=m+r,x1=W-m-r,fx=m+30,segs=[];
-  let y=bot,dir=1;
-  segs.push({t:'l',x0:fx,y0:y,x1:x1,y1:y});
-  for(let i=1;i<rows;i++){
-    const ny=y-gap,cx=dir>0?x1:x0,cy=y-r;
-    segs.push(dir>0?{t:'a',cx,cy,r,a0:Math.PI/2,a1:-Math.PI/2}:{t:'a',cx,cy,r,a0:Math.PI/2,a1:3*Math.PI/2});
-    segs.push({t:'l',x0:dir>0?x1:x0,y0:ny,x1:dir>0?x0:(i===rows-1?W+40:x1),y1:ny});
-    y=ny;dir=-dir;
+  const m=16,top=7+30,bot=sh-14,two=!!L.lanes,sh0=L.shape||0;QV.mode=L.lanes?L.lanes.mode:null;
+  let polys=[];
+  if(!two){
+    const F={x:m+30,y:bot};QV.front=F;
+    if(sh0===0)polys=[serp(F,m+12,W-m-12,top,bot,3,1)];
+    else if(sh0===1)polys=[serp(F,m+12,W-m-12,top+14,bot,2,1)];
+    else if(sh0===2)polys=[serp(F,m+12,W-m-12,top-8,bot,4,1)];
+    else if(sh0===3){const P=[{x:F.x,y:bot}];let y=bot,dir=1;const g=(bot-top)/3;for(let i=0;i<4;i++){P.push({x:dir>0?W-m-10:m+14,y:y-g*.5});y-=g;dir=-dir}P.push({x:dir>0?W+40:-40,y:top-6});polys=[P]}
+    else if(sh0===4){const P=[{x:F.x,y:bot},{x:W-m,y:bot},{x:W-m,y:top},{x:m+10,y:top},{x:m+10,y:bot-34},{x:W-m-48,y:bot-34},{x:W-m-48,y:top+30},{x:m+50,y:top+30},{x:m+50,y:top+52},{x:W/2,y:top+52}];polys=[P]}
+    else {const P=[{x:F.x,y:bot},{x:W-m-8,y:bot},{x:W-m-8,y:top},{x:m+70,y:top},{x:m+70,y:bot-38},{x:W-m-60,y:bot-38},{x:W-m-60,y:top+26},{x:-40,y:top+26}];polys=[P]}
+  }else{
+    const F={x:W/2,y:bot+2};QV.front=F;const rows=sh0%2?2:3;
+    polys=[serp(F,m+8,W/2-26,top,bot,rows,-1).map(p=>({x:Math.min(p.x,W/2-20),y:p.y})),serp(F,W/2+26,W-m-8,top,bot,rows,1).map(p=>({x:Math.max(p.x,W/2+20),y:p.y}))];
+    polys[0][polys[0].length-1].x=-40;polys[1][polys[1].length-1].x=W+40;
   }
-  segs.forEach(s=>s.len=s.t==='l'?Math.hypot(s.x1-s.x0,s.y1-s.y0):Math.PI*s.r);
-  QV.segs=segs;QV.total=segs.reduce((a,s)=>a+s.len,0);QV.front={x:fx,y:bot};
-  $('sign').style.top=(bot-38)+'px';
-  QV.path=new Path2D();QV.path.moveTo(fx-6,bot);
-  for(const s of segs){if(s.t==='l')QV.path.lineTo(s.x1,s.y1);else QV.path.arc(s.cx,s.cy,s.r,s.a0,s.a1,s.a1<s.a0)}
-  drawQ(performance.now());
+  QV.lanes=polys.map((pp,i)=>{const r=roundPoly(pp,20);const path=new Path2D();path.moveTo(r.pts[0].x,r.pts[0].y);for(const q of r.pts)path.lineTo(q.x,q.y);return {...r,path,qs:0,qt:0,items:[]}});
+  paintWalk(W,H,dpr);
+  const sg=$('sign');sg.style.top=(QV.front.y-40)+'px';sg.style.left=(two?QV.front.x-46:6)+'px';
+  const sb=$('swb');sb.hidden=QV.mode!=='switch';if(!sb.hidden){sb.style.left=(QV.front.x-22)+'px';sb.style.top=(QV.front.y-30)+'px'}
+  if(G)renderQueue(QV.v&&QV.v.qi<=G.st.qi?QV.v:vOf(G.st),true);else drawQ(performance.now());
 }
-function pointAt(d){
-  for(const s of QV.segs){
-    if(d<=s.len){const t=d/s.len;if(s.t==='l')return {x:s.x0+(s.x1-s.x0)*t,y:s.y0+(s.y1-s.y0)*t};
-      const a=s.a0+(s.a1-s.a0)*t;return {x:s.cx+s.r*Math.cos(a),y:s.cy+s.r*Math.sin(a)}}
-    d-=s.len;
-  }
-  return null;
+// Wartebereich einmal vorzeichnen: Schatten, Bordstein, Pflaster mit Fugen, Pfosten mit Gurtband
+function paintWalk(W,H,dpr){
+  const cv=QV.bg||(QV.bg=document.createElement('canvas'));cv.width=W*dpr;cv.height=H*dpr;
+  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);g.lineCap='round';g.lineJoin='round';
+  const t=document.createElement('canvas');t.width=t.height=24;const tg=t.getContext('2d');
+  tg.fillStyle=QV.walk[0];tg.fillRect(0,0,24,24);
+  for(let i=0;i<220;i++){tg.fillStyle=`rgba(${Math.random()<.5?0:255},${Math.random()<.5?0:255},${Math.random()<.5?0:255},.05)`;tg.fillRect(Math.random()*24,Math.random()*24,1.2,1.2)}
+  tg.strokeStyle='rgba(0,0,0,.16)';tg.lineWidth=1;tg.beginPath();tg.moveTo(0,.5);tg.lineTo(24,.5);tg.moveTo(0,12.5);tg.lineTo(24,12.5);tg.moveTo(.5,0);tg.lineTo(.5,12);tg.moveTo(12.5,12);tg.lineTo(12.5,24);tg.stroke();
+  const pat=g.createPattern(t,'repeat');
+  for(const ln of QV.lanes){g.strokeStyle='rgba(0,0,0,.28)';g.lineWidth=31;g.save();g.translate(1.5,2.5);g.stroke(ln.path);g.restore();
+    g.strokeStyle='#d6d1c4';g.lineWidth=30;g.stroke(ln.path);g.strokeStyle='#a9a395';g.lineWidth=27;g.stroke(ln.path);
+    g.strokeStyle=pat;g.lineWidth=25;g.stroke(ln.path);}
+  // Absperrpfosten links und rechts des Wegs, dazwischen Gurtband
+  for(const ln of QV.lanes){const sides=[[],[]];
+    for(let d=6;d<ln.total-4;d+=36){const p=pointAt(ln,d),q=pointAt(ln,Math.min(ln.total,d+3))||p;let nx=-(q.y-p.y),ny=q.x-p.x;const l=Math.hypot(nx,ny)||1;nx/=l;ny/=l;
+      sides[0].push([p.x+nx*15,p.y+ny*15]);sides[1].push([p.x-nx*15,p.y-ny*15])}
+    for(const sd of sides){g.strokeStyle='#1d3f7a';g.lineWidth=1.8;g.beginPath();sd.forEach(([x,y],i)=>i?g.lineTo(x,y-8):g.moveTo(x,y-8));g.stroke();
+      g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=.6;g.beginPath();sd.forEach(([x,y],i)=>i?g.lineTo(x,y-8.6):g.moveTo(x,y-8.6));g.stroke();
+      for(const [x,y] of sd){g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(x+2,y+1,3.4,1.4,0,0,7);g.fill();
+        g.fillStyle='#55595f';g.beginPath();g.ellipse(x,y,2.6,1.2,0,0,7);g.fill();
+        const gr=g.createLinearGradient(x-1,0,x+1,0);gr.addColorStop(0,'#d9dde2');gr.addColorStop(1,'#7d858e');g.fillStyle=gr;g.fillRect(x-.9,y-10,1.8,10);
+        g.fillStyle='#c3c9cf';g.beginPath();g.arc(x,y-10.3,1.4,0,7);g.fill()}}}
+}
+function pointAt(ln,d){
+  if(d<0||d>ln.total)return null;let lo=0,hi=ln.cum.length-1;
+  while(lo<hi){const mid=(lo+hi)>>1;if(ln.cum[mid]<d)lo=mid+1;else hi=mid}
+  return ln.pts[lo];
 }
 const SKIN2=['#f2cfb3','#e3b08a','#c08458','#8a5a3c'],HAIR2=['#2a1e17','#5e3b22','#141414','#c89a4a','#8c4a2a'],PANTS2=['#2b3a55','#33363b','#6b5a45','#4a5a6a','#24324a','#5b6b4e'];
 // Figur in 3/4-Aufsicht: Füße bei (x,y), Blick nach rechts (f=1) oder links (f=-1), ph = Gehphase
@@ -439,44 +522,56 @@ function person(g,x,y,ci,j,ph,f=1,sc=1){
 function drawQ(now){
   const c=$('qc'),g=c.getContext('2d'),dpr=devicePixelRatio||1;
   g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,QV.W,QV.H);
-  if(QV.path){g.lineCap='round';g.lineJoin='round';
-    g.strokeStyle='rgba(0,0,0,.22)';g.lineWidth=24;g.stroke(QV.path);
-    g.strokeStyle=QV.walk[0];g.lineWidth=22;g.stroke(QV.path);}
-  const moving=QV.qs<QV.qt-.001,maxN=Math.floor(QV.total/QV.sp)+2,q=QV.q,base=Math.floor(QV.qs);
-  // Reihen von oben nach unten zeichnen, damit vordere Figuren hinten liegende überdecken
+  g.lineCap='round';g.lineJoin='round';
+  if(QV.bg)g.drawImage(QV.bg,0,0,QV.W,QV.H);
+  // Schranke mit Zähler (feste Regel) an der Front
+  if(QV.mode==='fixed'&&QV.gate){const F=QV.front,{lane,left}=QV.gate,dx=lane?1:-1;
+    g.fillStyle='#4a4f57';g.fillRect(F.x-2,F.y-30,4,26);
+    g.save();g.translate(F.x,F.y-28);g.rotate(dx*-.9);g.fillStyle='#e03131';g.fillRect(0,-2,30,4);g.fillStyle='#fff';for(let k=6;k<30;k+=12)g.fillRect(k,-2,6,4);g.restore();
+    g.fillStyle='rgba(20,30,45,.85)';g.beginPath();g.roundRect(F.x-21,F.y-58,42,18,6);g.fill();
+    g.fillStyle='#fff';g.font='700 12px Rubik,sans-serif';g.textAlign='center';g.fillText((lane?'▶ ':'◀ ')+left,F.x,F.y-45)}
   const list=[];
-  for(let j=Math.min(q.length-1,base+maxN);j>=base;j--){
-    const d=(j-QV.qs)*QV.sp;if(d<-.5)continue;
-    const p=pointAt(d);if(!p)continue;
-    const nx=pointAt(Math.max(0,d-3));let f=nx&&Math.abs(nx.x-p.x)>.3?Math.sign(nx.x-p.x):(p.x<QV.W/2?-1:1);
-    list.push([p.y,p.x,j,f]);
-  }
+  QV.lanes.forEach((ln,li)=>{const moving=ln.qs<ln.qt-.001,base=Math.floor(ln.qs),maxN=Math.floor(ln.total/QV.sp)+2;
+    for(let t=Math.min(ln.items.length-1,base+maxN);t>=base;t--){const d=(t-ln.qs)*QV.sp;if(d<-.5)continue;const p=pointAt(ln,d);if(!p)continue;
+      const nx=pointAt(ln,Math.max(0,d-4));const f=nx&&Math.abs(nx.x-p.x)>.3?Math.sign(nx.x-p.x):(p.x<QV.W/2?-1:1);
+      const it=ln.items[t];list.push([p.y,p.x,it.c,it.j,f,moving])}
+    // inaktive Schlange bei Weiche leicht abdunkeln
+  });
   list.sort((a,b)=>a[0]-b[0]);
-  for(const [py,px,j,f] of list)person(g,px,py+9,q[j],j,moving&&!RM?now/90+j*1.7:0,f,1.12);
-  for(const w of QV.walkers){const t=Math.min(1,(now-w.t0)/w.dur),e=t*t*(3-2*t);
+  for(const [py,px,ci,j,f,mv] of list)person(g,px,py+9,ci,j,mv&&!RM?now/90+j*1.7:0,f,1.12);
+  if(QV.mode==='switch'&&QV.v){const k=1-QV.v.act,ln=QV.lanes[k];if(ln){g.save();g.globalAlpha=.28;g.strokeStyle='#1d2533';g.lineWidth=24;g.stroke(ln.path);g.restore()}}
+  for(const w of QV.walkers||[]){const t=Math.min(1,(now-w.t0)/w.dur),e=t*t*(3-2*t);
     g.globalAlpha=t<.75?1:1-(t-.75)/.25;person(g,w.x0+(w.x1-w.x0)*e,w.y0+(w.y1-w.y0)*e+6,w.c,w.j,now/70,w.x1>w.x0?1:-1,1.12-.3*t);g.globalAlpha=1}
 }
 function qloop(now){
-  const dt=Math.min(.05,(now-QV.last)/1000);QV.last=now;
-  if(QV.qs<QV.qt)QV.qs=Math.min(QV.qt,QV.qs+dt*Math.max(14,(QV.qt-QV.qs)*6)*SP);
-  QV.walkers=QV.walkers.filter(w=>now-w.t0<w.dur);
+  const dt=Math.min(.05,(now-QV.last)/1000);QV.last=now;let mv=false;
+  for(const ln of QV.lanes)if(ln.qs<ln.qt){ln.qs=Math.min(ln.qt,ln.qs+dt*Math.max(14,(ln.qt-ln.qs)*6)*SP);mv=true}
+  QV.walkers=(QV.walkers||[]).filter(w=>now-w.t0<w.dur);
   drawQ(now);
-  if(QV.qs<QV.qt||QV.walkers.length)QV.run=requestAnimationFrame(qloop);else QV.run=0;
+  if(mv||QV.walkers.length)QV.run=requestAnimationFrame(qloop);else QV.run=0;
 }
 function kickQ(){if(!QV.run){QV.last=performance.now();QV.run=requestAnimationFrame(qloop)}}
-function renderQueue(qi,snap){
-  QV.q=Q();QV.qt=qi;
-  if(snap||RM||qi<QV.qs||qi-QV.qs>8)QV.qs=qi;
-  $('qn').textContent=QV.q.length-qi;
+// v: Ansichtszustand {qi,ia,ib,act}; Fahrgäste den Schlangen zuordnen
+function renderQueue(v,snap){
+  QV.v=v;const sw=BP.isSw(L);let items,bd;
+  if(sw){items=[0,1].map(k=>BP.laneArr(G.st,L,k).map((c,i)=>({c,j:i*2+k})));bd=[v.ia,v.ib]}
+  else{const q=Q();
+    if(L.lanes){items=[[],[]];bd=[0,0];q.forEach((c,j)=>{const k=BP.laneOfPos(j,L);if(j<v.qi)bd[k]++;items[k].push({c,j})});
+      const [a,b]=L.lanes.pat,m=v.qi%(a+b);QV.gate={lane:m<a?0:1,left:m<a?a-m:a+b-m}}
+    else{items=[q.map((c,j)=>({c,j}))];bd=[v.qi]}}
+  QV.lanes.forEach((ln,k)=>{ln.items=items[k]||[];ln.qt=bd[k]||0;if(snap||RM||ln.qt<ln.qs||ln.qt-ln.qs>8)ln.qs=ln.qt});
+  $('qn').textContent=BP.total(G.st,L)-v.qi;
+  if(sw){const sb=$('swb');sb.dataset.a=v.act;sb.setAttribute('aria-label',`Weiche: Fahrgäste kommen von ${v.act?'rechts':'links'}. Antippen zum Umstellen.`)}
   kickQ();
 }
-function walker(ci,j,bay){
+function walker(ci,j,bay,lane){
   if(RM)return;
   const be=$('bay'+bay),sr=$('stop').getBoundingClientRect();if(!be)return;
   const br=be.getBoundingClientRect();
-  QV.walkers.push({c:ci,j,x0:QV.front.x,y0:QV.front.y,x1:br.left-sr.left+br.width/2,y1:br.top-sr.top+20,t0:performance.now(),dur:T(320)});
+  (QV.walkers=QV.walkers||[]).push({c:ci,j,x0:QV.front.x,y0:QV.front.y,x1:br.left-sr.left+br.width/2,y1:br.top-sr.top+20,t0:performance.now(),dur:T(320)});
   kickQ();
 }
+const vOf=s=>({qi:s.qi,ia:s.ia,ib:s.ib,act:s.act});
 
 // ---------- Boni ----------
 const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -507,7 +602,7 @@ function load(n,from){
   const ok=!!from&&from.v===BP.LVER&&BP.valid(from.st,L);
   G={n,st:ok?BP.clone(from.st):BP.fresh(L),hist:ok&&Array.isArray(from.hist)?from.hist.filter(s=>BP.valid(s,L)):[],helps:ok?from.helps|0:0,over:false,auto:false,hk:null,hid:-1,cs:30,mode:null};
   save.last=n;
-  ['ovWin','ovLose','ovMenu','ovShop','ovSet','ovInfo','ovMap','ovChest'].forEach(id=>$(id).hidden=true);
+  ['ovWin','ovLose','ovMenu','ovShop','ovSet','ovInfo','ovMap','ovChest','ovLeave','ovDaily','ovStats'].forEach(id=>$(id).hidden=true);
   $('title').textContent='Level '+n;
   {const isl=W.islandOf(n),t=BP.tierOf(n);$('isln').innerHTML=`${isl.name} · ${n-isl.first+1}/${isl.size}`+(t?` <span class="tb t${t}">${t===2?'Super schwierig':'Schwierig'}</span>`:'');applyLook(isl)}
   $('intro').hidden=n>1;
@@ -527,9 +622,11 @@ const INFO={
   obs:['Neu: Baustelle',['Pylonen sperren Felder.','Die Zahl zeigt, nach wie vielen Zügen die Baustelle verschwindet.']],
   gate:['Neu: Schranke',['Eine Schranke sperrt eine Ausfahrt am Rand.','Sie öffnet sich nur bei jedem x-ten Zug für einen Zug. Die Zahl zeigt, wie viele Züge es noch dauert.','Grünes Licht: Jetzt ist sie offen.']],
   hidden:['Neu: verdeckte Busse',['Graue Busse mit Fragezeichen zeigen ihre Farbe und Platzzahl erst, wenn ihr Weg frei ist.']],
+  lanesfixed:['Neu: zwei Schlangen mit Schranke',['Zwei Schlangen führen zur Haltestelle.','Die Schranke lässt abwechselnd eine feste Anzahl von links und von rechts durch. Die Anzeige zeigt, wie viele noch von welcher Seite kommen.','So kannst du vorausplanen, wer als Nächstes einsteigt.']],
+  lanesswitch:['Neu: Weiche',['Zwei Schlangen, und du entscheidest: Tippe auf die Weiche, um umzustellen, aus welcher Schlange die Fahrgäste kommen.','Umstellen kostet keinen Zug. Ist eine Schlange leer, stellt die Weiche von selbst um.']],
   river:['Neu: Fluss mit Fähre',['Ein Fluss teilt den Parkplatz. Die Fähre wechselt nach jedem Zug das Ufer.','Ein Bus, der über den Fluss muss, kann nur losfahren, wenn die Fähre an seinem Ufer liegt.','Kann gerade kein Bus fahren, vergehen automatisch Wartezüge.']]};
 function explain(){
-  const has={types:true,obs:L.obs.length>0,gate:L.gates.length>0,hidden:L.buses.some(b=>b.hidden),river:!!L.river};
+  const has={types:true,lanesfixed:!!L.lanes&&L.lanes.mode==='fixed',lanesswitch:BP.isSw(L),obs:L.obs.length>0,gate:L.gates.length>0,hidden:L.buses.some(b=>b.hidden),river:!!L.river};
   if(!save.seen||typeof save.seen!=='object')save.seen={};
   const k=Object.keys(INFO).find(k=>has[k]&&!save.seen[k]);
   if(!k)return;
@@ -541,12 +638,15 @@ function explain(){
 
 function layout(){
   if(!G)return;
-  buildSnake();
+  buildPaths();
   const w=$('lotwrap'),{cols,rows}=L.p,pad=24;
   const cs=Math.max(16,Math.min(44,Math.floor(Math.min((w.clientWidth-2*pad)/cols,(w.clientHeight-2*pad)/rows))));
   G.cs=cs;
   const g=$('grid'),gw=cols*cs,gh=rows*cs;
-  Object.assign(g.style,{width:gw+'px',height:gh+'px',left:Math.round((w.clientWidth-gw)/2)+'px',top:Math.round((w.clientHeight-gh)/2)+'px'});
+  const gl=Math.round((w.clientWidth-gw)/2),gt=Math.round((w.clientHeight-gh)/2);
+  Object.assign(g.style,{width:gw+'px',height:gh+'px',left:gl+'px',top:gt+'px'});
+  {const bw=w.clientWidth,bh=w.clientHeight,b=$('bgd');b.setAttribute('width',bw);b.setAttribute('height',bh);b.setAttribute('viewBox',`0 0 ${bw} ${bh}`);
+   W.resetIds(200000);b.innerHTML=W.backdrop(W.islandOf(G.n),bw,bh,{x:gl,y:gt,w:gw,h:gh})}
   // Parkfläche: jede Zelle der Form als Asphalt, ohne Rahmen
   let r2='';
   for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)if(L.mask[y*cols+x]){
@@ -575,7 +675,7 @@ function renderAll(snap){
   reveal();renderFeat();
   ensureBays(s.bays.length);
   s.bays.forEach((x,i)=>bayHTML(i,x));
-  renderQueue(s.qi,snap);renderUI();
+  renderQueue(vOf(s),snap);renderUI();
 }
 function bayHTML(i,x){
   const el=$('bay'+i);if(!el)return;
@@ -684,8 +784,8 @@ function commit(prev,r,intro){
 // Mit slot landet er danach in dieser Bucht; mit bay verschwindet er aus einer Bucht.
 function play(prev,ev,intro){
   const vb=prev.bays.map(x=>x&&x.slice());while(vb.length<G.st.bays.length)vb.push(null);
-  let vq=prev.qi,t=T(120);
-  ensureBays(vb.length);vb.forEach((x,i)=>bayHTML(i,x));renderQueue(vq,true);
+  const vv=vOf(prev);let t=T(120);
+  ensureBays(vb.length);vb.forEach((x,i)=>bayHTML(i,x));renderQueue(vv,true);
   if(intro&&intro.el){
     ani(intro.el,intro.kf,{duration:intro.dur,easing:intro.ease||'ease-in',fill:'forwards'});
     later(()=>{intro.el.hidden=true;
@@ -698,12 +798,12 @@ function play(prev,ev,intro){
     if(e)ani(e,[{transform:'none',opacity:1},{transform:'scale(1.4) rotate(20deg)',opacity:0}],{duration:T(380),easing:'ease-in',fill:'forwards'});
     later(()=>{vb[i]=null;bayHTML(i,null)},T(380));t=T(500);
   }
-  const q=Q();
   // Fahrgäste steigen in Gruppen von bis zu 8 ein, damit große Busse zügig voll werden
   for(let x=0;x<ev.length;){
     const [k,i]=ev[x];
-    if(k==='b'){let c=0;while(x<ev.length&&ev[x][0]==='b'&&ev[x][1]===i&&c<8){c++;x++}
-      const cc=c;later(()=>{const j=vq;vq+=cc;vb[i][1]+=cc;renderQueue(vq);for(let w=0;w<Math.min(cc,3);w++)walker(q[j+w],j+w,i);setSeats(i,vb[i]);SND.sfx('board',Math.round(vb[i][1]/3))},t);t+=T(120);continue}
+    if(k==='s'){x++;later(()=>{vv.act^=1;renderQueue({...vv});SND.sfx('click')},t);t+=T(140);continue}
+    if(k==='b'){let c=0;const ln=ev[x][2];while(x<ev.length&&ev[x][0]==='b'&&ev[x][1]===i&&c<8){c++;x++}
+      const cc=c;later(()=>{const col=L.buses[vb[i][0]].color;vv.qi+=cc;if(BP.isSw(L)){if(vv.act)vv.ib+=cc;else vv.ia+=cc}vb[i][1]+=cc;renderQueue({...vv});for(let w=0;w<Math.min(cc,3);w++)walker(col,vv.qi+w,i);setSeats(i,vb[i]);SND.sfx('board',Math.round(vb[i][1]/3))},t);t+=T(120);continue}
     x++;
     {const t0=t+T(260);
       later(()=>{const e=$('bay'+i).firstChild;SND.sfx('horn');if(e)ani(e,[{transform:'none',opacity:1},{transform:'translateY(-150%)',opacity:0}],{duration:T(520),easing:'cubic-bezier(.6,0,.9,.5)',fill:'forwards'})},t0);
@@ -735,7 +835,8 @@ function autoStep(){
 function win(){
   G.auto=false;SP=1;
   const n=G.n,s=starsFor(G.helps),first=!save.done.includes(n),mul=[1,1.5,2][BP.tierOf(n)],rew=Math.round((first?10*s:Math.floor(10*s/3))*mul);
-  save.coins+=rew;
+  save.coins+=rew;statAdd('earned',rew);statAdd('pax',BP.total(G.st,L));
+  {const ds=dailyState();ds.d.wins[ds.t]=(ds.d.wins[ds.t]|0)+1;for(const k of Object.keys(ds.d.wins))if(k<today(-3))delete ds.d.wins[k]}
   save.stars[n]=Math.max(save.stars[n]|0,s);
   if(first)save.done.push(n);
   save.unlocked=Math.max(save.unlocked,Math.min(n+1,N));
@@ -802,6 +903,7 @@ function hint(){
     pay('hint');G.hk=k;G.hid=r.path[0];persist();renderUI();
   }
   SND.sfx('hint');
+  if(G.hid==='S'){const b=$('swb');b.classList.remove('hint');void b.offsetWidth;b.classList.add('hint');clearTimeout(G.ht);G.ht=setTimeout(()=>b.classList.remove('hint'),3200);return}
   const el=L.buses[G.hid].el;
   el.classList.remove('hint');void el.offsetWidth;el.classList.add('hint');
   clearTimeout(G.ht);G.ht=setTimeout(()=>el.classList.remove('hint'),3200);
@@ -849,6 +951,12 @@ function useBonus(k){
   const prev=G.st,r=k==='bay'?BP.addBay(prev,L):BP.sortQueue(prev,L);
   if(!r)return toast(k==='bay'?'Mehr Extra-Buchten gehen in diesem Level nicht.':'Gerade passt niemand in die geparkten Busse.');
   spend(k);$('ovShop').hidden=true;SND.sfx('bonus');
+  commit(prev,r,null);
+}
+function toggleSwitch(){
+  if(busy()||G.mode||BP.won(G.st,L))return;
+  const prev=G.st,r=BP.toggleLane(prev,L);if(!r)return;
+  finishAnim();SND.haptic();$('swb').classList.remove('hint');
   commit(prev,r,null);
 }
 function plusBay(){
@@ -900,7 +1008,7 @@ function applyLook(isl){
   R.setProperty('--bay',lk.bay);R.setProperty('--t1',lk.tools[0]);R.setProperty('--t2',lk.tools[1]);
   $('tint').style.background=lk.tint||'transparent';
   document.querySelector('meta[name=theme-color]').content=lk.sky[0];
-  QV.walk=lk.walk;if(QV.path)drawQ(performance.now());
+  QV.walk=lk.walk;
 }
 
 // ---------- Inselkarte ----------
@@ -924,9 +1032,20 @@ function smooth(pts){
     d+=`C${(p1.x+(p2.x-p0.x)/6).toFixed(1)} ${(p1.y+(p2.y-p0.y)/6).toFixed(1)} ${(p2.x-(p3.x-p1.x)/6).toFixed(1)} ${(p2.y-(p3.y-p1.y)/6).toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`}
   return d;
 }
+let mapKey='';
+// Karte sofort öffnen, aufwendiges Zeichnen kurz danach (und nur, wenn sich etwas geändert hat)
 function map(){
+  ['ovWin','ovLose','ovMenu','ovShop','ovSet','ovInfo','ovLeave'].forEach(id=>$(id).hidden=true);updDot();
+  $('ovMap').hidden=false;
+  const key=[save.unlocked,JSON.stringify(save.stars),JSON.stringify(save.chests),G&&G.n,$('mapScroll').clientWidth].join('|');
+  if(key===mapKey){scrollMap();return}
+  $('mapIn').innerHTML='<p class="mapload">Karte wird geladen …</p>';
+  setTimeout(()=>{buildMap();mapKey=key},30);
+}
+function scrollMap(){const c=$('mapIn').querySelector('.plq.cur'),sc=$('mapScroll');if(c)requestAnimationFrame(()=>{sc.scrollTop=Math.max(0,parseFloat(c.style.top)-sc.clientHeight/2)})}
+function buildMap(){
   const sc=$('mapScroll'),Wd=Math.min(520,sc.clientWidth||innerWidth),box=$('mapIn'),gap=80;
-  let y=24,scenes='',ui='',ferry='',tot=0,curY=null,prev=null;
+  let y=24,scenes='',ui='',ferry='',tot=0,curY=null,prev=null;const boats=[];
   W.ISLANDS.forEach((isl,k)=>{
     const locked=isl.first>save.unlocked,S=W.scene(isl,Wd,locked),{st,done,max}=islStats(isl),ch=save.chests[isl.i]|0;tot+=st;
     scenes+=`<svg class="mscene" style="top:${y}px" width="${Wd}" height="${S.h}" viewBox="0 0 ${Wd} ${S.h}" aria-hidden="true">${S.svg}</svg>`;
@@ -938,15 +1057,21 @@ function map(){
       if(cur)curY=y+nd.y});
     const L=S.last;
     ui+=`<button class="mchest" data-i="${k}" style="left:${L.x+(L.x<Wd/2?50:-50)}px;top:${y+L.y+16}px" aria-label="Truhe ${isl.name}"><svg viewBox="0 0 150 120">${chestSVG(ch||1,true)}</svg>${ch?'':'<span>?</span>'}</button>`;
-    if(prev){const a=prev,b={x:S.first.x,y:y+S.first.y+10};ferry+=`M${a.x} ${a.y}C${a.x+(a.x<Wd/2?110:-110)} ${a.y+70} ${b.x+(b.x<Wd/2?110:-110)} ${b.y-80} ${b.x} ${b.y}`}
+    if(prev){const a=prev,b={x:S.first.x,y:y+S.first.y+10},c1={x:a.x+(a.x<Wd/2?110:-110),y:a.y+70},c2={x:b.x+(b.x<Wd/2?110:-110),y:b.y-80};
+      ferry+=`M${a.x} ${a.y}C${c1.x} ${c1.y} ${c2.x} ${c2.y} ${b.x} ${b.y}`;
+      const bz=(t,p0,p1,p2,p3)=>(1-t)**3*p0+3*(1-t)**2*t*p1+3*(1-t)*t*t*p2+t**3*p3,tx=bz(.5,a.x,c1.x,c2.x,b.x),ty=bz(.5,a.y,c1.y,c2.y,b.y),tx2=bz(.53,a.x,c1.x,c2.x,b.x),ty2=bz(.53,a.y,c1.y,c2.y,b.y);
+      boats.push([tx,ty,Math.atan2(ty2-ty,tx2-tx)*57.3])}
     prev={x:L.x,y:y+L.y+30};
     y+=S.h+gap;
   });
   box.style.height=y+'px';
   box.innerHTML=W.mapDefs()+`<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="crownG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3a8"/><stop offset="1" stop-color="#e0a210"/></linearGradient></defs></svg>`+scenes+
-    `<svg class="route" width="${Wd}" height="${y}"><path d="${ferry}" stroke="rgba(0,0,0,.25)" stroke-width="5" fill="none" stroke-dasharray="1 12" stroke-linecap="round" transform="translate(1 2)"/><path d="${ferry}" stroke="#fff" stroke-width="5" fill="none" stroke-dasharray="1 12" stroke-linecap="round"/></svg>`+ui;
+    `<svg class="route" width="${Wd}" height="${y}"><path d="${ferry}" stroke="#d8f3fb" stroke-opacity=".22" stroke-width="16" fill="none" stroke-linecap="round" filter="url(#mSoft4)"/><path d="${ferry}" stroke="#fff" stroke-opacity=".45" stroke-width="1.6" fill="none" stroke-dasharray="14 9" stroke-linecap="round"/>`+
+    boats.map(([x,yb,r])=>`<g transform="translate(${x} ${yb}) rotate(${r})"><path d="M-46 -5Q-20 0 -46 5" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none" filter="url(#mSh)"/><rect x="-21" y="-7" width="44" height="17" rx="7" fill="#000" opacity=".35" filter="url(#mSh)" transform="translate(3 4)"/>`+
+      `<path d="M-20 -7h34q10 0 10 7t-10 7h-34z" fill="#f4f6f7"/><path d="M-20 3h34q8 0 9.5 -3" fill="none" stroke="#1d5fa8" stroke-width="2"/><rect x="-17" y="-4.5" width="26" height="9" rx="1.5" fill="#9aa4ad"/>`+
+      `<rect x="-15" y="-3.6" width="6" height="3.2" rx="1" fill="#c0392b"/><rect x="-7" y="-3.6" width="6" height="3.2" rx="1" fill="#2f6fd6"/><rect x="1" y="-3.6" width="6" height="3.2" rx="1" fill="#e9ecef"/><rect x="-15" y=".6" width="6" height="3.2" rx="1" fill="#f6c90e"/><rect x="-7" y=".6" width="6" height="3.2" rx="1" fill="#2c3e50"/>`+
+      `<rect x="11" y="-4" width="6" height="8" rx="1.5" fill="#e9edf0"/><rect x="15" y="-3" width="1.6" height="6" fill="#26374c"/></g>`).join('')+`</svg>`+ui;
   $('mapStars').innerHTML=`★ ${tot}/${N*3}`;
-  $('ovMap').hidden=false;
   if(curY!=null)requestAnimationFrame(()=>{sc.scrollTop=Math.max(0,curY-sc.clientHeight/2)});
 }
 function islandPanel(i){
@@ -964,7 +1089,7 @@ function checkChest(isl){
   const {st,done,max}=islStats(isl);if(done<isl.size)return null;
   const t=tierOf(st,max),had=save.chests[isl.i]|0;if(t<=had)return null;
   const coins=TIER[t].coins-(had?TIER[had].coins:0),nb=TIER[t].boni-(had?TIER[had].boni:0),got=[];
-  save.coins+=coins;
+  save.coins+=coins;statAdd('earned',coins);statAdd('chests',1);
   for(let i=0;i<nb;i++){const k=['crane','bay','remove','sort'][Math.random()*4|0];save.inv[k]=(save.inv[k]|0)+1;got.push(k)}
   save.chests[isl.i]=t;store();
   return {isl,t,had,coins,got,st,max};
@@ -978,6 +1103,50 @@ function showChest(){
   $('chestList').innerHTML=`<li>+${r.coins} ${coinSVG}</li>`+r.got.map(k=>`<li>+1 ${BNAME[k]}</li>`).join('');
   $('ovChest').hidden=false;SND.sfx('bonus');setTimeout(()=>SND.sfx('coin'),400);
   renderUI();
+}
+// Tägliche Belohnung: 7-Tage-Kalender (Kette reißt, wenn ein Tag ausgelassen wird) und Tagestruhe nach 3 Siegen am Tag
+const GIFT='<svg class="gift" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2" fill="#e64980"/><rect x="2" y="7" width="20" height="4" rx="1" fill="#f06595"/><rect x="10.5" y="7" width="3" height="14" fill="#ffd43b"/><path d="M12 7c-2-4-6-4-6-1.5S10 7 12 7zm0 0c2-4 6-4 6-1.5S14 7 12 7z" fill="#ffd43b"/></svg>';
+const DAY=[{c:20},{c:30},{c:40},{b:1},{c:60},{c:80},{c:80,b:1,chest:1}];
+const today=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function dailyState(){
+  const d=save.daily||(save.daily={streak:0,claimed:'',wins:{},chest:''});
+  const t=today(),canClaim=d.claimed!==t,idx=canClaim?(d.claimed===today(-1)?d.streak%7:0):(d.streak-1+7)%7;
+  return {d,t,canClaim,idx,wins:d.wins[t]|0,chestReady:(d.wins[t]|0)>=3&&d.chest!==t,chestDone:d.chest===t};
+}
+function updDot(){const x=dailyState();$('mDot').hidden=!(x.canClaim||x.chestReady)}
+function giveBonus(){const k=['crane','bay','remove','sort'][Math.random()*4|0];save.inv[k]=(save.inv[k]|0)+1;return BNAME[k]}
+function openDaily(){
+  const x=dailyState();
+  $('dSub').textContent=x.canClaim?`Tag ${x.idx+1} von 7. Komm jeden Tag wieder, die Belohnung steigt!`:'Heute schon abgeholt. Morgen geht es weiter.';
+  $('dCal').innerHTML=DAY.map((r,i)=>`<div class="${i<x.idx||(!x.canClaim&&i===x.idx)?'got':''}${x.canClaim&&i===x.idx?' now':''}${i===6?' big':''}">Tag ${i+1}<b>${r.c?r.c+coinSVG:''}${r.b?GIFT:''}</b>${r.chest?'Truhe':r.b&&!r.c?'Bonus':''}</div>`).join('');
+  $('dClaim').disabled=!x.canClaim;
+  $('dBar').style.width=Math.min(100,x.wins/3*100)+'%';
+  $('dTxt').textContent=x.chestDone?'Heute schon geöffnet.':x.chestReady?'Bereit! 3 Level geschafft.':`${x.wins} von 3 Leveln heute geschafft.`;
+  $('dChest').disabled=!x.chestReady;
+  $('ovDaily').hidden=false;
+}
+function claimDaily(){
+  const x=dailyState();if(!x.canClaim)return;
+  const r=DAY[x.idx],got=[];
+  if(r.c){save.coins+=r.c;statAdd('earned',r.c);got.push(`+${r.c} Münzen`)}
+  if(r.b)got.push('+1 '+giveBonus());
+  x.d.streak=(x.d.claimed===today(-1)?x.d.streak:0)+1;x.d.claimed=x.t;
+  save.stat.bestStreak=Math.max(save.stat.bestStreak|0,x.d.streak);
+  store();SND.sfx('coin');toast(got.join(' · '));openDaily();updDot();renderUI();
+}
+function openDailyChest(){
+  const x=dailyState();if(!x.chestReady)return;
+  x.d.chest=x.t;save.coins+=50;statAdd('earned',50);statAdd('chests',1);const b=giveBonus();store();
+  SND.sfx('bonus');toast(`Tagestruhe: +50 Münzen · +1 ${b}`);openDaily();updDot();renderUI();
+}
+const statAdd=(k,v)=>{save.stat[k]=(save.stat[k]|0)+v};
+function openStats(){
+  const st=save.stat,stars=Object.values(save.stars).reduce((a,b)=>a+(b|0),0),three=Object.values(save.stars).filter(v=>v===3).length;
+  const isl=W.ISLANDS.filter(i=>islStats(i).done===i.size).length;
+  const rows=[['Geschaffte Level',`${save.done.length} / ${N}`],['Sterne',`${stars} / ${N*3}`],['Level mit 3 Sternen',three],['Abgeschlossene Inseln',`${isl} / ${W.ISLANDS.length}`],
+    ['Fahrgäste befördert',st.pax|0],['Münzen verdient',st.earned|0],['Truhen geöffnet',st.chests|0],['Längste Tageskette',`${st.bestStreak|0} Tage`],['Münzen jetzt',save.coins]];
+  $('stList').innerHTML=rows.map(([a,b])=>`<span>${a}</span><b>${b}</b>`).join('');
+  $('ovStats').hidden=false;
 }
 function openSet(){
   $('sMusic').checked=SET.music;$('sSfx').checked=SET.sfx;$('sVib').checked=SET.vib;
@@ -994,9 +1163,19 @@ $('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b
 $('mapIn').addEventListener('click',e=>{const nd=e.target.closest('.plq'),il=e.target.closest('.islname,.mchest');
   if(nd){const n=+nd.dataset.n;if(n>save.unlocked){toast('Erst Level '+save.unlocked+' schaffen.');return}load(n);return}
   if(il){const isl=W.ISLANDS[+il.dataset.i];if(isl.first>save.unlocked){toast('Diese Insel wird mit Level '+isl.first+' freigeschaltet.');return}islandPanel(+il.dataset.i)}});
-$('mapX').addEventListener('click',()=>$('ovMap').hidden=true);
+$('mDaily').addEventListener('click',openDaily);
+$('mShop').addEventListener('click',shop);
+$('mStats').addEventListener('click',openStats);
+$('mSet').addEventListener('click',openSet);
+$('dClaim').addEventListener('click',claimDaily);
+$('dChest').addEventListener('click',openDailyChest);
+$('dClose').addEventListener('click',()=>$('ovDaily').hidden=true);
+$('stClose').addEventListener('click',()=>$('ovStats').hidden=true);
+$('mapX').addEventListener('click',()=>{$('ovMap').hidden=true;if(G&&BP.won(G.st,L))$('ovWin').hidden=false});
 $('chestOk').addEventListener('click',showChest);
-$('menu').addEventListener('click',menu);
+$('menu').addEventListener('click',()=>{if(G&&!G.over&&G.hist.length)$('ovLeave').hidden=false;else map()});
+$('leaveYes').addEventListener('click',()=>{$('ovLeave').hidden=true;finishAnim();clearMode();persist();map()});
+$('leaveNo').addEventListener('click',()=>$('ovLeave').hidden=true);
 $('winMenu').addEventListener('click',menu);
 $('close').addEventListener('click',()=>$('ovMenu').hidden=true);
 $('again').addEventListener('click',()=>load(G.n));
@@ -1019,6 +1198,7 @@ $('bays').addEventListener('click',e=>{
   const bay=e.target.closest('.bay');if(bay&&bay.id&&G&&G.mode==='remove')pickBay(+bay.id.slice(3));
 });
 $('setb').addEventListener('click',openSet);
+$('swb').addEventListener('click',toggleSwitch);
 $('infoOk').addEventListener('click',()=>$('ovInfo').hidden=true);
 $('setClose').addEventListener('click',()=>$('ovSet').hidden=true);
 ['sMusic','sSfx','sVib','sMv','sSv'].forEach(id=>$(id).addEventListener('input',updSet));
@@ -1027,13 +1207,15 @@ $('sSv').addEventListener('change',()=>SND.sfx('coin'));
 addEventListener('pointerdown',()=>SND.unlock(),true);
 addEventListener('keydown',e=>{SND.unlock();if(e.target.closest&&e.target.closest('.ov:not([hidden])'))return;
   if(e.key==='Escape')clearMode();else if(e.key==='z'||e.key==='Backspace')undo();else if(e.key==='h')hint()});
-const ro=new ResizeObserver(()=>{if(G){layout();renderQueue(G.st.qi,true)}});ro.observe($('lotwrap'));ro.observe($('stop'));
+const ro=new ResizeObserver(()=>{if(G){layout();renderQueue(vOf(G.st),true)}});ro.observe($('lotwrap'));ro.observe($('stop'));
 
 window.__bp={get G(){return G},get L(){return L},get save(){return save},load,tap,undo,hint,savePoint,loadPoint,buy,useBonus,pickBay,plusBay};
 
 function start(){
+  if(!$('mdefs')){const d=document.createElement('div');d.id='mdefs';d.innerHTML=W.mapDefs();document.body.appendChild(d)}
   for(const isl of W.ISLANDS){const ch=checkChest(isl);if(ch)chestQ.push(ch)}
   setTimeout(showChest,600);
+  const tryDaily=()=>{updDot();if(!dailyState().canClaim)return;if(!$('ovChest').hidden||!$('ovInfo').hidden)return setTimeout(tryDaily,700);openDaily()};setTimeout(tryDaily,900);
   const c=save.cur;
   if(c&&c.n>=1&&c.n<=save.unlocked)load(c.n,c);
   else load(Math.min(Math.max(save.last|0||1,1),save.unlocked));
