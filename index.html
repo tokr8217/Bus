@@ -790,8 +790,11 @@ const BONI=[
 let L=null,G=null,A=[],TM=[],toastT=0;
 const ani=(el,k,o)=>{const a=el.animate(k,o);A.push(a);return a};
 const later=(f,ms)=>{TM.push(setTimeout(f,ms))};
-function stopAnim(){TM.forEach(clearTimeout);TM=[];A.forEach(a=>{try{a.cancel()}catch(e){}});A=[]}
-function finishAnim(){stopAnim();if(G)renderAll()}
+function stopAnim(){PQ.until=0;PQ.pend=false;PQ.free=[];PQ.gen++;TM.forEach(clearTimeout);TM=[];A.forEach(a=>{try{a.cancel()}catch(e){}});A=[]}
+// Bricht laufende Animationen ab und zeigt den Endstand. War noch ein Zug offen, wird dessen
+// Abschlussprüfung (Sieg, Stau, Automatik) nachgeholt, damit nichts hängen bleibt.
+function finishAnim(){const p=PQ.pend;PQ.pend=false;stopAnim();if(G)renderAll();
+  if(p&&G){const g0=G;setTimeout(()=>{if(G===g0&&!PQ.pend&&!G.mode)endCheck()},0)}}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2000)}
 function persist(){if(G.kind!=='lvl')return;save.cur={v:BP.LVER,n:G.n,st:G.st,hist:G.hist.slice(-300),helps:G.helps};store()}
 const Q=()=>BP.Qof(G.st,L);
@@ -1050,7 +1053,8 @@ function puffAt(par,x,y,n=3,dx=0,dy=0){
     a.onfinish=()=>d.remove()}
 }
 function drive(b,bl){
-  finishAnim();SND.sfx('drive');
+  // kein finishAnim: eine laufende Animation darf zu Ende laufen, der neue Zug reiht sich ein
+  SND.sfx('drive');
   {const [ddx,ddy]=BP.D[b.dir],cs0=G.cs,h=BP.horiz(b),rx=b.dir==='r'?b.c*cs0:b.dir==='l'?(b.c+b.len)*cs0:(b.c+.5)*cs0,ry=b.dir==='d'?b.r*cs0:b.dir==='u'?(b.r+b.len)*cs0:(b.r+.5)*cs0;
     if(!h||h)puffAt($('grid'),rx,ry,3,-ddx,-ddy)}
   const [dx,dy]=BP.D[b.dir],cs=G.cs,prev=G.st,r=BP.apply(prev,b.id,L),dist=(bl.len+b.len)*cs+260;
@@ -1071,46 +1075,61 @@ function commit(prev,r,intro){
 
 // intro: Bus, der zuerst animiert wird (ausfahren, Kran, verschwinden).
 // Mit slot landet er danach in dieser Bucht; mit bay verschwindet er aus einer Bucht.
+// Abspielen eines Zugs. Läuft noch die Animation eines früheren Zugs (schnelles Tippen),
+// wird nichts abgebrochen: Der neue Bus fährt sofort los, Buchten und Einsteigen reihen sich
+// fließend dahinter ein. Bei Rückstand wird das Einsteigen etwas zügiger.
+const PQ={until:0,gen:0,pend:false,free:[]};
 function play(prev,ev,intro){
+  PQ.pend=true;
+  const gen=++PQ.gen,now=performance.now(),wait=Math.max(0,PQ.until-now),fast=wait>0?Math.max(.33,1/(1+wait/1200)):1;
   const vb=prev.bays.map(x=>x&&x.slice());while(vb.length<G.st.bays.length)vb.push(null);
-  const vv=vOf(prev);let t=T(120);
-  // Schlange NICHT einrasten: läuft eine frühere Animation noch, holt sie fließend auf
-  ensureBays(vb.length);vb.forEach((x,i)=>bayHTML(i,x));renderQueue(vv,false);
+  const vv=vOf(prev);
+  const nB=ev.filter(e=>e[0]==='b').length,step=Math.max(30,Math.min(80,1300/Math.max(1,nB)))*fast;
+  // Startpunkt der Buchten-Animation: nach dem Losfahren des Busses und nach dem vorherigen Zug
+  // Die eigene Ziel-Bucht muss frei sein (Abfahrt des Vorgängers fertig), die anderen nicht
+  const slotFree=intro&&intro.slot!=null?Math.max(0,(PQ.free[intro.slot]||0)-now):0;
+  const t0=Math.max(intro&&intro.el?intro.dur:0,wait,slotFree);
+  // Nur ohne laufende Vorgänger-Animation die Buchten hart abgleichen (sonst würde eine laufende Abfahrt abgeschnitten)
+  const sync=()=>{ensureBays(vb.length);if(wait<=0)vb.forEach((x,i)=>bayHTML(i,x));QV.rate=1000/Math.max(1,T(step));renderQueue(vv,false)};
+  let t=t0+T(120*fast);
   if(intro&&intro.el){
     ani(intro.el,intro.kf,{duration:intro.dur,easing:intro.ease||'ease-in',fill:'forwards'});
-    later(()=>{intro.el.hidden=true;
+    later(()=>{intro.el.hidden=true},intro.dur);
+    later(()=>{sync();
       if(intro.slot!=null){vb[intro.slot]=[intro.id,0];bayHTML(intro.slot,vb[intro.slot]);const e=$('bay'+intro.slot).firstChild;
-        if(e)ani(e,[{transform:'translateY(115%)',opacity:0},{transform:'translateY(40%)',opacity:1,offset:.35},{transform:'none'}],{duration:T(520),easing:'cubic-bezier(.15,.7,.25,1)'})}},intro.dur);
-    t=intro.dur+T(240);
-  }
+        if(e)ani(e,[{transform:'translateY(115%)',opacity:0},{transform:'translateY(40%)',opacity:1,offset:.35},{transform:'none'}],{duration:T(520*Math.max(.6,fast)),easing:'cubic-bezier(.15,.7,.25,1)'})}},t0);
+    t=t0+T(240*fast);
+  }else if(t0<=0)sync();else later(sync,t0);
   if(intro&&intro.bay!=null&&intro.bay>=0){
     const i=intro.bay,e=$('bay'+i).firstChild;
     if(e)ani(e,[{transform:'none',opacity:1},{transform:'scale(1.4) rotate(20deg)',opacity:0}],{duration:T(380),easing:'ease-in',fill:'forwards'});
-    later(()=>{vb[i]=null;bayHTML(i,null)},T(380));t=T(500);
+    later(()=>{vb[i]=null;bayHTML(i,null)},t0+T(380));t=t0+T(500);
   }
-  // Fahrgäste steigen einzeln in gleichmäßigem Takt ein. Der Takt passt sich der Menge an
-  // (viele Fahrgäste: schneller), damit es natürlich wirkt und trotzdem zügig bleibt.
-  const nB=ev.filter(e=>e[0]==='b').length,step=Math.max(38,Math.min(80,1300/Math.max(1,nB)));
-  QV.rate=1000/Math.max(1,T(step));
+  // Ziel-Buchten aller Einsteiger vorab merken (Läufer starten, wenn die Person vorne ankommt)
   {const sim={...vv};
     for(const e of ev){if(e[0]==='s'){sim.act^=1;continue}
       if(e[0]==='b'){const sl=laneSlot(sim);QV.board.set(sl.k+':'+sl.t,{bay:e[1]});sim.qi++;if(BP.isSw(L)){if(sim.act)sim.ib++;else sim.ia++}}}}
+  let last=t;
   for(let x=0;x<ev.length;){
     const [k,i]=ev[x];
     if(k==='s'){x++;later(()=>{vv.act^=1;renderQueue({...vv});SND.sfx('click')},t);t+=T(140);continue}
     if(k==='b'){x++;
       later(()=>{
         vv.qi++;if(BP.isSw(L)){if(vv.act)vv.ib++;else vv.ia++}
-        vb[i][1]++;renderQueue({...vv});setSeats(i,vb[i]);
-        if(vb[i][1]%3===1)SND.sfx('board',Math.round(vb[i][1]/3))},t);
+        if(vb[i]){vb[i][1]++;setSeats(i,vb[i]);if(vb[i][1]%3===1)SND.sfx('board',Math.round(vb[i][1]/3))}
+        renderQueue({...vv})},t);
       t+=T(step);continue}
     x++;
     // Abfahrt erst, wenn die letzten Fahrgäste nach vorn gerückt und eingestiegen sind
-    {const t0=t+T(step*2)+T(460);
-      later(()=>{const e=$('bay'+i).firstChild;SND.sfx('horn');if(e)puffAt($('bay'+i),e.offsetLeft+e.offsetWidth/2,e.offsetTop+e.offsetHeight,2);if(e)ani(e,[{transform:'none',opacity:1},{transform:'translateY(-150%)',opacity:0}],{duration:T(520),easing:'cubic-bezier(.6,0,.9,.5)',fill:'forwards'})},t0);
-      later(()=>bayHTML(i,null),t0+T(530));t+=T(100)}
+    {const td=t+T(step*2)+T(460*fast);
+      later(()=>{const e=$('bay'+i).firstChild;SND.sfx('horn');if(e)puffAt($('bay'+i),e.offsetLeft+e.offsetWidth/2,e.offsetTop+e.offsetHeight,2);if(e)ani(e,[{transform:'none',opacity:1},{transform:'translateY(-150%)',opacity:0}],{duration:T(520),easing:'cubic-bezier(.6,0,.9,.5)',fill:'forwards'})},td);
+      later(()=>{vb[i]=null;bayHTML(i,null)},td+T(530));last=Math.max(last,td+T(540));PQ.free[i]=now+td+T(540);t+=T(100)}
   }
-  later(()=>{finishAnim();endCheck()},t+T(820));
+  last=Math.max(last,t);
+  // Der nächste Zug darf starten, sobald hier das Einsteigen durch ist
+  PQ.until=now+t;
+  // Nur der jüngste Zug schließt ab (Endstand prüfen, Sieg/Stau, Automatik)
+  later(()=>{if(PQ.gen!==gen)return;PQ.pend=false;finishAnim();endCheck()},Math.max(t+T(820),last+T(120)));
 }
 
 function endCheck(){
@@ -1694,7 +1713,7 @@ $('stClose').addEventListener('click',()=>$('ovStats').hidden=true);
 $('mapX').addEventListener('click',()=>{$('ovMap').hidden=true;save.view=null;store();if(G&&BP.won(G.st,L))$('ovWin').hidden=false});
 $('chestOk').addEventListener('click',showChest);
 $('menu').addEventListener('click',()=>{if(G&&!G.over&&G.hist.length)$('ovLeave').hidden=false;else map()});
-$('leaveYes').addEventListener('click',()=>{$('ovLeave').hidden=true;finishAnim();clearMode();persist();map()});
+$('leaveYes').addEventListener('click',()=>{$('ovLeave').hidden=true;PQ.pend=false;finishAnim();clearMode();persist();map()});
 $('leaveNo').addEventListener('click',()=>$('ovLeave').hidden=true);
 $('winMenu').addEventListener('click',menu);
 $('close').addEventListener('click',()=>$('ovMenu').hidden=true);
@@ -1742,7 +1761,7 @@ addEventListener('keydown',e=>{SND.unlock();if(e.target.closest&&e.target.closes
 // Größenänderungen (z. B. Safari-Adressleiste) bündeln und nur bei echter Änderung neu aufbauen
 let roT=0,roK='';const ro=new ResizeObserver(()=>{clearTimeout(roT);roT=setTimeout(()=>{const k=[$('lotwrap').clientWidth,$('lotwrap').clientHeight,$('stop').clientWidth,$('stop').clientHeight].join();if(!G||k===roK)return;roK=k;layout();renderQueue(vOf(G.st),true)},120)});ro.observe($('lotwrap'));ro.observe($('stop'));
 
-window.__bp={QV,SV,solveAsync,evState,chState,checkAch,buyDeco,giveLivery,get G(){return G},get L(){return L},get save(){return save},load,tap,undo,hint,savePoint,loadPoint,buy,useBonus,pickBay,plusBay};
+window.__bp={PQ,QV,SV,solveAsync,evState,chState,checkAch,buyDeco,giveLivery,get G(){return G},get L(){return L},get save(){return save},load,tap,undo,hint,savePoint,loadPoint,buy,useBonus,pickBay,plusBay};
 
 function start(){
   if(!$('mdefs')){const d=document.createElement('div');d.id='mdefs';d.innerHTML=W.mapDefs();document.body.appendChild(d)}
