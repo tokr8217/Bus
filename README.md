@@ -14,6 +14,14 @@ Werbefreies Parkplatz-Puzzle als Web-App fürs iPhone. Keine Werbung, kein Track
 220 Level mit steigender Schwierigkeit: Der Parkplatz wächst von 6×8 bis 12×14 Feldern, bekommt Durchfahrten
 und abgeschnittene Ecken, bis etwa 35 Busse und 8 Farben. Jedes Level mit Endziffer 1 ab Level 21 ist leichter.
 
+### Schwierigkeit
+
+Die Grundschwierigkeit steigt von Insel zu Insel. Innerhalb einer Insel gibt es drei Stufen: das letzte Level
+ist immer super schwierig, etwa 20 % sind schwierig, etwa 10 % super schwierig (aufgerundet), der Rest normal.
+Schwierigere Level haben mehr Busse und Farben und zusätzliche Spielelemente und bringen das 1,5-Fache bzw.
+Doppelte an Münzen. Auf der Inselkarte zeigen Metallplaketten die Stufe: Silber normal, Orange schwierig,
+Rot mit Krone super schwierig; geschaffte Level haben einen Goldrand und ein Sternenband.
+
 ### Bustypen
 
 | Typ | Felder | Plätze |

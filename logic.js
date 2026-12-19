@@ -2,7 +2,7 @@
 // Version 3: vier Bustypen, Baustellen, Schranken, Fluss mit Fähre, verdeckte Busse
 (function(G){
 const D={r:[1,0],l:[-1,0],d:[0,1],u:[0,-1]};
-const LEVELS=220,NCOL=8,LVER=3,MAXEXTRA=2;
+const LEVELS=220,NCOL=8,LVER=4,MAXEXTRA=2;
 const TYPES=[
   {len:2,cap:8,name:'Kleinbus'},
   {len:3,cap:16,name:'Linienbus'},
@@ -16,33 +16,48 @@ function cellsOf(b){const o=[];for(let i=0;i<b.len;i++)o.push(horiz(b)?[b.c+i,b.
 function front(b){const c=cellsOf(b);return b.dir==='r'||b.dir==='d'?c[c.length-1]:c[0]}
 function pathOf(b,cols,rows){const [dx,dy]=D[b.dir];let [x,y]=front(b);const o=[];for(;;){x+=dx;y+=dy;if(x<0||y<0||x>=cols||y>=rows)return o;o.push([x,y])}}
 
-// Spielelemente pro Level: nach und nach eingeführt, ab Level 125 gemischt.
-// Erstes Auftreten: Baustelle 25, Schranke 50, verdeckte Busse 75, Fähre 100.
-const FIRST={obs:25,gate:50,hidden:75,river:100};
+// ---------- Inseln und Schwierigkeit ----------
+// 22 Inseln (wie in world.js). Grundschwierigkeit steigt je Insel. Innerhalb einer Insel:
+// letztes Level super schwierig, ca. 20 % schwierig, ca. 10 % super schwierig (aufgerundet), Rest normal.
+const SIZES=[5,9,6,12,7,14,8,11,6,13,9,15,7,10,12,8,14,6,11,9,13,15];
+const ISL=[];{let f=1;SIZES.forEach((s,k)=>{ISL.push({k,first:f,size:s});f+=s})}
+function where(n){for(const x of ISL)if(n>=x.first&&n<x.first+x.size)return {k:x.k,i:n-x.first,s:x.size};return {k:21,i:0,s:1}}
+const TIERS=ISL.map(({size:s})=>{
+  const t=Array(s).fill(0),sup=Math.ceil(s*.1),hard=Math.round(s*.2);t[s-1]=2;
+  const kinds=[...Array(hard).fill(1),...Array(sup-1).fill(2)],m=kinds.length;
+  for(let j=0;j<m;j++){let p=Math.round((j+1)*(s-1)/(m+1));
+    while(p>0&&(t[p]||t[p-1]||t[p+1]))p--;if(p<=0){p=Math.round((j+1)*(s-1)/(m+1));while(p<s-2&&(t[p]||t[p-1]||t[p+1]))p++}
+    t[p]=kinds[j]}
+  return t});
+const tierOf=n=>{const {k,i}=where(n);return TIERS[k][i]};
+// Spielelemente je Insel: Baustelle ab Insel 3, Schranke ab Insel 5, verdeckte Busse ab Insel 7,
+// Fluss mit Fähre ab Insel 9, danach gemischt. Super schwierige Level bekommen ein Element mehr.
+const INTRO=[['obs',2],['gate',4],['hidden',6],['river',8]];
+const FIRST={};INTRO.forEach(([f,k])=>FIRST[f]=ISL[k].first);
 function features(n){
-  if(n%10===1&&n>20)return {};
-  const R=rng(n*4243+7),f={};
-  if(n>=25&&n<50)f.obs=1;
-  else if(n>=50&&n<75){f.gate=1;if(R()<.35)f.obs=1}
-  else if(n>=75&&n<100){f.hidden=1;if(R()<.4)f[R()<.5?'obs':'gate']=1}
-  else if(n>=100&&n<125){f.river=1;if(R()<.3)f.hidden=1}
-  else if(n>=125){const k=['obs','gate','hidden','river'];shuffle(k,R);const c=1+(R()*(n>170?3:2)|0);k.slice(0,c).forEach(x=>f[x]=1)}
+  const {k}=where(n),tier=tierOf(n),R=rng(n*4243+7),f={};
+  const known=INTRO.filter(([,kk])=>kk<=k).map(([x])=>x);
+  if(!known.length)return f;
+  const newest=INTRO.filter(([,kk])=>kk<=k).pop();
+  if(k<10){if(newest[1]===k||R()<.6)f[newest[0]]=1;else f[known[R()*known.length|0]]=1}
+  else{shuffle(known,R);known.slice(0,1+(R()*(k>15?2:1.6)|0)).forEach(x=>f[x]=1)}
+  if(tier===2){const rest=known.filter(x=>!f[x]);if(rest.length)f[rest[R()*rest.length|0]]=1}
   return f;
 }
 
-// Schwierigkeit pro Level
+// Schwierigkeit pro Level: Insel bestimmt die Grundstufe, die Stufe im Level legt drauf
 function params(n){
-  const t=(n-1)/(LEVELS-1),g=Math.min(1,t*1.6),easy=n>20&&n%10===1;
-  let cols=6+Math.round(6*g),rows=8+Math.round(6*g);
-  if(easy){cols=Math.max(6,cols-3);rows=Math.max(8,rows-3)}
-  const w=n<8?[.6,.4,0,0]:n<15?[.45,.35,.2,0]:n<40?[.38,.32,.18,.12]:[.3,.3,.22,.18];
-  return {cols,rows,w,
-    dens:Math.min(.9,.7+.2*g)-(easy?.1:0),
-    colors:Math.max(3,3+Math.floor(Math.min(n,60)/12)-(easy?2:0)),
-    bays:n<8?4:5,
-    group:easy?2:n<=3?1:n<=15?2:n<=60?3:n<=150?4:5,
-    streets:n<6?0:n<40?1:2,
-    cut:n<15?0:n<80?1:2,
+  const {k}=where(n),tier=tierOf(n),g=k/21;
+  const cols=Math.min(12,6+Math.round(6*Math.min(1,g*1.3))+tier),rows=Math.min(14,8+Math.round(6*Math.min(1,g*1.3))+tier);
+  const w=g<.05?[.6,.4,0,0]:g<.12?[.45,.35,.2,0]:g<.3?[.38,.32,.18,.12]:[.3,.3,.22,.18];
+  return {cols,rows,w,tier,
+    dens:Math.min(.94,.72+.18*g+.04*tier),
+    cap:Math.round((9+g*34)*(1+.2*tier)),
+    colors:Math.min(8,3+Math.floor(g*7)+tier),
+    bays:k<1?4:5,
+    group:Math.min(5,1+Math.floor(g*4.5)),
+    streets:g<.1?0:g<.45?1:2,
+    cut:g<.12?0:g<.5?1:2,
     f:features(n)};
 }
 
@@ -96,7 +111,7 @@ function build(n,p,at){
   if(p.f.river){const r0=Math.floor(rows/2)-1;for(let x=0;x<cols;x++){mask[r0*cols+x]=0;mask[(r0+1)*cols+x]=0}river={r0,r1:r0+1}}
   const obs=[],gates=[],block=new Set();
   if(p.f.obs){
-    const cnt=1+(R()*2|0)+(n>150?1:0);
+    const cnt=1+(R()*2|0)+(p.tier||0);
     for(let i=0;i<cnt;i++)for(let tr=0;tr<30;tr++){
       const w=1+(R()*2|0),h=w===1?2:1+(R()*2|0),x0=R()*(cols-w+1)|0,y0=R()*(rows-h+1)|0,set=new Set();
       let ok=true;for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++){const k=y*cols+x;if(!mask[k]||block.has(k))ok=false;set.add(k)}
@@ -104,15 +119,15 @@ function build(n,p,at){
     }
   }
   if(p.f.gate){
-    const cnt=1+(n>150&&R()<.5?1:0);
+    const cnt=1+(p.tier===2&&R()<.6?1:0);
     for(let i=0;i<cnt;i++){
       const side='rldu'[R()*4|0],along=side==='r'||side==='l'?rows:cols,len=3+(R()*3|0),a=R()*Math.max(1,along-len)|0;
-      gates.push({side,a,b:Math.min(along-1,a+len-1),k:2+(R()*3|0)});
+      gates.push({side,a,b:Math.min(along-1,a+len-1),k:2+(R()*3|0)+(p.tier===2?1:0)});
     }
   }
   const cells=mask.reduce((a,v)=>a+v,0)-block.size;
   const avg=p.w.reduce((a,v,i)=>a+v*TYPES[i].len,0);
-  const target=Math.min(Math.floor(cells*p.dens/avg),7+Math.floor(n*.6));
+  const target=Math.min(Math.floor(cells*p.dens/avg),p.cap);
   const occ=new Array(cols*rows).fill(-1),buses=[];
   // Gewünschte Typen vorher auslosen, dann jeden Bus bis zu 400 Mal zu platzieren versuchen
   const pickType=()=>{let r=R();for(let i=0;i<4;i++){r-=p.w[i];if(r<0)return i}return 0};
@@ -146,7 +161,7 @@ function build(n,p,at){
 // Gültiger Bauversuch pro Level (vorab mit generateSlow berechnet, damit das Laden schnell ist).
 // Zeichen = Versuchsnummer in Basis 36, "-" = Notfall ohne zeitabhängige Elemente.
 // Nach jeder Änderung an build/params/features/solve neu berechnen (siehe tools/attempts.js).
-const AT="00000000000000000000000000010000000000000000002000000000001100110001010000001000000001001000001010200010010010000201100101000220070ed2131200162200622010912306e01d0024d033012a10111609000603920620316751012931b5500517280550";
+const AT="0000000000000000000000000010000100000010200000000000000000000000000000011000100011010000100000101003001100001202002000000210030010021000000050002010000011310000102117420503501500104290316be84-90110h1g41f600k4237h32018511";
 function generateSlow(n){
   const p=params(n),feat=Object.keys(p.f).some(k=>k!=='hidden');
   let best=-1,bestN=-1;
@@ -281,5 +296,5 @@ function solve(s0,L,budget=400000,ms=2500){
   return {path:r,exhausted:nodes>budget};
 }
 
-G.BP={generateSlow,LVER,D,LEVELS,NCOL,MAXEXTRA,TYPES,FIRST,features,params,generate,cellsOf,pathOf,horiz,Qof,fresh,clone,valid,occOf,blockAt,anyExit,apply,won,lost,solve,addBay,removeBus,sortQueue,obsActive,gateOpen,gateFor,ferryBank};
+G.BP={SIZES,ISL,where,tierOf,TIERS,generateSlow,LVER,D,LEVELS,NCOL,MAXEXTRA,TYPES,FIRST,features,params,generate,cellsOf,pathOf,horiz,Qof,fresh,clone,valid,occOf,blockAt,anyExit,apply,won,lost,solve,addBay,removeBus,sortQueue,obsActive,gateOpen,gateFor,ferryBank};
 })(typeof self!=='undefined'?self:globalThis);
