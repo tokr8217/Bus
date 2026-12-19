@@ -47,6 +47,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 #stop{margin:0 10px;border-radius:18px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.35);position:relative;z-index:1;background:#cfc8b8}
 #snake{height:var(--sh,146px);background:repeating-linear-gradient(90deg,transparent 0 31px,rgba(0,0,0,.07) 31px 32px),repeating-linear-gradient(transparent 0 31px,rgba(0,0,0,.07) 31px 32px),linear-gradient(#d8d2c4,#c9c1b0);border-top:6px solid #4a6b55;box-shadow:inset 0 6px 8px -4px rgba(0,0,0,.35)}
 #qc{position:absolute;left:0;top:0;pointer-events:none;z-index:2}
+#qbg{position:absolute;left:0;top:0;pointer-events:none;z-index:1}
 #swb{position:absolute;z-index:4;width:44px;height:44px;border-radius:12px;border:2px solid #fff;background:linear-gradient(#ffb238,#e07a00);box-shadow:0 3px 8px rgba(0,0,0,.45);cursor:pointer;display:grid;place-items:center;padding:0}
 #swb svg{width:24px;height:24px;transition:transform .2s}
 #swb[data-a="1"] svg{transform:scaleX(-1)}
@@ -385,7 +386,7 @@ h1{font-size:23px}
     <span id="qn" aria-label="Wartende Fahrgäste">0</span>
     <div id="nextq" aria-live="polite"></div>
     <div id="bays"></div>
-    <canvas id="qc" aria-hidden="true"></canvas>
+    <canvas id="qbg" aria-hidden="true"></canvas><canvas id="qc" aria-hidden="true"></canvas>
     <button id="swb" hidden data-a="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M9 7l-5 5 5 5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Weiche</span></button>
   </section>
   <p id="intro" hidden>Tippe einen Bus an: Er fährt in Pfeilrichtung los, wenn der Weg frei ist. Fahrgäste steigen nur in Busse ihrer Farbe. Die Zahl auf dem Dach zeigt die Plätze.</p>
@@ -569,6 +570,7 @@ const symSVG=(ci,sz=1)=>`<svg viewBox="-1 -1 2 2"><path d="${SYM[ci]}" fill="#ff
 const busOf=(b,cap,filled)=>busSVG(b.len,cap?'u':b.dir,b.color,cap,filled,b.type,!cap&&b.hidden&&!b.shown,b.cap);
 
 // ---------- Warteschlange (Canvas): Wegform je Level, ein oder zwei Wege ----------
+const DPR=()=>Math.min(2,devicePixelRatio||1);
 const QV={walk:['#ebe5d6','#f7f3ea'],lanes:[],sp:19,W:0,H:0,run:0,last:0,front:{x:0,y:0},mode:null,gate:null,v:null};
 // Ecken einer Linie abrunden und dicht abtasten
 function roundPoly(pts,r){
@@ -592,7 +594,7 @@ function serp(F,x0,x1,top,bot,rows,firstDir){
   P[P.length-1].x=dir>0?QV.W+40:-40;return P;
 }
 function buildPaths(){
-  const st=$('stop'),c=$('qc'),dpr=devicePixelRatio||1,W=st.clientWidth,H=st.clientHeight,sh=$('snake').offsetHeight;
+  const st=$('stop'),c=$('qc'),dpr=DPR(),W=st.clientWidth,H=st.clientHeight,sh=$('snake').offsetHeight;
   QV.W=W;QV.H=H;c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';c.style.height=H+'px';
   const m=16,top=7+30,bot=sh-14,two=!!L.lanes,sh0=L.shape||0;QV.mode=L.lanes?L.lanes.mode:null;
   let polys=[];
@@ -617,7 +619,7 @@ function buildPaths(){
 }
 // Wartebereich einmal vorzeichnen: Schatten, Bordstein, Pflaster mit Fugen, Pfosten mit Gurtband
 function paintWalk(W,H,dpr){
-  const cv=QV.bg||(QV.bg=document.createElement('canvas'));cv.width=W*dpr;cv.height=H*dpr;
+  const cv=$('qbg');cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';
   const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);g.lineCap='round';g.lineJoin='round';
   const t=document.createElement('canvas');t.width=t.height=24;const tg=t.getContext('2d');
   tg.fillStyle=QV.walk[0];tg.fillRect(0,0,24,24);
@@ -700,10 +702,9 @@ function personSprite(ci,j,fr,f){
 }
 function drawP(g,x,y,ci,j,ph,f){const fr=ph?1+(Math.floor(ph/(Math.PI/2))%4+4)%4:0;g.drawImage(personSprite(ci,j%12,fr,f),x-16,y-44,36,50)}
 function drawQ(now){
-  const c=$('qc'),g=c.getContext('2d'),dpr=devicePixelRatio||1;
+  const g=QV.g||(QV.g=$('qc').getContext('2d')),dpr=DPR();
   g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,QV.W,QV.H);
   g.lineCap='round';g.lineJoin='round';
-  if(QV.bg)g.drawImage(QV.bg,0,0,QV.W,QV.H);
   // Schranke mit Zähler (feste Regel) an der Front
   if(QV.mode==='fixed'&&QV.gate){const F=QV.front,{lane,left}=QV.gate,dx=lane?1:-1;
     g.fillStyle='#4a4f57';g.fillRect(F.x-2,F.y-30,4,26);
@@ -724,6 +725,8 @@ function drawQ(now){
     g.globalAlpha=t<.75?1:1-(t-.75)/.25;const x=w.x0+(w.x1-w.x0)*e,y=w.y0+(w.y1-w.y0)*e+6,sc=1-.27*t;g.save();g.translate(x,y);g.scale(sc,sc);drawP(g,0,0,w.c,w.j,now/70,w.x1>w.x0?1:-1);g.restore();g.globalAlpha=1}
 }
 function qloop(now){
+  // Laufende Figuren mit ~30 Bildern pro Sekunde zeichnen: halbiert die Arbeit, sieht gleich aus
+  if(now-QV.last<30){QV.run=requestAnimationFrame(qloop);return}
   const dt=Math.min(.05,(now-QV.last)/1000);QV.last=now;let mv=false;
   for(const ln of QV.lanes)if(ln.qs<ln.qt){ln.qs=Math.min(ln.qt,ln.qs+dt*Math.max(14,(ln.qt-ln.qs)*6)*SP);mv=true}
   QV.walkers=(QV.walkers||[]).filter(w=>now-w.t0<w.dur);
@@ -750,8 +753,8 @@ function renderQueue(v,snap){
 }
 function walker(ci,j,bay,lane){
   if(RM)return;
-  const be=$('bay'+bay),sr=$('stop').getBoundingClientRect();if(!be)return;
-  const br=be.getBoundingClientRect();
+  const be=$('bay'+bay);if(!be)return;
+  const sr=$('stop').getBoundingClientRect(),br={left:be.offsetLeft+sr.left,top:be.offsetTop+sr.top,width:be.offsetWidth};
   (QV.walkers=QV.walkers||[]).push({c:ci,j,x0:QV.front.x,y0:QV.front.y,x1:br.left-sr.left+br.width/2,y1:br.top-sr.top+20,t0:performance.now(),dur:T(320)});
   kickQ();
 }
@@ -1139,7 +1142,7 @@ function win(){
 // Konfetti in Busfarben und kleine Feuerwerke über dem Parkplatz
 function celebrate(){
   if(RM)return;
-  const c=$('fx'),dpr=devicePixelRatio||1,W=innerWidth,H=innerHeight,g=c.getContext('2d');
+  const c=$('fx'),dpr=DPR(),W=innerWidth,H=innerHeight,g=c.getContext('2d');
   c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';c.style.height=H+'px';c.hidden=false;
   const P=[];
   for(let i=0;i<150;i++)P.push({k:0,x:Math.random()*W,y:-20-Math.random()*H*.6,vx:(Math.random()-.5)*1.4,vy:2.2+Math.random()*3,r:Math.random()*6,vr:(Math.random()-.5)*.3,w:6+Math.random()*5,h:4+Math.random()*4,c:PAL[i%8]});
