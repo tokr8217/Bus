@@ -61,6 +61,19 @@ Gehweg, Buchten und Werkzeugleiste. Die Inselkarte (Knopf oben links) zeigt Fort
 Ist eine Insel komplett gelöst, gibt es eine Truhe je nach Sternquote: Bronze (40 Münzen), Silber ab 67 %
 (80 Münzen und 1 Bonus), Gold ab 90 % (150 Münzen und 2 Boni). Wer später mehr Sterne holt, bekommt die Differenz.
 
+## Täglich wiederkommen und Fortschritt
+
+Auf der Inselkarte stehen rechts die Knöpfe Täglich, Shop, Event, Challenge, Profil und Optionen. Ein roter Punkt zeigt, dass dort etwas wartet.
+
+- **Wochenevent:** Jede Woche (ab Montag) gibt es eine Sonderinsel mit eigenem Look und 7 Leveln. Die Level schalten nacheinander frei, ihre Schwierigkeit richtet sich nach deinem Fortschritt. Sind alle 7 geschafft, öffnet sich die Event-Truhe mit 200 Münzen, 2 Boni und 1 Lackierung.
+- **Tägliche Challenge:** Jeden Tag ein neues Level. Die Zeit läuft mit, es gibt aber kein Zeitlimit. Gemessen wird die Bestzeit des Tages und die beste Zeit überhaupt. Der erste Abschluss am Tag bringt 30 Münzen. Die Uhr pausiert, solange die App im Hintergrund ist.
+- **Siegesserie:** Jeder Sieg ohne Hilfe verlängert die Serie (Flamme im Kopf). Ab dem 2. Sieg in Folge gibt es Bonusmünzen: 5, 10, 15, höchstens 20 pro Sieg. Diese Ereignisse beenden die Serie: ein verlorenes Level, ein Neustart nach den ersten Zügen oder ein Sieg mit Hilfe.
+- **Erfolge:** 23 Abzeichen, zum Beispiel für Level, 3-Sterne-Level, Inseln, Truhen, Serien, Fahrgäste, Gebäude und das Album. Jedes bringt einmalig Münzen.
+- **Album:** 12 Lackierungen als Dachmuster, die Busfarbe bleibt erkennbar. Sie kommen aus Truhen: Inseltruhe und Tagestruhe mit 35 % Chance, Event-Truhe immer. Ist das Album voll, gibt es stattdessen 50 Münzen. Eine Lackierung kann im Profil aktiviert werden und gilt dann für alle Busse.
+- **Inselausbau:** Im Inselfenster kann man für Münzen ein Windrad, ein Riesenrad, einen Heißluftballon, einen Spielplatz, ein Strandcafé und einen Leuchtturm bauen. Die Gebäude stehen danach auf der Karte.
+
+Event- und Challenge-Level zählen nicht für den Inselfortschritt. Speichern und Laden gibt es dort nicht.
+
 ## Musik, Sound und Vibration
 
 `audio.js` erzeugt eine eigene Chiptune-Melodie und alle Soundeffekte per Web Audio, ohne Audiodateien.
