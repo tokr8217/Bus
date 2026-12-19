@@ -44,7 +44,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 
 /* Haltestelle: geschwungene Warteschlange (Canvas) und Buchten */
 #stop{margin:0 10px;border-radius:18px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.35);position:relative;z-index:1;background:#cfc8b8}
-#snake{height:var(--sh,132px);background:repeating-linear-gradient(90deg,transparent 0 31px,rgba(0,0,0,.07) 31px 32px),repeating-linear-gradient(transparent 0 31px,rgba(0,0,0,.07) 31px 32px),linear-gradient(#d8d2c4,#c9c1b0);border-top:6px solid #4a6b55;box-shadow:inset 0 6px 8px -4px rgba(0,0,0,.35)}
+#snake{height:var(--sh,146px);background:repeating-linear-gradient(90deg,transparent 0 31px,rgba(0,0,0,.07) 31px 32px),repeating-linear-gradient(transparent 0 31px,rgba(0,0,0,.07) 31px 32px),linear-gradient(#d8d2c4,#c9c1b0);border-top:6px solid #4a6b55;box-shadow:inset 0 6px 8px -4px rgba(0,0,0,.35)}
 #qc{position:absolute;left:0;top:0;pointer-events:none;z-index:2}
 .sign{position:absolute;left:6px;width:28px;height:45px;z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
 #qn{position:absolute;right:8px;top:12px;font-weight:700;font-size:14px;background:var(--ink);color:#fff;border-radius:999px;padding:2px 10px;z-index:3}
@@ -145,11 +145,11 @@ button.bay span{width:30px;height:30px;border-radius:50%;background:radial-gradi
 #tint{position:fixed;inset:0;pointer-events:none;z-index:3;transition:background .6s}
 /* Inselkarte */
 .ov.map{padding:0;place-items:stretch;background:#0d4f7a}
-.mapwrap{display:flex;flex-direction:column;height:100%;max-width:560px;width:100%;margin:0 auto;padding-top:env(safe-area-inset-top)}
+.mapwrap{display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:0;max-width:560px;width:100%;margin:0 auto;padding-top:env(safe-area-inset-top)}
 .maphead{display:flex;align-items:center;gap:10px;padding:10px 14px;color:#fff;background:linear-gradient(rgba(5,30,55,.85),rgba(5,30,55,0))}
 .maphead h2{margin:0;flex:1;font-size:26px;font-weight:800;text-shadow:0 2px 6px rgba(0,0,0,.5)}
 .maphead span{font-weight:700;display:flex;align-items:center;gap:4px}
-#mapScroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;
+#mapScroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
   background:radial-gradient(120% 60% at 30% 20%,#2fa3c9 0%,#1677a6 40%,#0d4f7a 100%) fixed,#0d4f7a}
 #mapIn{position:relative;margin:0 auto;width:100%;max-width:520px}
 #mapIn>svg.route{position:absolute;left:0;top:0;pointer-events:none}
@@ -161,6 +161,18 @@ button.bay span{width:30px;height:30px;border-radius:50%;background:radial-gradi
 .isl.cur svg{filter:drop-shadow(0 0 10px rgba(255,240,150,.9))}
 .isl .chest{position:absolute;right:16px;top:16px;width:30px;height:26px}
 .wave{position:absolute;pointer-events:none;opacity:.35}
+#mapIn .node{position:absolute;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;border:3px solid #fff;background:radial-gradient(circle at 35% 30%,#ffffff,#d5dde5);color:#23324a;font:800 15px Rubik,sans-serif;box-shadow:0 3px 6px rgba(0,0,0,.45);cursor:pointer;padding:0;display:grid;place-items:center}
+#mapIn .node b{line-height:1}
+#mapIn .node i{position:absolute;top:38px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;color:#ffd43b;text-shadow:0 1px 2px #000;white-space:nowrap;letter-spacing:1px}
+#mapIn .node.done{background:radial-gradient(circle at 35% 30%,#fff3b0,#f5c02a 55%,#b88a0e);color:#4a3300}
+#mapIn .node.lock{background:radial-gradient(circle at 35% 30%,#b9c0c7,#7d868f);color:#4b545c;border-color:#c8ced4}
+#mapIn .node.cur{box-shadow:0 0 0 4px rgba(255,255,255,.5),0 0 18px 6px rgba(255,236,140,.9);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.islname{position:absolute;transform:translateX(-50%);border:0;background:rgba(10,30,50,.72);color:#fff;border-radius:12px;padding:5px 12px;font:800 15px Rubik,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.islname small{display:block;font-size:11px;font-weight:600;opacity:.9}
+.mchest{position:absolute;width:44px;height:36px;margin:-18px 0 0 -22px;border:0;background:none;padding:0;cursor:pointer}
+.mchest svg{width:44px;height:36px}
+.mchest span{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font:800 13px Rubik,sans-serif;color:#fff;text-shadow:0 1px 2px #000}
 /* Inselansicht und Truhe */
 .tiers{display:flex;justify-content:center;gap:8px;margin:0 0 12px;flex-wrap:wrap}
 .tiers span{font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;background:#eef1f4;color:#56657a}
@@ -171,7 +183,7 @@ button.bay span{width:30px;height:30px;border-radius:50%;background:radial-gradi
 @keyframes lid{to{transform:rotate(-28deg) translateY(-6px)}}
 #chestList{list-style:none;padding:0;margin:0 0 16px}
 #chestList li{font-weight:700;font-size:17px;margin:4px 0;display:flex;align-items:center;justify-content:center;gap:6px}
-@media (prefers-reduced-motion:reduce){#chestArt .lid{animation:none;transform:rotate(-28deg) translateY(-6px)}#winStars svg,.bus.hint,.coinpill.bump{animation:none}.bus.hint{filter:drop-shadow(0 0 5px #ffd400)}#toast,.tg,.tg::after{transition:none}}
+@media (prefers-reduced-motion:reduce){#mapIn .node.cur{animation:none}#chestArt .lid{animation:none;transform:rotate(-28deg) translateY(-6px)}#winStars svg,.bus.hint,.coinpill.bump{animation:none}.bus.hint{filter:drop-shadow(0 0 5px #ffd400)}#toast,.tg,.tg::after{transition:none}}
 </style>
 </head>
 <body>
@@ -334,11 +346,11 @@ function busSVG(L,dir,ci,cap,filled,type=0,hidden=false,label){
 const busOf=(b,cap,filled)=>busSVG(b.len,cap?'u':b.dir,b.color,cap,filled,b.type,!cap&&b.hidden&&!b.shown,b.cap);
 
 // ---------- Warteschlange als Schlangenlinie (Canvas) ----------
-const QV={walk:['#ebe5d6','#f7f3ea'],qs:0,qt:0,q:[],walkers:[],segs:[],total:0,sp:15,W:0,H:0,run:0,last:0,front:{x:0,y:0},path:null};
+const QV={walk:['#ebe5d6','#f7f3ea'],qs:0,qt:0,q:[],walkers:[],segs:[],total:0,sp:19,W:0,H:0,run:0,last:0,front:{x:0,y:0},path:null};
 function buildSnake(){
   const st=$('stop'),c=$('qc'),dpr=devicePixelRatio||1,W=st.clientWidth,H=st.clientHeight,sh=$('snake').offsetHeight;
   QV.W=W;QV.H=H;c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';c.style.height=H+'px';
-  const m=14,top=7+m,bot=sh-12,rows=4,gap=(bot-top)/(rows-1),r=gap/2,x0=m+r,x1=W-m-r,fx=m+30,segs=[];
+  const m=14,top=7+m+16,bot=sh-12,rows=3,gap=(bot-top)/(rows-1),r=gap/2,x0=m+r,x1=W-m-r,fx=m+30,segs=[];
   let y=bot,dir=1;
   segs.push({t:'l',x0:fx,y0:y,x1:x1,y1:y});
   for(let i=1;i<rows;i++){
@@ -364,11 +376,11 @@ function pointAt(d){
 }
 // Fahrgast in Seitenansicht: Füße bei (x,y), Blick in Richtung f (1 rechts, -1 links).
 // ph: Gehphase (Beine und Arme schwingen), sc: Größe. Merkmale ergeben sich fest aus j.
-const PANTS=['#2b3a55','#3b3b3b','#6b5a45','#4a5a6a','#24324a'],SHOES=['#1d1d1d','#5a3a22','#f2f2f2'];
+const PANTS=['#2b3a55','#3b3b3b','#6b5a45','#4a5a6a','#24324a'],SHOES=['#1d1d1d','#5a3a22','#2b2b2b'];
 function person(g,x,y,ci,j,ph,f=1,sc=1){
   const c=PAL[ci],sk=SKIN[(j*7+3)%4],hr=HAIR[(j*5+1)%4],hair=(j*11+2)%5,acc=(j*13+5)%7,pt=PANTS[(j*3+1)%5],shoe=SHOES[(j*7)%3];
   g.save();g.translate(x,y);g.scale(f*sc,sc);
-  const sw=Math.sin(ph)*.55,bob=Math.abs(Math.cos(ph))*1.1*(ph?1:0);
+  const sw=Math.sin(ph)*.55,bob=Math.abs(Math.cos(ph))*1.1*(ph?1:0),OL='rgba(20,24,32,.85)';
   g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.ellipse(0,1,6,1.7,0,0,7);g.fill();
   g.translate(0,-bob);
   if(acc===6){g.fillStyle='#5a6b7d';g.fillRect(-12,-9,6,8);g.fillStyle='#2c3440';g.fillRect(-11,-11,.8,2);g.fillRect(-7.6,-11,.8,2);g.fillRect(-11,-11,4.2,.9);g.fillStyle='#222';g.beginPath();g.arc(-11,0,.9,0,7);g.arc(-7,0,.9,0,7);g.fill()}
@@ -382,14 +394,14 @@ function person(g,x,y,ci,j,ph,f=1,sc=1){
   if(acc===4||acc===5){g.fillStyle=acc===4?'#3f5a3a':'#6b3a5a';g.beginPath();g.roundRect(-7.6,-18.5,4.4,8.5,1.6);g.fill()}
   // Oberkörper mit Licht von vorn oben
   let gr=g.createLinearGradient(-4,-19,4,-9);gr.addColorStop(0,shade(c,.3));gr.addColorStop(1,shade(c,-.3));
-  g.fillStyle=gr;g.beginPath();g.roundRect(-4.2,-19.5,8.4,11.5,3.2);g.fill();
+  g.fillStyle=gr;g.strokeStyle=OL;g.lineWidth=.9;g.beginPath();g.roundRect(-4.2,-19.5,8.4,11.5,3.2);g.fill();g.stroke();
   // vorderer Arm mit Hand
   g.strokeStyle=c;g.lineWidth=2.4;g.beginPath();g.moveTo(.6,-17.2);g.lineTo(Math.sin(sw)*5+.6,-10.8);g.stroke();
   g.fillStyle=sk;g.beginPath();g.arc(Math.sin(sw)*5+.6,-10.2,1.25,0,7);g.fill();
   // Kopf
   gr=g.createRadialGradient(1,-25,.5,0,-23.5,5);gr.addColorStop(0,shade(sk,.25));gr.addColorStop(1,shade(sk,-.18));
   g.fillStyle=sk;g.fillRect(-1,-21,2,2);
-  g.fillStyle=gr;g.beginPath();g.arc(0,-24,4.3,0,7);g.fill();
+  g.fillStyle=gr;g.strokeStyle=OL;g.lineWidth=.8;g.beginPath();g.arc(0,-24,4.3,0,7);g.fill();g.stroke();
   g.fillStyle=hr;
   if(hair===0){g.beginPath();g.arc(0,-24.6,4.4,Math.PI*1.05,Math.PI*.05);g.lineTo(-4.4,-23);g.fill()}
   else if(hair===1){g.beginPath();g.arc(0,-24.6,4.5,Math.PI*.95,Math.PI*.1);g.lineTo(-1,-19);g.lineTo(-5,-19.5);g.fill()}
@@ -406,8 +418,7 @@ function drawQ(now){
   g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,QV.W,QV.H);
   if(QV.path){g.lineCap='round';g.lineJoin='round';
     g.strokeStyle='rgba(0,0,0,.22)';g.lineWidth=24;g.stroke(QV.path);
-    g.strokeStyle=QV.walk[0];g.lineWidth=20;g.stroke(QV.path);
-    g.strokeStyle=QV.walk[1];g.lineWidth=13;g.stroke(QV.path);}
+    g.strokeStyle=QV.walk[0];g.lineWidth=22;g.stroke(QV.path);}
   const moving=QV.qs<QV.qt-.001,maxN=Math.floor(QV.total/QV.sp)+2,q=QV.q,base=Math.floor(QV.qs);
   // Reihen von oben nach unten zeichnen, damit vordere Figuren hinten liegende überdecken
   const list=[];
@@ -418,9 +429,9 @@ function drawQ(now){
     list.push([p.y,p.x,j,f]);
   }
   list.sort((a,b)=>a[0]-b[0]);
-  for(const [py,px,j,f] of list)person(g,px,py+6,q[j],j,moving&&!RM?now/90+j*1.7:0,f);
+  for(const [py,px,j,f] of list)person(g,px,py+7,q[j],j,moving&&!RM?now/90+j*1.7:0,f,1.3);
   for(const w of QV.walkers){const t=Math.min(1,(now-w.t0)/w.dur),e=t*t*(3-2*t);
-    g.globalAlpha=t<.75?1:1-(t-.75)/.25;person(g,w.x0+(w.x1-w.x0)*e,w.y0+(w.y1-w.y0)*e+6,w.c,w.j,now/70,w.x1>w.x0?1:-1,1-.2*t);g.globalAlpha=1}
+    g.globalAlpha=t<.75?1:1-(t-.75)/.25;person(g,w.x0+(w.x1-w.x0)*e,w.y0+(w.y1-w.y0)*e+6,w.c,w.j,now/70,w.x1>w.x0?1:-1,1.3-.3*t);g.globalAlpha=1}
 }
 function qloop(now){
   const dt=Math.min(.05,(now-QV.last)/1000);QV.last=now;
@@ -476,7 +487,7 @@ function load(n,from){
   ['ovWin','ovLose','ovMenu','ovShop','ovSet','ovInfo','ovMap','ovChest'].forEach(id=>$(id).hidden=true);
   $('title').textContent='Level '+n;
   {const isl=W.islandOf(n);$('isln').textContent=`${isl.name} · ${n-isl.first+1}/${isl.size}`;applyLook(isl)}
-  $('intro').hidden=n>2;
+  $('intro').hidden=n>1;
   const gr=$('grid');gr.querySelectorAll('.bus').forEach(e=>e.remove());
   L.buses.forEach(b=>{const e=document.createElement('button');e.className='bus';
     e.setAttribute('aria-label',`Bus, ${b.cap} Plätze, fährt nach ${{r:'rechts',l:'links',u:'oben',d:'unten'}[b.dir]}`);
@@ -881,24 +892,60 @@ const chestSVG=(t,small)=>{const c=TIER[t]?TIER[t].c:'#8a6a4a',d=shade(c,-.35);
   <rect x="40" y="58" width="8" height="52" fill="url(#cm${small?'s':''})"/><rect x="102" y="58" width="8" height="52" fill="url(#cm${small?'s':''})"/>
   <rect x="66" y="66" width="18" height="20" rx="3" fill="url(#cm${small?'s':''})"/><circle cx="75" cy="74" r="3" fill="#2a1a0c"/>
   <g class="lid"><path d="M25 58V44a20 20 0 0 1 20-20h60a20 20 0 0 1 20 20v14z" fill="url(#cw${small?'s':''})"/><path d="M25 50h100v8H25z" fill="url(#cm${small?'s':''})"/><rect x="40" y="25" width="8" height="33" fill="url(#cm${small?'s':''})"/><rect x="102" y="25" width="8" height="33" fill="url(#cm${small?'s':''})"/></g>`};
+// Inselkarte: ein durchgehender Weg durch alle Level. Auf den Inseln eine Straße von Station zu Station,
+// dazwischen eine gestrichelte Fährlinie. Inselgröße ergibt sich aus der Zahl ihrer Level.
+function smooth(pts){
+  if(pts.length<2)return '';
+  let d=`M${pts[0].x} ${pts[0].y}`;
+  for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+    d+=`C${(p1.x+(p2.x-p0.x)/6).toFixed(1)} ${(p1.y+(p2.y-p0.y)/6).toFixed(1)} ${(p2.x-(p3.x-p1.x)/6).toFixed(1)} ${(p2.y-(p3.y-p1.y)/6).toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`}
+  return d;
+}
 function map(){
-  const box=$('mapIn'),Wd=Math.min(520,$('mapScroll').clientWidth||innerWidth),rowH=180,pad=30,isls=W.ISLANDS;
-  const pts=isls.map((x,i)=>({x:Wd*(i%2?.7:.3)+((i*37)%3-1)*14,y:pad+i*rowH+65}));
-  box.style.height=(pad*2+isls.length*rowH)+'px';
-  let route='';for(let i=1;i<pts.length;i++){const a={x:pts[i-1].x,y:pts[i-1].y+108},b={x:pts[i].x,y:pts[i].y-58};route+=`M${a.x} ${a.y}C${a.x} ${(a.y+b.y)/2} ${b.x} ${(a.y+b.y)/2} ${b.x} ${b.y}`}
-  let waves='';for(let i=0;i<40;i++){const x=(i*97)%Wd,y=(i*173)%(isls.length*rowH);waves+=`<path d="M${x} ${y}q6 -4 12 0t12 0" stroke="#fff" stroke-width="1.4" fill="none" opacity=".25"/>`}
-  const curI=W.islandOf(G?G.n:1).i;
-  let h=`<svg class="route" width="${Wd}" height="${pad*2+isls.length*rowH}">${waves}<path d="${route}" stroke="rgba(0,0,0,.25)" stroke-width="5" fill="none" stroke-dasharray="2 12" stroke-linecap="round" transform="translate(1 2)"/><path d="${route}" stroke="#fff" stroke-width="5" fill="none" stroke-dasharray="2 12" stroke-linecap="round"/></svg>`;
-  let tot=0;
-  isls.forEach((isl,i)=>{const {st,done,max}=islStats(isl),lock=isl.first>save.unlocked,ch=save.chests[isl.i]|0;tot+=st;
-    h+=`<button class="isl${i===curI?' cur':''}" data-i="${i}" style="left:${pts[i].x}px;top:${pts[i].y-65}px" aria-label="${isl.name}${lock?', gesperrt':`, ${done} von ${isl.size} Level, ${st} von ${max} Sternen`}">${W.islandSVG(isl,lock)}`+
-      (lock?`<svg class="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2.5" fill="#f1f3f5" stroke="#5a6470" stroke-width="1.2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#f1f3f5" stroke-width="2.4"/><circle cx="12" cy="15.5" r="1.8" fill="#5a6470"/></svg>`:'')+
-      (ch?`<svg class="chest" viewBox="0 0 150 120">${chestSVG(ch,true)}</svg>`:'')+
-      `<b>${isl.name}</b><small>${lock?'gesperrt':`${done}/${isl.size} · ★ ${st}/${max}`}</small></button>`});
-  box.innerHTML=h;
+  const sc=$('mapScroll'),Wd=Math.min(520,sc.clientWidth||innerWidth),box=$('mapIn'),step=66;
+  W.resetIds(50000);
+  const rnd=k=>{let a=k*7919+17;return()=>{a=a*16807%2147483647;return a/2147483647}};
+  let y=110,svgW='',svgI='',html='',ferry='',tot=0;const nodes=[];let curNode=null;
+  W.ISLANDS.forEach((isl,k)=>{
+    const R=rnd(k+1),lk=W.look(isl),locked=isl.first>save.unlocked;
+    const amp=Wd*(.1+.2*R()),cx=Wd*(.5+(R()-.5)*.2),ph=R()*6,fr=.7+R()*.5;
+    const pts=[];for(let i=0;i<isl.size;i++)pts.push({x:cx+amp*Math.sin(i*fr+ph),y:y+i*step,n:isl.first+i});
+    // Inselform: Vereinigung vieler Kreise entlang der Straße plus einiger Ausbuchtungen
+    const samp=[];for(let i=0;i<pts.length;i++){samp.push(pts[i]);if(pts[i+1])for(let t=1;t<4;t++)samp.push({x:pts[i].x+(pts[i+1].x-pts[i].x)*t/4,y:pts[i].y+(pts[i+1].y-pts[i].y)*t/4})}
+    samp.push({x:pts[0].x,y:pts[0].y-30},{x:pts[pts.length-1].x,y:pts[pts.length-1].y+30});
+    const lobes=[];for(let i=0;i<Math.ceil(isl.size/2)+1;i++){const p=samp[R()*samp.length|0];lobes.push({x:p.x+(R()-.5)*90,y:p.y+(R()-.5)*40,r:26+R()*26})}
+    const circ=(r,extra)=>samp.map(p=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}"/>`).join('')+lobes.map(l=>`<circle cx="${l.x.toFixed(1)}" cy="${l.y.toFixed(1)}" r="${(l.r+extra).toFixed(1)}"/>`).join('');
+    svgW+=`<g fill="#8fe6ea" opacity=".35">${circ(82,30)}</g>`;
+    let g=`<g fill="#000" opacity=".18" transform="translate(4 7)">${circ(58,6)}</g><g fill="#ead6a0">${circ(58,6)}</g><g fill="${lk.ground}">${circ(46,-6)}</g>`;
+    // Deko seitlich der Straße
+    for(let i=0;i<isl.size*2.6+3;i++){const p=samp[(R()*samp.length)|0],side=R()<.5?-1:1,dx=side*(26+R()*16),kind=lk.deco[(R()*lk.deco.length)|0];
+      g+=W.deco(kind,p.x+dx,p.y+(R()-.5)*20,8+R()*4,k*100+i)}
+    {const p=pts[Math.floor(pts.length/2)],side=p.x<cx?1:-1;g+=W.mark(lk.land,p.x+side*44,p.y,k)}
+    // Straße
+    const road=smooth(pts);
+    g+=`<path d="${road}" stroke="rgba(0,0,0,.3)" stroke-width="16" fill="none" stroke-linecap="round" transform="translate(1 2)"/><path d="${road}" stroke="${shade(lk.walk[0],-.25)}" stroke-width="15" fill="none" stroke-linecap="round"/><path d="${road}" stroke="${lk.walk[0]}" stroke-width="11" fill="none" stroke-linecap="round"/>`;
+    if(locked)g+=`<g fill="#5d6873" opacity=".55">${circ(58,6)}</g>`;
+    svgI+=g;
+    // Fährlinie zur nächsten Insel
+    const last=pts[pts.length-1];
+    const nextY=y+(isl.size-1)*step+250;
+    if(k<W.ISLANDS.length-1){const R2=rnd(k+2),nAmp=Wd*(.1+.2*R2()),ncx=Wd*(.5+(R2()-.5)*.2),nph=R2()*6,nx=ncx+nAmp*Math.sin(nph);
+      ferry+=`M${last.x} ${last.y+20}C${last.x+(last.x<Wd/2?120:-120)} ${last.y+90} ${nx+(nx<Wd/2?120:-120)} ${nextY-90} ${nx} ${nextY-20}`}
+    // Namensschild, Stationen, Truhe
+    const {st,done,max}=islStats(isl),ch=save.chests[isl.i]|0;tot+=st;
+    html+=`<button class="islname" data-i="${k}" style="left:${pts[0].x}px;top:${pts[0].y-62}px">${isl.name}<small>${locked?'gesperrt':`${done}/${isl.size} · ★ ${st}/${max}`}</small></button>`;
+    pts.forEach(p=>{const sn=save.stars[p.n]|0,lock=p.n>save.unlocked,cur=G&&p.n===G.n;
+      html+=`<button class="node${sn?' done':''}${lock?' lock':''}${cur?' cur':''}" data-n="${p.n}" style="left:${p.x}px;top:${p.y}px" ${lock?'aria-disabled="true"':''} aria-label="Level ${p.n}${sn?`, ${sn} Sterne`:''}${lock?', gesperrt':''}"><b>${p.n}</b>${sn?`<i>${'★'.repeat(sn)}${'☆'.repeat(3-sn)}</i>`:''}</button>`;
+      if(cur)curNode=p});
+    html+=`<button class="mchest" data-i="${k}" style="left:${last.x+(last.x<Wd/2?54:-54)}px;top:${last.y+4}px" aria-label="Truhe ${isl.name}"><svg viewBox="0 0 150 120">${chestSVG(ch||1,true)}</svg>${ch?'':'<span>?</span>'}</button>`;
+    y=nextY;
+  });
+  const H=y-60;
+  box.style.height=H+'px';
+  box.innerHTML=`<svg class="route" width="${Wd}" height="${H}">${svgW}<path d="${ferry}" stroke="rgba(0,0,0,.2)" stroke-width="5" fill="none" stroke-dasharray="1 12" stroke-linecap="round" transform="translate(1 2)"/><path d="${ferry}" stroke="#fff" stroke-width="5" fill="none" stroke-dasharray="1 12" stroke-linecap="round"/>${svgI}</svg>`+html;
   $('mapStars').innerHTML=`★ ${tot}/${N*3}`;
   $('ovMap').hidden=false;
-  const sc=$('mapScroll');sc.scrollTop=Math.max(0,pts[curI].y-sc.clientHeight/2);
+  if(curNode)requestAnimationFrame(()=>{sc.scrollTop=Math.max(0,curNode.y-sc.clientHeight/2)});
 }
 function islandPanel(i){
   const isl=W.ISLANDS[i],{st,done,max}=islStats(isl),ch=save.chests[i]|0,s=save.stars;
@@ -942,7 +989,9 @@ function updSet(){
 }
 
 $('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)load(+b.dataset.n)});
-$('mapIn').addEventListener('click',e=>{const b=e.target.closest('.isl');if(!b)return;const isl=W.ISLANDS[+b.dataset.i];if(isl.first>save.unlocked){toast('Diese Insel wird mit Level '+isl.first+' freigeschaltet.');return}islandPanel(+b.dataset.i)});
+$('mapIn').addEventListener('click',e=>{const nd=e.target.closest('.node'),il=e.target.closest('.islname,.mchest');
+  if(nd){const n=+nd.dataset.n;if(n>save.unlocked){toast('Erst Level '+save.unlocked+' schaffen.');return}load(n);return}
+  if(il){const isl=W.ISLANDS[+il.dataset.i];if(isl.first>save.unlocked){toast('Diese Insel wird mit Level '+isl.first+' freigeschaltet.');return}islandPanel(+il.dataset.i)}});
 $('mapX').addEventListener('click',()=>$('ovMap').hidden=true);
 $('chestOk').addEventListener('click',showChest);
 $('menu').addEventListener('click',menu);

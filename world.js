@@ -117,5 +117,9 @@ function landmark(k,x,y,R){
   return '';
 }
 
-G.WORLD={ISLANDS,islandOf,look,groundBg,stopBg,cloudsBg,islandSVG,THEMES:T};
+// Für die Inselkarte: einzelne Deko-Objekte und Wahrzeichen (uid-Präfix vermeidet doppelte Verlaufs-IDs)
+function deco(kind,x,y,r,seed){const R=rng(seed+1);return DECO[kind](x,y,r,R)}
+function mark(kind,x,y,seed){return landmark(kind,x,y,rng(seed+3))}
+function resetIds(p){uid=p}
+G.WORLD={ISLANDS,islandOf,look,groundBg,stopBg,cloudsBg,islandSVG,deco,mark,resetIds,THEMES:T};
 })(self);
