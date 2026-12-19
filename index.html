@@ -217,6 +217,45 @@ button.bay span{width:30px;height:30px;border-radius:50%;background:radial-gradi
 .dbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd43b,#f08c00);border-radius:99px;transition:width .4s}
 #stList{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;text-align:left;margin:8px 0 16px}
 #stList b{text-align:right}
+#stList.achl b,#stList.alb b{text-align:left}
+.achl>div>span{flex:1;line-height:1.3}
+/* Serie, Profil, Event, Challenge, Ausbau */
+.srow2{display:flex;justify-content:center;align-items:center;gap:6px}
+.ser{display:inline-flex;align-items:center;gap:1px;font:800 12px Rubik,sans-serif;color:#fff;background:linear-gradient(#ff922b,#e8590c);border-radius:99px;padding:0 7px 0 4px;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.ser svg{width:12px;height:12px}
+.ser[hidden]{display:none}
+.tabs{display:flex;gap:6px;justify-content:center;margin:0 0 12px}
+.tabs button{flex:1;min-height:38px;border:0;border-radius:10px;background:#e7eef4;font:700 14px Rubik,sans-serif;color:#2a3442;cursor:pointer}
+.tabs button.on{background:linear-gradient(#ffe27a,#f2b51d);color:#4a3300}
+.stats{max-height:92dvh;display:flex;flex-direction:column}
+#stList.achl{display:flex;flex-direction:column;gap:6px;text-align:left;max-height:52vh;overflow:auto;margin-bottom:12px}
+.achl>div{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:#eef1f4;font-size:14px}
+.achl>div.on{background:#fff1c7}
+.achl>div>svg{width:28px;height:28px;flex:none}
+.achl>div>small{margin-left:auto;font-weight:700;color:#8a5a00;white-space:nowrap;display:flex;align-items:center;gap:2px}
+.achl small .coin{width:14px;height:14px}
+#stList.alb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:52vh;overflow:auto;margin-bottom:12px}
+.alb>div{border-radius:12px;background:#eef1f4;padding:6px;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px}
+.alb>div.on{box-shadow:inset 0 0 0 3px #e0a210;background:#fff1c7}
+.alb>div.no{opacity:.5}
+.alb svg{width:84px;height:28px}
+.alb button{min-height:30px;border:0;border-radius:8px;padding:0 8px;font:700 11px Rubik,sans-serif;background:#2a3442;color:#fff;cursor:pointer}
+#evL{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:6px 0 10px}
+#evL button{height:52px;border:0;border-radius:10px;background:#e7eef4;font:800 15px Rubik,sans-serif;color:#2a3442;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:0}
+#evL button.done{background:#fff1c7}
+#evL button:disabled{opacity:.4;cursor:default}
+#evL i{font-style:normal;font-size:8px;color:#c58a00}
+.chs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 14px}
+.chs div{background:#eef1f4;border-radius:12px;padding:8px;font-size:12px;color:#56657a}
+.chs b{display:block;font-size:20px;color:#2a3442}
+#build{border-top:1px solid #e3e9ef;margin-top:4px;padding-top:10px;text-align:left}
+#build h3{margin:0 0 8px;font-size:17px;text-align:center}
+#build div{display:flex;align-items:center;gap:8px;padding:5px 0}
+#build span{flex:1;font-weight:600;font-size:14px}
+#build button{min-height:36px;border:0;border-radius:10px;padding:0 10px;font:700 13px Rubik,sans-serif;background:linear-gradient(#ffe27a,#f2b51d);color:#4a3300;display:inline-flex;align-items:center;gap:3px;cursor:pointer}
+#build button:disabled{opacity:.45;cursor:default}
+#build button .coin{width:13px;height:13px}
+#build em{font-style:normal;color:#2b8a3e;font-weight:800;font-size:13px}
 /* Inselansicht und Truhe */
 .tiers{display:flex;justify-content:center;gap:8px;margin:0 0 12px;flex-wrap:wrap}
 .tiers span{font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;background:#eef1f4;color:#56657a}
@@ -235,7 +274,7 @@ button.bay span{width:30px;height:30px;border-radius:50%;background:radial-gradi
   <header>
     <button class="ib" id="menu" aria-label="Zurück zur Inselkarte"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button class="ib" id="setb" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
-    <div class="htitle"><h1 id="title">Level 1</h1><div id="stars" role="img"></div><div class="isln" id="isln"></div></div>
+    <div class="htitle"><h1 id="title">Level 1</h1><div class="srow2"><div id="stars" role="img"></div><span id="ser" class="ser" hidden></span></div><div class="isln" id="isln"></div></div>
     <button class="coinpill" id="coins" aria-label="Münzen und Boni"><svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="url(#coing)"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#c88d12" stroke-width="1.4"/></svg><span id="cn">0</span></button>
     <button class="ib" id="again" aria-label="Level neu starten"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg></button>
   </header>
@@ -280,15 +319,19 @@ button.bay span{width:30px;height:30px;border-radius:50%;background:radial-gradi
   <nav class="mapside" aria-label="Menü">
     <button id="mDaily" aria-label="Tägliche Belohnung"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2" fill="#ffe27a"/><path d="M12 8v13M3 13h18"/><path d="M12 8c-2-4-6-4-6-1.5S10 8 12 8zm0 0c2-4 6-4 6-1.5S14 8 12 8z"/></svg><span>Täglich</span><i class="dot" id="mDot" hidden></i></button>
     <button id="mShop" aria-label="Shop und Boni"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.5 11h-13z" fill="#ffd2e3"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/></svg><span>Shop</span></button>
-    <button id="mStats" aria-label="Statistik"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-6"/></svg><span>Statistik</span></button>
+    <button id="mEvent" aria-label="Wochenevent"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4" /><path d="M5 4h12l-3 4 3 4H5" fill="#ff8787"/></svg><span>Event</span><i class="dot" id="eDot" hidden></i></button>
+    <button id="mChal" aria-label="Tägliche Herausforderung"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8" fill="#d0ebff"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Challenge</span><i class="dot" id="cDot" hidden></i></button>
+    <button id="mStats" aria-label="Profil mit Erfolgen, Album und Statistik"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z" fill="#ffe27a"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg><span>Profil</span></button>
     <button id="mSet" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Optionen</span></button>
   </nav></div></div>
-<div class="ov" id="ovMenu" hidden><div class="card"><h2 id="islT">Insel</h2><p id="lvsum"></p><div class="tiers" id="tiers"></div><div id="lv"></div><button class="btn alt" id="close">Zur Karte</button></div></div>
+<div class="ov" id="ovMenu" hidden><div class="card"><h2 id="islT">Insel</h2><p id="lvsum"></p><div class="tiers" id="tiers"></div><div id="lv"></div><div id="build"></div><button class="btn alt" id="close">Zur Karte</button></div></div>
 <div class="ov" id="ovChest" hidden style="z-index:5"><div class="card"><h2 id="chestT">Insel abgeschlossen!</h2><p id="chestP"></p><svg id="chestArt" viewBox="0 0 150 120"></svg><ul id="chestList"></ul><button class="btn" id="chestOk">Einsammeln</button></div></div>
 <div class="ov" id="ovShop" hidden><div class="card shop"><h2>Boni</h2><p class="bal"><span id="scoin"></span><b id="sc">0</b> Münzen</p><div id="shopl"></div><p class="note">Ein eingesetzter Bonus zählt als Hilfe und kann einen Stern kosten. Münzen gibt es für jeden Sieg: 10 pro Stern, bei Wiederholung ein Drittel.</p><button class="btn alt" id="shopClose">Schließen</button></div></div>
 <div class="ov" id="ovLeave" hidden><div class="card"><h2>Level verlassen?</h2><p>Dein Spielstand wird gespeichert. Du kannst später genau hier weitermachen.</p><button class="btn" id="leaveYes">Zur Inselkarte</button><button class="btn alt" id="leaveNo">Weiterspielen</button></div></div>
 <div class="ov" id="ovDaily" hidden><div class="card daily"><h2>Tägliche Belohnung</h2><p id="dSub"></p><div id="dCal"></div><button class="btn" id="dClaim">Abholen</button><div class="dchest"><b>Tagestruhe</b><div class="dbar"><i id="dBar"></i></div><p id="dTxt"></p><button class="btn alt" id="dChest">Truhe öffnen</button></div><button class="btn alt" id="dClose">Schließen</button></div></div>
-<div class="ov" id="ovStats" hidden><div class="card stats"><h2>Statistik</h2><div id="stList"></div><button class="btn alt" id="stClose">Schließen</button></div></div>
+<div class="ov" id="ovStats" hidden><div class="card stats"><h2>Profil</h2><div class="tabs" id="pTabs"><button data-t="ach" class="on">Erfolge</button><button data-t="alb">Album</button><button data-t="sta">Statistik</button></div><div id="stList"></div><button class="btn alt" id="stClose">Schließen</button></div></div>
+<div class="ov" id="ovEvent" hidden><div class="card"><h2 id="evT">Wochenevent</h2><p id="evP"></p><div id="evL"></div><p id="evC" class="note"></p><button class="btn" id="evGo">Spielen</button><button class="btn alt" id="evX">Schließen</button></div></div>
+<div class="ov" id="ovChal" hidden><div class="card"><h2>Tägliche Herausforderung</h2><p id="chP"></p><div id="chS" class="chs"></div><button class="btn" id="chGo">Los geht's</button><button class="btn alt" id="chX">Schließen</button></div></div>
 <div class="ov" id="ovInfo" hidden><div class="card info"><div id="infoB"></div><button class="btn" id="infoOk">Verstanden</button></div></div>
 <div class="ov" id="ovSet" hidden><div class="card set"><h2>Einstellungen</h2>
   <label class="srow" for="sMusic">Musik<input type="checkbox" class="tg" id="sMusic"></label>
@@ -341,6 +384,9 @@ const coinSVG='<svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle 
 <linearGradient id="curb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f0ea"/><stop offset="1" stop-color="#a9a597"/></linearGradient>
 <filter id="asph" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" result="n"/><feColorMatrix in="n" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .12 0" result="d"/><feComposite in="d" in2="SourceGraphic" operator="in" result="t"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge></filter>`;
  PAL.forEach((c,i)=>{d+=`<linearGradient id="rb${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(c,-.45)}"/><stop offset=".12" stop-color="${shade(c,-.1)}"/><stop offset=".38" stop-color="${shade(c,.32)}"/><stop offset=".5" stop-color="${shade(c,.12)}"/><stop offset=".85" stop-color="${shade(c,-.22)}"/><stop offset="1" stop-color="${shade(c,-.5)}"/></linearGradient>`});
+ d+=`<pattern id="lvP" width=".14" height=".14" patternUnits="userSpaceOnUse"><circle cx=".07" cy=".07" r=".03" fill="#fff" opacity=".85"/></pattern><pattern id="lvK" width=".16" height=".16" patternUnits="userSpaceOnUse"><rect width=".08" height=".08" fill="#111"/><rect x=".08" y=".08" width=".08" height=".08" fill="#111"/><rect x=".08" width=".08" height=".08" fill="#fff"/><rect y=".08" width=".08" height=".08" fill="#fff"/></pattern>`+
+   `<pattern id="lvZ" width=".16" height=".16" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width=".08" height=".16" fill="#111"/></pattern><pattern id="lvH" width=".5" height=".12" patternUnits="userSpaceOnUse"><rect width=".5" height=".12" fill="#8a5a36"/><rect width=".5" height=".03" y=".08" fill="#5e3b22"/></pattern>`+
+   `<pattern id="lvT" width=".4" height=".4" patternUnits="userSpaceOnUse"><rect width=".4" height=".4" fill="#5c6b3a"/><circle cx=".1" cy=".12" r=".09" fill="#3a4a26"/><circle cx=".3" cy=".28" r=".1" fill="#8a8a5a"/><circle cx=".28" cy=".06" r=".05" fill="#2c3320"/></pattern>`;
  d+=`<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6f8f"/><stop offset=".5" stop-color="#3f8fb2"/><stop offset="1" stop-color="#2a6282"/></linearGradient>
 <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a2b"/><stop offset="1" stop-color="#5e3b18"/></linearGradient>
 <radialGradient id="cone" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffb066"/><stop offset=".6" stop-color="#f76707"/><stop offset="1" stop-color="#a33f00"/></radialGradient>
@@ -385,6 +431,7 @@ function busSVG(L,dir,ci,cap,filled,type=0,hidden=false,label){
      `<path d="M${L-.36} .17h.13a.13.13 0 0 1 .13.13v.4a.13.13 0 0 1-.13.13h-.13z" fill="url(#glass)"/>`+
      `<circle cx="${L-.1}" cy=".2" r=".09" fill="url(#lamp)"/><circle cx="${L-.1}" cy=".8" r=".09" fill="url(#lamp)"/>`+
      `<circle cx=".08" cy=".22" r=".07" fill="url(#tail)"/><circle cx=".08" cy=".78" r=".07" fill="url(#tail)"/>`;
+  if(LIVERY&&!hidden)s+=livSVG(LIVERY,L);
   if(cap){ // Füllbalken
     const x0=.25,w=L-.75,f=w*filled/cap;
     s+=`<rect x="${x0}" y=".36" width="${w}" height=".28" rx=".07" fill="rgba(0,0,0,.45)"/><rect class="fill" data-w="${w}" x="${x0}" y=".36" width="${f}" height=".28" rx=".07" fill="#fff"/>`;
@@ -397,6 +444,24 @@ function busSVG(L,dir,ci,cap,filled,type=0,hidden=false,label){
   }
   return `<svg viewBox="${vb}" aria-hidden="true"><g transform="${tf}">${s}</g></svg>`;
 }
+// Lackierungen: Muster auf dem Dach, die Busfarbe bleibt erkennbar
+const LIV=[['streifen','Rennstreifen'],['punkte','Punkte'],['karo','Karo'],['wellen','Wellen'],['sterne','Sterne'],['zebra','Zebra'],['flammen','Flammen'],['blumen','Blumen'],['gold','Goldrand'],['regenbogen','Regenbogen'],['holz','Holzdekor'],['tarn','Tarnmuster']];
+let LIVERY=null;
+function livSVG(id,L){const x=.2,w=L-.6,y=.29,h=.42,box=`x="${x}" y="${y}" width="${w}" height="${h}" rx=".1"`;
+  switch(id){
+    case 'streifen':return `<rect x="${x}" y=".44" width="${w}" height=".045" fill="#fff"/><rect x="${x}" y=".515" width="${w}" height=".045" fill="#fff"/>`;
+    case 'punkte':return `<rect ${box} fill="url(#lvP)"/>`;
+    case 'karo':return `<rect ${box} fill="url(#lvK)" opacity=".7"/>`;
+    case 'wellen':return `<path d="M${x} .5${Array.from({length:Math.ceil(w/.2)},()=>'q.05 -.08 .1 0t.1 0').join('')}" stroke="#fff" stroke-width=".04" fill="none" opacity=".9"/>`;
+    case 'sterne':return Array.from({length:Math.max(2,Math.floor(w/.45))},(_,i)=>`<path d="M${x+.2+i*.45} .41l.03 .07.07 .01-.05 .05.01 .07-.06-.03-.06 .03.01-.07-.05-.05.07-.01z" fill="#fff8b0"/>`).join('');
+    case 'zebra':return `<rect ${box} fill="url(#lvZ)" opacity=".75"/>`;
+    case 'flammen':return `<path d="M${L-.42} .3c-.25 .04-.35 .1-.5 .2c.15 -.02 .25 0 .3 .03c-.2 .05-.35 .14-.5 .2c.2 0 .35 .03 .5 .08c-.15 .06-.25 .12-.3 .2c.2-.05 .35-.08 .5-.05z" fill="#ff922b"/><path d="M${L-.42} .38c-.15 .03-.22 .07-.3 .12c.15 0 .2 .03 .3 .06z" fill="#ffe066"/>`;
+    case 'blumen':return Array.from({length:Math.max(2,Math.floor(w/.35))},(_,i)=>`<circle cx="${x+.15+i*.35}" cy="${i%2?.42:.58}" r=".05" fill="${['#ff8fb1','#fff','#ffd43b'][i%3]}"/><circle cx="${x+.15+i*.35}" cy="${i%2?.42:.58}" r=".02" fill="#f08c00"/>`).join('');
+    case 'gold':return `<rect ${box} fill="none" stroke="#f2c12e" stroke-width=".04"/>`;
+    case 'regenbogen':return ['#e03131','#f08c00','#fcc419','#37b24d','#1c7ed6','#7048e8'].map((c,i)=>`<rect x="${x}" y="${.36+i*.047}" width="${w}" height=".047" fill="${c}" opacity=".85"/>`).join('');
+    case 'holz':return `<rect ${box} fill="url(#lvH)" opacity=".85"/>`;
+    case 'tarn':return `<rect ${box} fill="url(#lvT)" opacity=".7"/>`;
+  }return ''}
 const busOf=(b,cap,filled)=>busSVG(b.len,cap?'u':b.dir,b.color,cap,filled,b.type,!cap&&b.hidden&&!b.shown,b.cap);
 
 // ---------- Warteschlange (Canvas): Wegform je Level, ein oder zwei Wege ----------
@@ -592,20 +657,25 @@ const later=(f,ms)=>{TM.push(setTimeout(f,ms))};
 function stopAnim(){TM.forEach(clearTimeout);TM=[];A.forEach(a=>{try{a.cancel()}catch(e){}});A=[]}
 function finishAnim(){stopAnim();if(G)renderAll()}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2000)}
-function persist(){save.cur={v:BP.LVER,n:G.n,st:G.st,hist:G.hist.slice(-300),helps:G.helps};store()}
+function persist(){if(G.kind!=='lvl')return;save.cur={v:BP.LVER,n:G.n,st:G.st,hist:G.hist.slice(-300),helps:G.helps};store()}
 const Q=()=>BP.Qof(G.st,L);
 const busy=()=>!G||G.auto;
 
-function load(n,from){
+function load(n,from,kind='lvl',ev=0){
   stopAnim();clearMode();SP=1;
-  L=BP.generate(n);
-  const ok=!!from&&from.v===BP.LVER&&BP.valid(from.st,L);
-  G={n,st:ok?BP.clone(from.st):BP.fresh(L),hist:ok&&Array.isArray(from.hist)?from.hist.filter(s=>BP.valid(s,L)):[],helps:ok?from.helps|0:0,over:false,auto:false,hk:null,hid:-1,cs:30,mode:null};
-  save.last=n;
-  ['ovWin','ovLose','ovMenu','ovShop','ovSet','ovInfo','ovMap','ovChest','ovLeave','ovDaily','ovStats'].forEach(id=>$(id).hidden=true);
-  $('title').textContent='Level '+n;
-  {const isl=W.islandOf(n),t=BP.tierOf(n);$('isln').innerHTML=`${isl.name} · ${n-isl.first+1}/${isl.size}`+(t?` <span class="tb t${t}">${t===2?'Super schwierig':'Schwierig'}</span>`:'');applyLook(isl)}
-  $('intro').hidden=n>1;
+  let isl;
+  if(kind==='event'){const e=evState();L=evLevel(ev);n=L.n;isl=evIsl()}
+  else if(kind==='chal'){const c=chState();L=chLevel();n=L.n;isl={i:300+c.day%40,theme:W.ISLANDS[c.day%22].theme,v:'tag',name:'Herausforderung'}}
+  else{L=BP.generate(n);isl=W.islandOf(n)}
+  const ok=kind==='lvl'&&!!from&&from.v===BP.LVER&&BP.valid(from.st,L);
+  G={n,kind,ev,isl,st:ok?BP.clone(from.st):BP.fresh(L),hist:ok&&Array.isArray(from.hist)?from.hist.filter(s=>BP.valid(s,L)):[],helps:ok?from.helps|0:0,over:false,auto:false,hk:null,hid:-1,cs:30,mode:null,tAcc:0,tRun:performance.now()};
+  if(kind==='lvl')save.last=n;
+  ['ovWin','ovLose','ovMenu','ovShop','ovSet','ovInfo','ovMap','ovChest','ovLeave','ovDaily','ovStats','ovEvent','ovChal'].forEach(id=>$(id).hidden=true);
+  if(kind==='event'){$('title').textContent=`Event ${ev+1}/7`;$('isln').textContent=isl.name}
+  else if(kind==='chal'){$('title').textContent='Challenge';tick()}
+  else{$('title').textContent='Level '+n;const t=BP.tierOf(n);$('isln').innerHTML=`${isl.name} · ${n-isl.first+1}/${isl.size}`+(t?` <span class="tb t${t}">${t===2?'Super schwierig':'Schwierig'}</span>`:'')}
+  applyLook(isl);LIVERY=save.liv.act||null;renderSer();
+  $('intro').hidden=n>1||kind!=='lvl';
   const gr=$('grid');gr.querySelectorAll('.bus').forEach(e=>e.remove());
   L.buses.forEach(b=>{const e=document.createElement('button');e.className='bus';
     e.setAttribute('aria-label',`Bus, ${b.cap} Plätze, fährt nach ${{r:'rechts',l:'links',u:'oben',d:'unten'}[b.dir]}`);
@@ -646,7 +716,7 @@ function layout(){
   const gl=Math.round((w.clientWidth-gw)/2),gt=Math.round((w.clientHeight-gh)/2);
   Object.assign(g.style,{width:gw+'px',height:gh+'px',left:gl+'px',top:gt+'px'});
   {const bw=w.clientWidth,bh=w.clientHeight,b=$('bgd');b.setAttribute('width',bw);b.setAttribute('height',bh);b.setAttribute('viewBox',`0 0 ${bw} ${bh}`);
-   W.resetIds(200000);b.innerHTML=W.backdrop(W.islandOf(G.n),bw,bh,{x:gl,y:gt,w:gw,h:gh})}
+   W.resetIds(200000);b.innerHTML=W.backdrop(G.isl,bw,bh,{x:gl,y:gt,w:gw,h:gh})}
   // Parkfläche: jede Zelle der Form als Asphalt, ohne Rahmen
   let r2='';
   for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)if(L.mask[y*cols+x]){
@@ -730,7 +800,7 @@ function renderUI(){
   $('stars').innerHTML=[0,1,2].map(i=>starSVG(i<st)).join('');
   $('stars').setAttribute('aria-label',`${st} von 3 Sternen möglich`);
   $('undo').disabled=!G.hist.length;
-  $('load').disabled=!save.points[G.n];
+  $('load').disabled=G.kind!=='lvl'||!save.points[G.n];$('saveb').disabled=G.kind!=='lvl';
   $('cn').textContent=save.coins;
   for(const [id,k] of [['pu','undo'],['ph','hint']]){const e=$(id);e.innerHTML=priceHTML(k);e.classList.toggle('star',save.coins<PRICE[k])}
   $('undo').setAttribute('aria-label',`Zurück, kostet ${save.coins>=PRICE.undo?PRICE.undo+' Münzen':'einen Stern'}`);
@@ -814,7 +884,7 @@ function play(prev,ev,intro){
 
 function endCheck(){
   if(BP.won(G.st,L))return win();
-  if(BP.lost(G.st,L)){G.over=true;G.auto=false;SP=1;SND.sfx('lose');$('ovLose').hidden=false;$('lundo').focus();return}
+  if(BP.lost(G.st,L)){G.over=true;G.auto=false;SP=1;SND.sfx('lose');breakSer();$('ovLose').hidden=false;$('lundo').focus();return}
   if(G.auto)autoStep();else autoCheck();
 }
 
@@ -834,21 +904,24 @@ function autoStep(){
 // ---------- Sieg ----------
 function win(){
   G.auto=false;SP=1;
+  if(G.kind!=='lvl')return winSpecial();
   const n=G.n,s=starsFor(G.helps),first=!save.done.includes(n),mul=[1,1.5,2][BP.tierOf(n)],rew=Math.round((first?10*s:Math.floor(10*s/3))*mul);
   save.coins+=rew;statAdd('earned',rew);statAdd('pax',BP.total(G.st,L));
   {const ds=dailyState();ds.d.wins[ds.t]=(ds.d.wins[ds.t]|0)+1;for(const k of Object.keys(ds.d.wins))if(k<today(-3))delete ds.d.wins[k]}
   save.stars[n]=Math.max(save.stars[n]|0,s);
   if(first)save.done.push(n);
   save.unlocked=Math.max(save.unlocked,Math.min(n+1,N));
-  save.cur=null;save.last=Math.min(n+1,N);delete save.points[n];store();
+  save.cur=null;save.last=Math.min(n+1,N);delete save.points[n];
+  const sb=serWin();store();
   {const ch=checkChest(W.islandOf(n));if(ch)chestQ.push(ch)}
+  checkAch();
   const last=n>=N;
   $('winStars').innerHTML=[0,1,2].map(i=>starSVG(i<s)).join('');
   $('winT').textContent=last?'Alle Level geschafft!':['','Geschafft!','Gut gemacht!','Perfekt!'][s];
   $('winP').textContent=s===3?`Level ${n} ohne Hilfe gelöst.`:`Level ${n} gelöst mit ${G.helps} ${G.helps===1?'Hilfe':'Hilfen'}. Ohne Hilfe gibt es 3 Sterne.`;
-  $('winC').innerHTML=`+${rew} ${coinSVG}`;
-  $('winC').setAttribute('aria-label',`${rew} Münzen erhalten${first?'':' (Wiederholung)'}`);
-  $('next').hidden=last;
+  $('winC').innerHTML=`+${rew} ${coinSVG}`+serHTML(sb);
+  $('winC').setAttribute('aria-label',`${rew} Münzen erhalten${first?'':' (Wiederholung)'}`+(sb?`, Serienbonus ${sb} Münzen`:''));
+  $('next').hidden=last;$('next').textContent='Nächstes Level';
   SND.sfx('win');celebrate();
   setTimeout(()=>{
     if(!G||G.n!==n)return;
@@ -909,7 +982,7 @@ function hint(){
   clearTimeout(G.ht);G.ht=setTimeout(()=>el.classList.remove('hint'),3200);
 }
 function savePoint(){
-  if(busy()||G.over)return;
+  if(busy()||G.over||G.kind!=='lvl')return;
   finishAnim();
   save.points[G.n]={v:BP.LVER,st:BP.clone(G.st),hist:G.hist.map(BP.clone),helps:G.helps};
   store();renderUI();SND.sfx('click');toast('Spielstand gespeichert');
@@ -917,7 +990,7 @@ function savePoint(){
 // Laden ist kostenlos. Hilfen gehen dabei nicht verloren (der höhere Stand zählt).
 function loadPoint(){
   const p=save.points[G.n];
-  if(busy()||!p||p.v!==BP.LVER||!BP.valid(p.st,L))return;
+  if(busy()||!p||G.kind!=='lvl'||p.v!==BP.LVER||!BP.valid(p.st,L))return;
   finishAnim();clearMode();
   G.st=BP.clone(p.st);G.hist=(p.hist||[]).filter(s=>BP.valid(s,L)).map(BP.clone);
   G.helps=Math.max(G.helps,p.helps|0);G.over=false;G.hk=null;
@@ -996,6 +1069,138 @@ function pickBay(i){
   commit(prev,r,{bay:r.bay});
 }
 
+// ---------- Motivation: Serie, Erfolge, Album, Event, Herausforderung, Inselausbau ----------
+for(const k of['ach','deco'])if(!save[k]||typeof save[k]!=='object')save[k]={};
+if(!save.liv||!Array.isArray(save.liv.own))save.liv={own:[],act:null};
+save.ser=save.ser|0;
+const FLAME='<svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z" fill="#ffe066"/></svg>';
+const SERB=[0,0,5,10,15,20];
+function renderSer(){const e=$('ser');e.hidden=save.ser<2;e.innerHTML=FLAME+save.ser;e.setAttribute('aria-label',`Siegesserie: ${save.ser}`)}
+function breakSer(){if(save.ser){if(save.ser>=2)toast('Siegesserie beendet');save.ser=0;store();renderSer()}}
+// Sieg ohne Hilfe verlängert die Serie (ab 2 Siegen Bonus). Sieg mit Hilfe beendet sie.
+function serWin(){if(G.helps>0){breakSer();return 0}
+  save.ser++;save.serBest=Math.max(save.serBest|0,save.ser);const b=SERB[Math.min(save.ser,5)];if(b){save.coins+=b;statAdd('earned',b)}renderSer();return b}
+const serHTML=b=>b?` <span class="ser">${FLAME}${save.ser} +${b}</span>`:'';
+
+// Lackierungen
+function giveLivery(){const free=LIV.filter(([id])=>!save.liv.own.includes(id));
+  if(!free.length){save.coins+=50;statAdd('earned',50);return '+50 Münzen (Album komplett)'}
+  const [id,nm]=free[Math.random()*free.length|0];save.liv.own.push(id);return 'Neue Lackierung: '+nm}
+const withLiv=id=>{LIVERY=id;const o=busSVG(3,'r',1,0,0,1,false,16);LIVERY=save.liv.act||null;return o};
+
+// Erfolge
+const medal=c=>{const col=!c?'#adb5bd':c>=200?'#e8b923':c>=100?'#aab4bf':'#b07a46';
+  return `<svg viewBox="0 0 28 28"><path d="M8 1h4l2 7-4 1zM20 1h-4l-2 7 4 1z" fill="${c?'#e03131':'#ced4da'}"/><circle cx="14" cy="17" r="9" fill="${col}" stroke="${shade(col,-.35)}" stroke-width="1.5"/><path d="M14 12l1.5 3.1 3.4.4-2.5 2.3.7 3.4-3.1-1.7-3.1 1.7.7-3.4-2.5-2.3 3.4-.4z" fill="${c?'#fff8d0':'#e9ecef'}"/></svg>`};
+const nStar3=()=>Object.values(save.stars).filter(v=>v===3).length;
+const nIsl=()=>W.ISLANDS.filter(i=>islStats(i).done===i.size).length;
+const nDeco=()=>Object.values(save.deco).reduce((a,b)=>a+b.length,0);
+const ACH=[
+  {id:'l1',n:'Erste Fahrt',d:'Ein Level schaffen',c:20,t:()=>save.done.length>=1},
+  {id:'l10',n:'Fahrschüler',d:'10 Level schaffen',c:50,t:()=>save.done.length>=10},
+  {id:'l50',n:'Linienfahrer',d:'50 Level schaffen',c:100,t:()=>save.done.length>=50},
+  {id:'l100',n:'Verkehrsprofi',d:'100 Level schaffen',c:200,t:()=>save.done.length>=100},
+  {id:'l220',n:'Busmeister',d:'Alle 220 Level schaffen',c:500,t:()=>save.done.length>=N},
+  {id:'s10',n:'Sauber gefahren',d:'10 Level mit 3 Sternen',c:50,t:()=>nStar3()>=10},
+  {id:'s50',n:'Perfektionist',d:'50 Level mit 3 Sternen',c:150,t:()=>nStar3()>=50},
+  {id:'i1',n:'Inselhüpfer',d:'Eine Insel abschließen',c:50,t:()=>nIsl()>=1},
+  {id:'i5',n:'Inselkenner',d:'5 Inseln abschließen',c:150,t:()=>nIsl()>=5},
+  {id:'i22',n:'Weltreise',d:'Alle 22 Inseln abschließen',c:300,t:()=>nIsl()>=W.ISLANDS.length},
+  {id:'gold',n:'Goldgräber',d:'Eine Gold-Truhe öffnen',c:100,t:()=>Object.values(save.chests).some(v=>v>=3)},
+  {id:'ser5',n:'Lauf',d:'Siegesserie von 5',c:50,t:()=>(save.serBest|0)>=5},
+  {id:'ser10',n:'Unaufhaltsam',d:'Siegesserie von 10',c:150,t:()=>(save.serBest|0)>=10},
+  {id:'day7',n:'Stammgast',d:'7 Tage am Stück abholen',c:100,t:()=>(save.stat.bestStreak|0)>=7},
+  {id:'ev1',n:'Festbesucher',d:'Ein Wochenevent abschließen',c:100,t:()=>(save.stat.events|0)>=1},
+  {id:'ch1',n:'Gegen die Uhr',d:'Eine Herausforderung schaffen',c:30,t:()=>(save.stat.chal|0)>=1},
+  {id:'ch7',n:'Tempomacher',d:'7 Herausforderungen schaffen',c:100,t:()=>(save.stat.chal|0)>=7},
+  {id:'p1k',n:'Pendlerverkehr',d:'1.000 Fahrgäste befördern',c:50,t:()=>(save.stat.pax|0)>=1000},
+  {id:'p10k',n:'Großstadtnetz',d:'10.000 Fahrgäste befördern',c:200,t:()=>(save.stat.pax|0)>=10000},
+  {id:'b1',n:'Bauherr',d:'Ein Inselgebäude kaufen',c:30,t:()=>nDeco()>=1},
+  {id:'b6',n:'Inselbaumeister',d:'Alle 6 Gebäude auf einer Insel',c:200,t:()=>Object.values(save.deco).some(a=>a.length>=6)},
+  {id:'a6',n:'Sammler',d:'6 Lackierungen sammeln',c:100,t:()=>save.liv.own.length>=6},
+  {id:'a12',n:'Komplettes Album',d:'Alle 12 Lackierungen',c:300,t:()=>save.liv.own.length>=LIV.length}];
+function checkAch(quiet){
+  const got=ACH.filter(a=>!save.ach[a.id]&&a.t());if(!got.length)return;
+  let c=0;for(const a of got){save.ach[a.id]=Date.now();c+=a.c}save.coins+=c;statAdd('earned',c);store();
+  setTimeout(()=>{toast(got.length===1?`Erfolg: ${got[0].n} · +${c} Münzen`:`${got.length} Erfolge · +${c} Münzen`);SND.sfx('bonus');if(G)renderUI()},quiet?0:1700);
+}
+
+// Wochenevent: eigene Sonderinsel mit 7 Leveln, wechselt montags
+const EVT=[['Hafenfest','hafen','abend'],['Winterzauber','schnee','tag'],['Wüstenrallye','wueste','abend'],['Tropennacht','tropen','morgen'],['Herbstmarkt','herbst','tag'],['Lichterfest','nacht','morgen'],['Strandparty','strand','tag'],['Bergfest','berge','abend']];
+const dayNo=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+function evState(){
+  const day=dayNo(),wk=Math.floor((day+3)/7);
+  if(!save.event||save.event.week!==wk)save.event={week:wk,base:Math.max(10,Math.min(N,save.unlocked)),stars:{},claimed:false};
+  const e=save.event,done=Object.keys(e.stars).length;let next=0;while(next<7&&e.stars[next])next++;
+  return {e,wk,left:7-(day+3)%7,done,next,started:done>0,claimable:done===7&&!e.claimed,theme:EVT[wk%EVT.length]};
+}
+const evIsl=()=>{const x=evState(),[nm,th,v]=x.theme;return {i:200+x.wk%50,theme:th,v,name:nm}};
+const evLevel=i=>{const x=evState(),b=Math.max(4,Math.min(N,x.e.base-6+i*2+(i===6?4:0)));const Lv=BP.generateAlt(b,x.wk*10+i,i%3===1?'fixed':i===5?'switch':null);return Lv};
+function openEvent(){
+  const x=evState(),[nm]=x.theme;
+  $('evT').textContent=nm;
+  $('evP').textContent=x.e.claimed?'Event geschafft! Nächste Woche gibt es ein neues.':`Sonderinsel dieser Woche. Schaffe alle 7 Level für die Event-Truhe. Noch ${x.left} ${x.left===1?'Tag':'Tage'}.`;
+  $('evL').innerHTML=Array.from({length:7},(_,i)=>{const s=x.e.stars[i]|0;return `<button data-i="${i}" class="${s?'done':''}" ${i>x.next?'disabled':''} aria-label="Event-Level ${i+1}${s?`, ${s} Sterne`:''}">${i+1}<i>${s?'★'.repeat(s):''}</i></button>`}).join('');
+  $('evC').innerHTML=`Event-Truhe: 200 Münzen, 2 Boni und 1 Lackierung · ${x.done}/7`;
+  $('evGo').textContent=x.claimable?'Event-Truhe öffnen':x.done===7?'Nochmal spielen':'Spielen';
+  $('ovEvent').hidden=false;
+}
+function claimEvent(){
+  const x=evState();if(!x.claimable)return;
+  x.e.claimed=true;save.coins+=200;statAdd('earned',200);statAdd('chests',1);statAdd('events',1);
+  const b1=giveBonus(),b2=giveBonus(),lv=giveLivery();store();
+  $('chestT').textContent='Event-Truhe!';$('chestP').textContent=x.theme[0]+': alle 7 Level geschafft';
+  $('chestArt').innerHTML=chestSVG(3);$('chestList').innerHTML=`<li>+200 ${coinSVG}</li><li>+1 ${b1}</li><li>+1 ${b2}</li><li>${lv}</li>`;
+  $('ovEvent').hidden=true;$('ovChest').hidden=false;SND.sfx('bonus');renderUI();updDot();checkAch();
+}
+
+// Tägliche Herausforderung: ein Level pro Tag, Zeit läuft mit, keine Zeitgrenze
+function chState(){const day=dayNo();if(!save.chal||save.chal.day!==day)save.chal={day,best:null};return save.chal}
+const chLevel=()=>{const c=chState();return BP.generateAlt(Math.max(8,Math.min(N,save.unlocked)),70000+c.day,c.day%3===0?'fixed':null)};
+const elapsed=()=>G.tAcc+(G.tRun!=null?performance.now()-G.tRun:0);
+const fmtT=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function tick(){$('isln').textContent='⏱ '+fmtT(elapsed())+(chState().best!=null?' · Bestzeit '+fmtT(chState().best):'')}
+function openChal(){
+  const c=chState(),st=save.stat;
+  $('chP').textContent='Jeden Tag ein neues Level. Die Zeit läuft mit, es gibt aber kein Zeitlimit. Schlag deine Bestzeit! Der erste Abschluss am Tag bringt 30 Münzen.';
+  $('chS').innerHTML=`<div>Heute<b>${c.best!=null?fmtT(c.best):'–'}</b></div><div>Beste Zeit ever<b>${st.chalBest?fmtT(st.chalBest):'–'}</b></div>`;
+  $('chGo').textContent=c.best!=null?'Bestzeit verbessern':"Los geht's";
+  $('ovChal').hidden=false;
+}
+
+function winSpecial(){
+  const s=starsFor(G.helps),sb=serWin();G.done=true;
+  statAdd('pax',BP.total(G.st,L));
+  let rew=0,txt='',head='Geschafft!';
+  if(G.kind==='event'){const x=evState(),had=x.e.stars[G.ev]|0;
+    rew=had?Math.floor(5*s/3):15*s;x.e.stars[G.ev]=Math.max(had,s);
+    const nx=evState();txt=`${x.theme[0]} ${G.ev+1}/7`+(nx.claimable?' · Die Event-Truhe ist bereit!':'');
+    $('next').hidden=G.ev>=6;$('next').textContent='Nächstes Event-Level'}
+  else{const t=elapsed(),c=chState(),first=c.best==null,rec=!save.stat.chalBest||t<save.stat.chalBest;
+    if(first){rew=30;statAdd('chal',1)}
+    if(first||t<c.best)c.best=Math.round(t);
+    if(rec)save.stat.chalBest=Math.round(t);
+    head=rec?'Neue Bestzeit!':'Geschafft!';
+    txt=`Zeit: ${fmtT(t)}`+(first?'':` · Heute beste: ${fmtT(c.best)}`);
+    $('next').hidden=true}
+  save.coins+=rew;statAdd('earned',rew);store();checkAch();
+  $('winStars').innerHTML=[0,1,2].map(i=>starSVG(i<s)).join('');
+  $('winT').textContent=head;$('winP').textContent=txt;
+  $('winC').innerHTML=(rew?`+${rew} ${coinSVG}`:'')+serHTML(sb);
+  $('winC').setAttribute('aria-label',`${rew} Münzen erhalten`+(sb?`, Serienbonus ${sb}`:''));
+  SND.sfx('win');celebrate();
+  setTimeout(()=>{if(!G||!G.done)return;renderUI();SND.sfx('coin');$('ovWin').hidden=false;($('next').hidden?$('winMenu'):$('next')).focus();updDot()},RM?0:1300);
+}
+
+// Inselausbau: Gebäude für Münzen, erscheinen auf der Karte
+const DECO={windrad:['Windrad',150],riesenrad:['Riesenrad',300],ballon:['Heißluftballon',200],spielplatz:['Spielplatz',120],cafe:['Strandcafé',180],leuchtturm:['Leuchtturm',250]};
+function renderBuild(i){
+  const have=save.deco[i]||[];
+  $('build').innerHTML='<h3>Insel ausbauen</h3>'+W.DECO_ORDER.map(k=>{const [nm,pr]=DECO[k];
+    return `<div><span>${nm}</span>${have.includes(k)?'<em>✓ Gebaut</em>':`<button data-b="${k}" data-i="${i}" ${save.coins<pr?'disabled':''} aria-label="${nm} bauen für ${pr} Münzen">${pr}${coinSVG}</button>`}</div>`}).join('');
+}
+function buyDeco(i,k){const pr=DECO[k][1];if(save.coins<pr)return;const a=save.deco[i]||(save.deco[i]=[]);if(a.includes(k))return;
+  save.coins-=pr;a.push(k);store();SND.sfx('coin');toast(DECO[k][0]+' gebaut! Schau auf die Karte.');renderBuild(i);renderUI();checkAch();mapKey='';if(!$('ovMap').hidden)setTimeout(()=>{buildMap();mapKey=''},30)}
+
 // ---------- Menüs ----------
 // ---------- Insel-Look ----------
 let curLook=-1;
@@ -1037,7 +1242,7 @@ let mapKey='';
 function map(){
   ['ovWin','ovLose','ovMenu','ovShop','ovSet','ovInfo','ovLeave'].forEach(id=>$(id).hidden=true);updDot();
   $('ovMap').hidden=false;
-  const key=[save.unlocked,JSON.stringify(save.stars),JSON.stringify(save.chests),G&&G.n,$('mapScroll').clientWidth].join('|');
+  const key=[save.unlocked,JSON.stringify(save.stars),JSON.stringify(save.chests),JSON.stringify(save.deco),G&&G.kind==='lvl'&&G.n,$('mapScroll').clientWidth].join('|');
   if(key===mapKey){scrollMap();return}
   $('mapIn').innerHTML='<p class="mapload">Karte wird geladen …</p>';
   setTimeout(()=>{buildMap();mapKey=key},30);
@@ -1047,10 +1252,10 @@ function buildMap(){
   const sc=$('mapScroll'),Wd=Math.min(520,sc.clientWidth||innerWidth),box=$('mapIn'),gap=80;
   let y=24,scenes='',ui='',ferry='',tot=0,curY=null,prev=null;const boats=[];
   W.ISLANDS.forEach((isl,k)=>{
-    const locked=isl.first>save.unlocked,S=W.scene(isl,Wd,locked),{st,done,max}=islStats(isl),ch=save.chests[isl.i]|0;tot+=st;
+    const locked=isl.first>save.unlocked,S=W.scene(isl,Wd,locked,save.deco[isl.i]||[]),{st,done,max}=islStats(isl),ch=save.chests[isl.i]|0;tot+=st;
     scenes+=`<svg class="mscene" style="top:${y}px" width="${Wd}" height="${S.h}" viewBox="0 0 ${Wd} ${S.h}" aria-hidden="true">${S.svg}</svg>`;
     ui+=`<button class="islname" data-i="${k}" style="left:${S.first.x}px;top:${y+S.first.y-70}px">${isl.name}<small>${locked?'gesperrt':`${done}/${isl.size} · ★ ${st}/${max}`}</small></button>`;
-    S.nodes.forEach(nd=>{const n=nd.n,sn=save.stars[n]|0,lock=n>save.unlocked,cur=G&&n===G.n,t=BP.tierOf(n);
+    S.nodes.forEach(nd=>{const n=nd.n,sn=save.stars[n]|0,lock=n>save.unlocked,cur=G&&G.kind==='lvl'&&n===G.n,t=BP.tierOf(n);
       ui+=`<button class="plq t${t}${sn?' done':''}${lock?' lock':''}${cur?' cur':''}" data-n="${n}" style="left:${nd.x}px;top:${y+nd.y}px" aria-label="Level ${n}, ${['normal','schwierig','super schwierig'][t]}${sn?`, ${sn} Sterne`:''}${lock?', gesperrt':''}">`+
         (t===2?`<svg class="crown" viewBox="0 0 24 14"><path d="M2 13L1 3l6 5 5-7 5 7 6-5-1 10z" fill="url(#crownG)" stroke="#7a5200" stroke-width="1"/></svg>`:'')+
         `<b>${n}</b>${sn?`<i>${'★'.repeat(sn)}${'☆'.repeat(3-sn)}</i>`:''}</button>`;
@@ -1065,7 +1270,7 @@ function buildMap(){
     y+=S.h+gap;
   });
   box.style.height=y+'px';
-  box.innerHTML=W.mapDefs()+`<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="crownG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3a8"/><stop offset="1" stop-color="#e0a210"/></linearGradient></defs></svg>`+scenes+
+  box.innerHTML=`<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="crownG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3a8"/><stop offset="1" stop-color="#e0a210"/></linearGradient></defs></svg>`+scenes+
     `<svg class="route" width="${Wd}" height="${y}"><path d="${ferry}" stroke="#d8f3fb" stroke-opacity=".22" stroke-width="16" fill="none" stroke-linecap="round" filter="url(#mSoft4)"/><path d="${ferry}" stroke="#fff" stroke-opacity=".45" stroke-width="1.6" fill="none" stroke-dasharray="14 9" stroke-linecap="round"/>`+
     boats.map(([x,yb,r])=>`<g transform="translate(${x} ${yb}) rotate(${r})"><path d="M-46 -5Q-20 0 -46 5" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none" filter="url(#mSh)"/><rect x="-21" y="-7" width="44" height="17" rx="7" fill="#000" opacity=".35" filter="url(#mSh)" transform="translate(3 4)"/>`+
       `<path d="M-20 -7h34q10 0 10 7t-10 7h-34z" fill="#f4f6f7"/><path d="M-20 3h34q8 0 9.5 -3" fill="none" stroke="#1d5fa8" stroke-width="2"/><rect x="-17" y="-4.5" width="26" height="9" rx="1.5" fill="#9aa4ad"/>`+
@@ -1080,8 +1285,8 @@ function islandPanel(i){
   $('lvsum').textContent=`${done} von ${isl.size} Level · ${st} von ${max} Sternen`;
   $('tiers').innerHTML=[1,2,3].map(t=>`<span class="t${t}${ch>=t?' on':''}">${TIER[t].n}${t===1?'':` ab ${Math.ceil(max*(t===2?.67:.9))} ★`}</span>`).join('');
   $('lv').innerHTML=Array.from({length:isl.size},(_,k)=>{const n=isl.first+k,sn=s[n]|0,lock=n>save.unlocked;
-    return `<button data-n="${n}" class="${sn?'done':''}${G&&n===G.n?' cur':''}" ${lock?'disabled':''} aria-label="Level ${n}${sn?`, ${sn} Sterne`:''}"><b>${n}</b><i>${sn?'★'.repeat(sn)+'☆'.repeat(3-sn):''}</i></button>`}).join('');
-  $('ovMenu').hidden=false;
+    return `<button data-n="${n}" class="${sn?'done':''}${G&&G.kind==='lvl'&&n===G.n?' cur':''}" ${lock?'disabled':''} aria-label="Level ${n}${sn?`, ${sn} Sterne`:''}"><b>${n}</b><i>${sn?'★'.repeat(sn)+'☆'.repeat(3-sn):''}</i></button>`}).join('');
+  renderBuild(i);$('ovMenu').hidden=false;
 }
 const menu=map;
 // Truhe: Insel komplett gelöst; Stufe nach Sternquote. Höhere Stufe später gibt die Differenz.
@@ -1091,8 +1296,9 @@ function checkChest(isl){
   const coins=TIER[t].coins-(had?TIER[had].coins:0),nb=TIER[t].boni-(had?TIER[had].boni:0),got=[];
   save.coins+=coins;statAdd('earned',coins);statAdd('chests',1);
   for(let i=0;i<nb;i++){const k=['crane','bay','remove','sort'][Math.random()*4|0];save.inv[k]=(save.inv[k]|0)+1;got.push(k)}
-  save.chests[isl.i]=t;store();
-  return {isl,t,had,coins,got,st,max};
+  save.chests[isl.i]=t;
+  const liv=Math.random()<.35?giveLivery():null;store();
+  return {isl,t,had,coins,got,st,max,liv};
 }
 const chestQ=[];
 function showChest(){
@@ -1100,7 +1306,7 @@ function showChest(){
   $('chestT').textContent=r.had?'Truhe verbessert!':'Insel abgeschlossen!';
   $('chestP').textContent=`${r.isl.name}: ${r.st} von ${r.max} Sternen · ${TIER[r.t].n}-Truhe`;
   $('chestArt').innerHTML=chestSVG(r.t);
-  $('chestList').innerHTML=`<li>+${r.coins} ${coinSVG}</li>`+r.got.map(k=>`<li>+1 ${BNAME[k]}</li>`).join('');
+  $('chestList').innerHTML=`<li>+${r.coins} ${coinSVG}</li>`+r.got.map(k=>`<li>+1 ${BNAME[k]}</li>`).join('')+(r.liv?`<li>${r.liv}</li>`:'');
   $('ovChest').hidden=false;SND.sfx('bonus');setTimeout(()=>SND.sfx('coin'),400);
   renderUI();
 }
@@ -1113,7 +1319,7 @@ function dailyState(){
   const t=today(),canClaim=d.claimed!==t,idx=canClaim?(d.claimed===today(-1)?d.streak%7:0):(d.streak-1+7)%7;
   return {d,t,canClaim,idx,wins:d.wins[t]|0,chestReady:(d.wins[t]|0)>=3&&d.chest!==t,chestDone:d.chest===t};
 }
-function updDot(){const x=dailyState();$('mDot').hidden=!(x.canClaim||x.chestReady)}
+function updDot(){const x=dailyState();$('mDot').hidden=!(x.canClaim||x.chestReady);const e=evState();$('eDot').hidden=!(e.claimable||(e.next<7&&!e.started));$('cDot').hidden=chState().best!=null}
 function giveBonus(){const k=['crane','bay','remove','sort'][Math.random()*4|0];save.inv[k]=(save.inv[k]|0)+1;return BNAME[k]}
 function openDaily(){
   const x=dailyState();
@@ -1132,19 +1338,27 @@ function claimDaily(){
   if(r.b)got.push('+1 '+giveBonus());
   x.d.streak=(x.d.claimed===today(-1)?x.d.streak:0)+1;x.d.claimed=x.t;
   save.stat.bestStreak=Math.max(save.stat.bestStreak|0,x.d.streak);
-  store();SND.sfx('coin');toast(got.join(' · '));openDaily();updDot();renderUI();
+  store();SND.sfx('coin');toast(got.join(' · '));openDaily();updDot();renderUI();checkAch();
 }
 function openDailyChest(){
   const x=dailyState();if(!x.chestReady)return;
-  x.d.chest=x.t;save.coins+=50;statAdd('earned',50);statAdd('chests',1);const b=giveBonus();store();
-  SND.sfx('bonus');toast(`Tagestruhe: +50 Münzen · +1 ${b}`);openDaily();updDot();renderUI();
+  x.d.chest=x.t;save.coins+=50;statAdd('earned',50);statAdd('chests',1);const b=giveBonus(),lv=Math.random()<.35?giveLivery():null;store();
+  SND.sfx('bonus');toast(`Tagestruhe: +50 Münzen · +1 ${b}`+(lv?' · '+lv:''));checkAch();openDaily();updDot();renderUI();
 }
 const statAdd=(k,v)=>{save.stat[k]=(save.stat[k]|0)+v};
-function openStats(){
+function openStats(tab){
+  document.querySelectorAll('#pTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  if(tab==='ach'){$('stList').className='achl';$('stList').innerHTML=ACH.map(a=>{const on=!!save.ach[a.id];
+      return `<div class="${on?'on':''}">${medal(on?a.c:0)}<span><b>${a.n}</b><br>${a.d}</span><small>${on?'✓':`+${a.c}${coinSVG}`}</small></div>`}).join('');$('ovStats').hidden=false;return}
+  if(tab==='alb'){$('stList').className='alb';const own=save.liv.own;
+    $('stList').innerHTML=`<div class="${!save.liv.act?'on':''}">${withLiv(null)}Ohne<button data-liv="">${!save.liv.act?'Aktiv':'Aktivieren'}</button></div>`+
+      LIV.map(([id,nm])=>{const h=own.includes(id);return `<div class="${save.liv.act===id?'on':''}${h?'':' no'}">${h?withLiv(id):'<svg viewBox="0 0 3 1"><rect x=".1" y=".2" width="2.8" height=".6" rx=".15" fill="#c5ccd4"/><text x="1.5" y=".63" font-size=".4" text-anchor="middle" fill="#fff">?</text></svg>'}${h?nm:'Noch offen'}${h?`<button data-liv="${id}">${save.liv.act===id?'Aktiv':'Aktivieren'}</button>`:''}</div>`}).join('');
+    $('ovStats').hidden=false;return}
+  $('stList').className='';
   const st=save.stat,stars=Object.values(save.stars).reduce((a,b)=>a+(b|0),0),three=Object.values(save.stars).filter(v=>v===3).length;
   const isl=W.ISLANDS.filter(i=>islStats(i).done===i.size).length;
   const rows=[['Geschaffte Level',`${save.done.length} / ${N}`],['Sterne',`${stars} / ${N*3}`],['Level mit 3 Sternen',three],['Abgeschlossene Inseln',`${isl} / ${W.ISLANDS.length}`],
-    ['Fahrgäste befördert',st.pax|0],['Münzen verdient',st.earned|0],['Truhen geöffnet',st.chests|0],['Längste Tageskette',`${st.bestStreak|0} Tage`],['Münzen jetzt',save.coins]];
+    ['Fahrgäste befördert',st.pax|0],['Münzen verdient',st.earned|0],['Truhen geöffnet',st.chests|0],['Längste Tageskette',`${st.bestStreak|0} Tage`],['Längste Siegesserie',save.serBest|0],['Herausforderungen',st.chal|0],['Beste Zeit',st.chalBest?fmtT(st.chalBest):'–'],['Events abgeschlossen',st.events|0],['Münzen jetzt',save.coins]];
   $('stList').innerHTML=rows.map(([a,b])=>`<span>${a}</span><b>${b}</b>`).join('');
   $('ovStats').hidden=false;
 }
@@ -1165,7 +1379,20 @@ $('mapIn').addEventListener('click',e=>{const nd=e.target.closest('.plq'),il=e.t
   if(il){const isl=W.ISLANDS[+il.dataset.i];if(isl.first>save.unlocked){toast('Diese Insel wird mit Level '+isl.first+' freigeschaltet.');return}islandPanel(+il.dataset.i)}});
 $('mDaily').addEventListener('click',openDaily);
 $('mShop').addEventListener('click',shop);
-$('mStats').addEventListener('click',openStats);
+$('mStats').addEventListener('click',()=>openStats('ach'));
+$('pTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openStats(b.dataset.t)});
+$('stList').addEventListener('click',e=>{const b=e.target.closest('[data-liv]');if(!b)return;save.liv.act=b.dataset.liv||null;LIVERY=save.liv.act;store();
+  if(G)L.buses.forEach(x=>{x.el.innerHTML=busOf(x)}),renderAll(true);SND.sfx('click');openStats('alb')});
+$('mEvent').addEventListener('click',openEvent);
+$('evL').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)load(0,null,'event',+b.dataset.i)});
+$('evGo').addEventListener('click',()=>{const e=evState();if(e.claimable)return claimEvent();load(0,null,'event',Math.min(6,e.next))});
+$('evX').addEventListener('click',()=>$('ovEvent').hidden=true);
+$('mChal').addEventListener('click',openChal);
+$('chGo').addEventListener('click',()=>load(0,null,'chal'));
+$('chX').addEventListener('click',()=>$('ovChal').hidden=true);
+$('build').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b&&!b.disabled)buyDeco(+b.dataset.i,b.dataset.b)});
+document.addEventListener('visibilitychange',()=>{if(!G)return;const t=performance.now();if(document.hidden){if(G.tRun!=null){G.tAcc+=t-G.tRun;G.tRun=null}}else if(G.tRun==null&&!G.done)G.tRun=t});
+setInterval(()=>{if(G&&G.kind==='chal'&&!G.done)tick()},500);
 $('mSet').addEventListener('click',openSet);
 $('dClaim').addEventListener('click',claimDaily);
 $('dChest').addEventListener('click',openDailyChest);
@@ -1178,10 +1405,11 @@ $('leaveYes').addEventListener('click',()=>{$('ovLeave').hidden=true;finishAnim(
 $('leaveNo').addEventListener('click',()=>$('ovLeave').hidden=true);
 $('winMenu').addEventListener('click',menu);
 $('close').addEventListener('click',()=>$('ovMenu').hidden=true);
-$('again').addEventListener('click',()=>load(G.n));
-$('retry').addEventListener('click',()=>load(G.n));
-$('replay').addEventListener('click',()=>load(G.n));
-$('next').addEventListener('click',()=>load(G.n+1));
+const reload=()=>{if(G.hist.length&&!BP.won(G.st,L))breakSer();load(G.n,null,G.kind,G.ev)};
+$('again').addEventListener('click',reload);
+$('retry').addEventListener('click',reload);
+$('replay').addEventListener('click',reload);
+$('next').addEventListener('click',()=>G.kind==='event'?load(0,null,'event',G.ev+1):load(G.n+1));
 $('undo').addEventListener('click',undo);
 $('lundo').addEventListener('click',undo);
 $('hintb').addEventListener('click',hint);
@@ -1209,11 +1437,12 @@ addEventListener('keydown',e=>{SND.unlock();if(e.target.closest&&e.target.closes
   if(e.key==='Escape')clearMode();else if(e.key==='z'||e.key==='Backspace')undo();else if(e.key==='h')hint()});
 const ro=new ResizeObserver(()=>{if(G){layout();renderQueue(vOf(G.st),true)}});ro.observe($('lotwrap'));ro.observe($('stop'));
 
-window.__bp={get G(){return G},get L(){return L},get save(){return save},load,tap,undo,hint,savePoint,loadPoint,buy,useBonus,pickBay,plusBay};
+window.__bp={evState,chState,checkAch,buyDeco,giveLivery,get G(){return G},get L(){return L},get save(){return save},load,tap,undo,hint,savePoint,loadPoint,buy,useBonus,pickBay,plusBay};
 
 function start(){
   if(!$('mdefs')){const d=document.createElement('div');d.id='mdefs';d.innerHTML=W.mapDefs();document.body.appendChild(d)}
   for(const isl of W.ISLANDS){const ch=checkChest(isl);if(ch)chestQ.push(ch)}
+  setTimeout(()=>checkAch(true),2500);
   setTimeout(showChest,600);
   const tryDaily=()=>{updDot();if(!dailyState().canClaim)return;if(!$('ovChest').hidden||!$('ovInfo').hidden)return setTimeout(tryDaily,700);openDaily()};setTimeout(tryDaily,900);
   const c=save.cur;

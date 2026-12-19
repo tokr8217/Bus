@@ -247,8 +247,27 @@ function objKit(isl,m,R,P,add){
   const camel=(x0,y0)=>{const [x,y]=P(x0,y0);add(y,sh(x+2,y,4,1.2)+[-2,-.8,.8,2].map(d=>`<line x1="${x+d}" y1="${y}" x2="${x+d}" y2="${y-2.8}" stroke="#8a6a44" stroke-width=".7"/>`).join('')+`<ellipse cx="${x}" cy="${y-3.6}" rx="3.2" ry="1.6" fill="#c49a5c"/><circle cx="${x-.4}" cy="${y-5}" r="1.3" fill="#c49a5c"/><path d="M${x+2.8} ${y-3.6}l1.2 -2.4" stroke="#c49a5c" stroke-width="1.1"/><circle cx="${x+4.2}" cy="${y-6.2}" r=".8" fill="#c49a5c"/>`)};
   return {sh,tree,house,kindOf,human,cow,sheep,deer,camel};
 }
+// Kaufbare Inselbauten (Schrägansicht, Fußpunkt x,y)
+const DECO_ORDER=['windrad','riesenrad','ballon','spielplatz','cafe','leuchtturm'];
+function buildDeco(k,x,y,add,sh){
+  if(k==='windrad'){add(y,sh(x+12,y,14,2.5,.3)+`<path d="M${x-1.6} ${y}L${x-.7} ${y-40}h1.4L${x+1.6} ${y}z" fill="#eef1f3"/><path d="M${x+.2} ${y}L${x+.7} ${y-40}h.0L${x+1.6} ${y}z" fill="#c4cad0"/><rect x="${x-1.8}" y="${y-42}" width="4.6" height="3" rx="1" fill="#e2e6ea"/>`+
+    [0,120,240].map(a=>`<path d="M${x} ${y-40.5}l0 -19" stroke="#f4f6f8" stroke-width="2.4" stroke-linecap="round" transform="rotate(${a+15} ${x} ${y-40.5})"/>`).join('')+`<circle cx="${x}" cy="${y-40.5}" r="1.4" fill="#9aa3ab"/>`)}
+  if(k==='riesenrad'){let w=`<ellipse cx="${x+10}" cy="${y+1}" rx="22" ry="4" fill="#000" opacity=".3" filter="url(#mSh)"/><path d="M${x-12} ${y}L${x} ${y-24}L${x+12} ${y}" stroke="#7d868f" stroke-width="2" fill="none"/>`;
+    w+=`<circle cx="${x}" cy="${y-26}" r="20" fill="none" stroke="#e9edf0" stroke-width="1.6"/><circle cx="${x}" cy="${y-26}" r="17" fill="none" stroke="#c4cad0" stroke-width=".7"/>`;
+    for(let i=0;i<12;i++){const a=i*Math.PI/6,cx=x+Math.cos(a)*20,cy=y-26+Math.sin(a)*20;w+=`<line x1="${x}" y1="${y-26}" x2="${cx}" y2="${cy}" stroke="#c4cad0" stroke-width=".6"/><rect x="${cx-2}" y="${cy}" width="4" height="3.6" rx="1" fill="${['#e03131','#1c7ed6','#f59f00','#37b24d'][i%4]}"/>`}
+    add(y,w+`<circle cx="${x}" cy="${y-26}" r="2" fill="#7d868f"/>`)}
+  if(k==='ballon'){add(y+60,`<ellipse cx="${x+14}" cy="${y}" rx="8" ry="2.6" fill="#000" opacity=".25" filter="url(#mSh)"/>`+
+    `<g transform="translate(${x} ${y-52})"><path d="M0 -14c9 0 13 6 13 12c0 8-7 12-9 17h-8c-2-5-9-9-9-17c0-6 4-12 13-12z" fill="#e8590c"/><path d="M0 -14c4 0 5 6 5 12c0 8-2 12-3 17h-4c-1-5-3-9-3-17c0-6 1-12 5-12z" fill="#ffd43b"/><path d="M-9 -2c3 4 15 4 18 0" stroke="#fff" stroke-opacity=".5" fill="none"/><line x1="-4" y1="15" x2="-2.4" y2="21" stroke="#5a3a22" stroke-width=".6"/><line x1="4" y1="15" x2="2.4" y2="21" stroke="#5a3a22" stroke-width=".6"/><rect x="-3" y="21" width="6" height="4.4" rx="1" fill="#8a5a36"/></g>`)}
+  if(k==='spielplatz'){add(y,`<rect x="${x-16}" y="${y-8}" width="32" height="14" rx="3" fill="#e8d7ab"/><rect x="${x-16}" y="${y-8}" width="32" height="14" rx="3" fill="none" stroke="#8a5a36" stroke-width="1.2"/>`+
+    `<path d="M${x-12} ${y+2}V${y-12}M${x-2} ${y+2}V${y-12}M${x-13} ${y-12}h12" stroke="#d6336c" stroke-width="1.3"/><line x1="${x-9}" y1="${y-12}" x2="${x-9}" y2="${y-4}" stroke="#555" stroke-width=".5"/><rect x="${x-10.5}" y="${y-4}" width="3" height="1" fill="#2f2f2f"/>`+
+    `<path d="M${x+4} ${y+2}V${y-12}h4l6 14" stroke="#1c7ed6" stroke-width="1.6" fill="none"/><path d="M${x+8} ${y-12}l6 14" stroke="#ffd43b" stroke-width="2.4"/>`)}
+  if(k==='cafe'){add(y,sh(x+8,y,16,3,.3)+`<rect x="${x-10}" y="${y-12}" width="20" height="12" fill="#f4ede0"/><rect x="${x-11}" y="${y-15}" width="22" height="4" fill="#2b8a3e"/><path d="M${x-11} ${y-11}h22" stroke="#fff" stroke-dasharray="2 2"/><rect x="${x-6}" y="${y-8}" width="5" height="5" fill="#5f86a3"/><rect x="${x+2}" y="${y-7}" width="3" height="7" fill="#6b4a2e"/>`+
+    [[-18,6,'#e03131'],[16,8,'#1c7ed6'],[0,12,'#f59f00']].map(([dx,dy,c])=>`<line x1="${x+dx}" y1="${y+dy}" x2="${x+dx}" y2="${y+dy-9}" stroke="#ddd" stroke-width=".8"/><ellipse cx="${x+dx}" cy="${y+dy-9}" rx="6" ry="2.6" fill="${c}"/><rect x="${x+dx-2}" y="${y+dy-3}" width="4" height="1.2" fill="#8a5a36"/>`).join(''))}
+  if(k==='leuchtturm'){add(y,sh(x+14,y,16,3,.32)+`<path d="M${x-6} ${y}L${x-3.5} ${y-44}h7L${x+6} ${y}z" fill="#f4f6f7"/>`+[0,1,2].map(i=>`<path d="M${x-6+i*.85+.4} ${y-8-i*14}L${x-5.3+i*.85} ${y-14-i*14}h${10.6-i*1.7}L${x+6-i*.85-.4} ${y-8-i*14}z" fill="#d6336c"/>`).join('')+
+    `<path d="M${x+1} ${y}L${x+2.8} ${y-44}h.7L${x+6} ${y}z" fill="#000" opacity=".15"/><rect x="${x-5}" y="${y-50}" width="10" height="6" rx="1" fill="#2c3e50"/><rect x="${x-3.4}" y="${y-49}" width="6.8" height="4" fill="#ffe27a"/><path d="M${x-6} ${y-50}h12l-6 -5z" fill="#d6336c"/><circle cx="${x}" cy="${y-47}" r="10" fill="#fff3b0" opacity=".25"/>`)}
+}
 // Eine Insel als eigenes SVG. Gibt {svg,h,nodes:[{n,x,y}]} zurück (y = Höhe des Plakettenmittelpunkts).
-function scene(isl,Wd,locked){
+function scene(isl,Wd,locked,deco=[]){
   uid=isl.i*1000+100000;
   const m=MT[isl.theme],lk=look(isl),R=rng(isl.i*733+19),K=.78,OY=36,step=72,P=(x,y)=>[x,y*K+OY];
   const amp=Wd*(.12+.16*R()),cx=Wd*(.5+(R()-.5)*.14),ph=R()*6,fr=.65+R()*.45;
@@ -322,6 +341,11 @@ function scene(isl,Wd,locked){
   if(m.animals==='cows')herd(cow,4);if(m.animals==='sheep')herd(sheep,6);if(m.animals==='deer')herd(deer,3);if(m.animals==='camel')herd(camel,3);
   if(m.animals==='beach'){for(let k=0;k<2;k++){const l=lobes[(k*2+1)%lobes.length],x0=l[0]+(l[0]<cx?-l[2]+14:l[2]-14),y0=l[1];const [x,y]=P(x0,y0),c=['#e03131','#1971c2'][k];
     add(y,`<line x1="${x}" y1="${y}" x2="${x}" y2="${y-8}" stroke="#ddd" stroke-width=".8"/><ellipse cx="${x}" cy="${y-8}" rx="5.5" ry="2.6" fill="${c}"/><path d="M${x-5.5} ${y-8}a5.5 2.6 0 0 0 11 0" fill="#fff" opacity=".35"/>`);human(x0+5,y0+4,k+3)}}
+  // Gekaufte Inselbauten an festen, freien Stellen
+  {const R2=rng(isl.i*55+3),spots=[];
+   for(const k of DECO_ORDER){if(!deco.includes(k))continue;
+     for(let t=0;t<60;t++){const p=samp[R2()*samp.length|0],sd=R2()<.5?-1:1,x=p.x+sd*(34+R2()*26),y=p.y+(R2()-.5)*24;
+       if(inLand(x,y)&&!samp.some(q=>Math.hypot(q.x-x,q.y-y)<26)&&!spots.some(([a,b])=>Math.hypot(a-x,b-y)<50)&&!placed.some(([a,b])=>Math.hypot(a-x,b-y)<30)){spots.push([x,y]);buildDeco(k,...P(x,y),add,sh);break}}}}
   // Levelstationen: Pfosten mit Schatten (die Plakette selbst ist ein HTML-Knopf)
   const nodes=road.map(p=>{const [x,y]=P(p.x,p.y);add(y+.5,sh(x+6,y+1,6,1.8,.4)+`<rect x="${x-1}" y="${y-18}" width="2" height="18" fill="#7a828b"/><rect x="${x-1}" y="${y-18}" width=".8" height="18" fill="#b9c0c7"/>`);return {n:p.n,x,y:y-20}});
   obj.sort((a,b)=>a[0]-b[0]);
@@ -364,5 +388,5 @@ function backdrop(isl,W,H,ex){
 function deco(kind,x,y,r,seed){const R=rng(seed+1);return DECO[kind](x,y,r,R)}
 function mark(kind,x,y,seed){return landmark(kind,x,y,rng(seed+3))}
 function resetIds(p){uid=p}
-G.WORLD={ISLANDS,islandOf,look,groundBg,stopBg,cloudsBg,islandSVG,deco,mark,resetIds,mapDefs,scene,backdrop,THEMES:T};
+G.WORLD={DECO_ORDER,buildDeco,ISLANDS,islandOf,look,groundBg,stopBg,cloudsBg,islandSVG,deco,mark,resetIds,mapDefs,scene,backdrop,THEMES:T};
 })(self);

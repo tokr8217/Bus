@@ -187,6 +187,14 @@ function generateSlow(n){
   }
   return feat?-1:best;
 }
+// Sonderlevel (Wochenevent, tägliche Herausforderung): Schwierigkeit wie Level "base", eigener Startwert "key".
+// Ohne zeitabhängige Elemente und ohne Weiche, damit sie ohne Vorabprüfung immer lösbar sind.
+function generateAlt(base,key,lanes){
+  base=Math.max(1,Math.min(LEVELS,base));
+  const p={...params(base),f:{},lanes:lanes||null};
+  if(params(base).f.hidden)p.f.hidden=1;
+  const L=build(base,p,1000+key);L.alt=key;return L;
+}
 function generate(n){
   const p=params(n),c=AT.length===LEVELS?AT[n-1]:null;
   const at=c===null?generateSlow(n):c==='-'?-1:parseInt(c,36);
@@ -347,5 +355,5 @@ function solve(s0,L,budget=400000,ms=2500){
   return {path:r,exhausted:nodes>budget};
 }
 
-G.BP={isSw,laneArr,laneIdx,fcol,total,laneOfPos,toggleLane,LANE_INTRO,SIZES,ISL,where,tierOf,TIERS,generateSlow,LVER,D,LEVELS,NCOL,MAXEXTRA,TYPES,FIRST,features,params,generate,cellsOf,pathOf,horiz,Qof,fresh,clone,valid,occOf,blockAt,anyExit,apply,won,lost,solve,addBay,removeBus,sortQueue,obsActive,gateOpen,gateFor,ferryBank};
+G.BP={generateAlt,isSw,laneArr,laneIdx,fcol,total,laneOfPos,toggleLane,LANE_INTRO,SIZES,ISL,where,tierOf,TIERS,generateSlow,LVER,D,LEVELS,NCOL,MAXEXTRA,TYPES,FIRST,features,params,generate,cellsOf,pathOf,horiz,Qof,fresh,clone,valid,occOf,blockAt,anyExit,apply,won,lost,solve,addBay,removeBus,sortQueue,obsActive,gateOpen,gateFor,ferryBank};
 })(typeof self!=='undefined'?self:globalThis);
