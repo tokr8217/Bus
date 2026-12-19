@@ -124,7 +124,9 @@ function mapDefs(){
   const disp=(id,f,sc,seed)=>`<filter id="${id}" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="${f}" numOctaves="4" seed="${seed}" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="${sc}" xChannelSelector="R" yChannelSelector="G"/></filter>`;
   const tex=(id,f,oct,m,seed)=>`<filter id="${id}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="${f}" numOctaves="${oct}" seed="${seed}"/><feColorMatrix values="${m}"/><feComposite in2="SourceGraphic" operator="in" result="n"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="n"/></feMerge></filter>`;
   return `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-${disp('mCoast',.03,30,5)}${disp('mCoastIn',.045,26,9)}${disp('mForest',.05,34,11)}${disp('mField',.06,10,13)}
+<filter id="mCoast" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="3" seed="5" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="40" xChannelSelector="R" yChannelSelector="G" result="a"/><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="15" result="t2"/><feDisplacementMap in="a" in2="t2" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="mCoastS" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="3" seed="5" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="40" xChannelSelector="R" yChannelSelector="G" result="a"/><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="27" result="t2"/><feDisplacementMap in="a" in2="t2" scale="16" xChannelSelector="R" yChannelSelector="G" result="b"/><feGaussianBlur in="b" stdDeviation=".8"/></filter>
+<filter id="mCoastIn" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="3" seed="5" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="40" xChannelSelector="R" yChannelSelector="G" result="a"/><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="33" result="t2"/><feDisplacementMap in="a" in2="t2" scale="20" xChannelSelector="R" yChannelSelector="G" result="b"/><feGaussianBlur in="b" stdDeviation="2.2"/></filter>${disp('mForest',.05,34,11)}${disp('mField',.06,10,13)}
 ${tex('mSand',.85,2,'0 0 0 0 .5  0 0 0 0 .42  0 0 0 0 .3  0 0 0 .4 0',2)}
 ${tex('mWet',.6,3,'0 0 0 0 .3  0 0 0 0 .26  0 0 0 0 .2  0 0 0 .35 0',6)}
 ${tex('mLum',.09,5,'0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 -.12',4)}
@@ -136,7 +138,12 @@ ${tex('mAsph',1.3,2,'0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .14 0',3)}
 <filter id="mDeep" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004 .03" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 .6  0 0 0 0 .8  0 0 0 0 .95  0 0 0 .5 -.12"/></filter>
 <filter id="mReef" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="4" seed="17"/><feColorMatrix values="0 0 0 0 .05  0 0 0 0 .3  0 0 0 0 .35  0 0 0 2.2 -1.15"/><feComposite in2="SourceGraphic" operator="in"/></filter>
 <filter id="mSoft"><feGaussianBlur stdDeviation="10"/></filter><filter id="mSoft4"><feGaussianBlur stdDeviation="4"/></filter><filter id="mSh"><feGaussianBlur stdDeviation="1.8"/></filter>
-<filter id="mFoam" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="4" seed="5" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="30" xChannelSelector="R" yChannelSelector="G" result="d"/><feMorphology in="d" operator="dilate" radius="3" result="big"/><feComposite in="big" in2="d" operator="out" result="ring"/><feTurbulence type="fractalNoise" baseFrequency=".25" numOctaves="2" seed="40" result="br"/><feColorMatrix in="br" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 3 -1.2" result="brk"/><feComposite in="ring" in2="brk" operator="in" result="r2"/><feGaussianBlur in="r2" stdDeviation=".8"/></filter>
+<filter id="mFoam" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="3" seed="5" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="40" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feMorphology in="d" operator="dilate" radius="2.5" result="b1"/><feComposite in="b1" in2="d" operator="out" result="r1"/>
+  <feMorphology in="d" operator="dilate" radius="11" result="b2"/><feMorphology in="d" operator="dilate" radius="9.5" result="b3"/><feComposite in="b2" in2="b3" operator="out" result="r2"/>
+  <feTurbulence type="fractalNoise" baseFrequency=".06 .2" numOctaves="2" seed="40" result="br"/><feColorMatrix in="br" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.4 -.8" result="brk"/>
+  <feComposite in="r2" in2="brk" operator="in" result="r2b"/><feComponentTransfer in="r2b" result="r2c"><feFuncA type="linear" slope=".45"/></feComponentTransfer>
+  <feMerge result="m"><feMergeNode in="r1"/><feMergeNode in="r2c"/></feMerge><feGaussianBlur in="m" stdDeviation="1.1"/></filter>
 <radialGradient id="mDeepG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1f86a8"/><stop offset=".55" stop-color="#11587f"/><stop offset=".92" stop-color="#0b3a5e"/></radialGradient>
 <linearGradient id="mWall" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>
 ${['#6d9a48:#335f24:#1a3a12','#ffb36b:#d0601c:#7a2f0c','#e8c35a:#b8861c:#6b4a0c','#5f8f52:#2f5a2c:#173416'].map((c,i)=>{const [a,b,d]=c.split(':');return `<radialGradient id="mCr${i}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="${a}"/><stop offset=".6" stop-color="${b}"/><stop offset="1" stop-color="${d}"/></radialGradient>`}).join('')}
@@ -174,7 +181,10 @@ function scene(isl,Wd,locked){
   g+=`<rect x="0" y="${-OY/K}" width="${Wd}" height="${H/K}" fill="url(#mDeepG)"/>`;
   g+=`<g filter="url(#mSoft)"><g fill="#3fb3bf" opacity=".85" filter="url(#mCoast)">${blob(92,34)}</g></g><g filter="url(#mSoft4)"><g fill="#8fd9d2" opacity=".8" filter="url(#mCoast)">${blob(70,18)}</g></g>`;
   g+=`<g opacity=".5"><g fill="#000" filter="url(#mReef)"><g filter="url(#mCoast)">${blob(86,30)}</g></g></g>`;
-  g+=`<g fill="#fff" opacity=".85" filter="url(#mFoam)">${blob(58,8)}</g><g filter="url(#mCoast)"><g fill="${m.wet}" filter="url(#mWet)">${blob(58,8)}</g></g><g filter="url(#mCoast)"><g fill="${m.beach}" filter="url(#mSand)">${blob(53,4)}</g></g>`;
+  // Nasser Sand am Wasser, trockener Sand mit wechselnder Breite, weiche Brandung
+  g+=`<g filter="url(#mCoast)"><g fill="${m.wet}" filter="url(#mWet)">${blob(58,8)}</g></g>`+
+     `<g filter="url(#mCoastS)"><g fill="${m.beach}" filter="url(#mSand)">${blob(55,6)}</g></g>`+
+     `<g fill="#fff" opacity=".8" filter="url(#mFoam)">${blob(58,8)}</g>`;
   // Land mit Relief: Grundfläche, helle Flecken, Felder, Wald
   let land=`<rect x="-40" y="-40" width="${Wd+80}" height="${Hg+80}" fill="${m.land}"/><rect x="-40" y="-40" width="${Wd+80}" height="${Hg+80}" fill="${m.land}" filter="url(#mLum)"/>`;
   land+=`<g opacity=".5" filter="url(#mForest)"><g filter="url(#mSoft4)"><g fill="${m.land}" filter="url(#mLight)">${lobes.slice(0,2).map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r*.7}"/>`).join('')}</g></g></g>`;
@@ -185,8 +195,8 @@ function scene(isl,Wd,locked){
   if(isl.theme==='vulkan')land+=lobes.slice(1,3).map(([x,y])=>`<path d="M${x-30} ${y}q15 -10 30 0t30 4" stroke="#ff6a1a" stroke-width="3" fill="none" opacity=".9"/><path d="M${x-30} ${y}q15 -10 30 0t30 4" stroke="#ffd35a" stroke-width="1" fill="none"/>`).join('');
   g+=`<g mask="url(#${id})"><g filter="url(#mRelief)">${land}</g>${locked?`<rect x="-40" y="-40" width="${Wd+80}" height="${Hg+80}" fill="#3c4650" opacity=".5"/>`:''}</g>`;
   // Steg
-  const pier=lobes.find(([x])=>x<Wd*.3)||lobes[0],pdir=pier[0]<Wd/2?-1:1,px0=pier[0]+pdir*(pier[2]+2),py0=pier[1];
-  g+=`<g><rect x="${pdir<0?px0-50:px0}" y="${py0}" width="50" height="7" fill="#000" opacity=".3" transform="translate(2 3)"/><rect x="${pdir<0?px0-50:px0}" y="${py0}" width="50" height="7" fill="#9a7650"/></g>`;
+  const pier=lobes.find(([x])=>x<Wd*.3)||lobes[0],pdir=pier[0]<Wd/2?-1:1,px0=pier[0]+pdir*Math.max(10,pier[2]-24),py0=pier[1];
+  g+=`<g><rect x="${pdir<0?px0-95:px0}" y="${py0}" width="95" height="7" fill="#000" opacity=".3" transform="translate(2 3)"/><rect x="${pdir<0?px0-95:px0}" y="${py0}" width="95" height="7" fill="#9a7650"/>${Array.from({length:23},(_,i)=>`<line x1="${(pdir<0?px0-95:px0)+2+i*4}" y1="${py0}" x2="${(pdir<0?px0-95:px0)+2+i*4}" y2="${py0+7}" stroke="#6e5236" stroke-width=".7"/>`).join('')}</g>`;
   // Straße
   const rd=smoothPath(road);
   g+=`<path d="${rd}" stroke="#000" stroke-opacity=".3" stroke-width="20" fill="none" stroke-linecap="round" filter="url(#mSh)" transform="translate(1.5 2.5)"/><path d="${rd}" stroke="${isl.theme==='schnee'?'#d6dde2':'#a69e88'}" stroke-width="20" fill="none" stroke-linecap="round"/>`+
@@ -205,24 +215,40 @@ function scene(isl,Wd,locked){
       for(let k=0;k<7;k++){const a=k/7*6.28;t+=`<ellipse cx="${x+r*.2+Math.cos(a)*r*.7}" cy="${y-h+Math.sin(a)*r*.35}" rx="${r*.8}" ry="${r*.22}" transform="rotate(${a*57.3} ${x+r*.2+Math.cos(a)*r*.7} ${y-h+Math.sin(a)*r*.35})" fill="${k%2?'#3f8a2e':'#5aa83d'}"/>`}
       add(y,t);return}
     if(m.tree==='cactus'){const h=r*2.2;add(y,sh(x+r,y,r,r*.35,.35)+`<rect x="${x-r*.35}" y="${y-h}" width="${r*.7}" height="${h}" rx="${r*.35}" fill="#3f7a3a"/><rect x="${x-r*.35}" y="${y-h}" width="${r*.25}" height="${h}" rx="${r*.12}" fill="#6aa35a"/><path d="M${x+r*.3} ${y-h*.5}h${r*.4}v${-h*.3}" stroke="#3f7a3a" stroke-width="${r*.45}" fill="none" stroke-linecap="round"/>`);return}
-    const h=r*1.3;add(y,sh(x+r*.9,y,r*1.2,r*.5,.4)+`<rect x="${x-.6}" y="${y-h}" width="1.2" height="${h}" fill="#5b3d22"/><circle cx="${x}" cy="${y-h-r*.6}" r="${r}" fill="url(#mCr${crownId})"/><circle cx="${x-r*.35}" cy="${y-h-r*.95}" r="${r*.45}" fill="#fff" opacity=".18"/>`)};
+    const h=r*1.3,cy=y-h-r*.6,cl=[[0,0,1],[-.55,.15,.68],[.55,.12,.72],[-.15,-.45,.62],[.3,-.35,.55]];
+    let t=sh(x+r*1.1,y,r*1.5,r*.55,.42)+`<rect x="${x-.7}" y="${y-h}" width="1.4" height="${h}" fill="#5b3d22"/><ellipse cx="${x}" cy="${cy+r*.55}" rx="${r*1.05}" ry="${r*.45}" fill="#000" opacity=".22"/>`;
+    for(const [dx,dy,k] of cl)t+=`<circle cx="${x+dx*r}" cy="${cy+dy*r}" r="${r*k}" fill="url(#mCr${crownId})"/>`;
+    t+=`<circle cx="${x-r*.35}" cy="${cy-r*.55}" r="${r*.32}" fill="#fff" opacity=".16"/><circle cx="${x+r*.1}" cy="${cy-r*.7}" r="${r*.2}" fill="#fff" opacity=".12"/>`;
+    add(y,t)};
   const trees=[];for(const [cx0,cy0,r] of forests)for(let i=0;i<10;i++){const a=R()*6.28,d=r*(.85+R()*.3);trees.push([cx0+Math.cos(a)*d,cy0+Math.sin(a)*d*.9,3.3+R()*3])}
   for(let i=0;i<isl.size*2;i++){const p=samp[R()*samp.length|0],sd=R()<.5?-1:1;trees.push([p.x+sd*(18+R()*24),p.y+(R()-.5)*30,3.5+R()*2.5])}
   trees.filter(([x,y])=>inLand(x,y)&&!samp.some(p=>Math.hypot(p.x-x,p.y-y)<13)).forEach(t=>tree(...t));
   // Häuser
   const roofs={A:['#b5523a','#8a3a27'],B:['#7f8890','#5a6269'],C:['#cfc8b8','#a39d8f'],S:['#f4f7f9','#cdd6dc'],F:['#d8b98a','#c4a274']};
-  const house=(x0,y0,w,d,hg,rf)=>{const [x,yf]=P(x0,y0+d/2),[,yb]=P(x0,y0-d/2),[c1,c2]=roofs[rf],flat=rf==='F',rg=flat?yb-hg:(yf+yb)/2-hg-d*.22;
-    let v=`<polygon points="${x-w/2},${yf} ${x+w/2},${yf} ${x+w/2+hg*.9},${yf-hg*.15} ${x+w/2+hg*.9},${yb-hg*.1} ${x+w/2},${yb}" fill="#000" opacity=".35" filter="url(#mSh)"/>`;
-    v+=`<rect x="${x-w/2}" y="${yf-hg}" width="${w}" height="${hg}" fill="${rf==='F'?'#d9b98a':'#e9e1cf'}"/><rect x="${x-w/2}" y="${yf-hg}" width="${w}" height="${hg}" fill="url(#mWall)"/>`;
-    const lit=isl.theme==='nacht'||isl.v!=='tag';
-    for(let i=0;i<Math.floor(w/5);i++)v+=`<rect x="${x-w/2+2+i*5}" y="${yf-hg+2}" width="2.4" height="2.2" fill="${lit&&(i+isl.i)%2?'#ffd970':'#5d7d96'}"/>`;
-    v+=`<rect x="${x-1}" y="${yf-3.6}" width="2" height="3.6" fill="#6b4a2e"/>`;
-    if(flat)v+=`<rect x="${x-w/2-.5}" y="${yb-hg}" width="${w+1}" height="${yf-yb}" fill="${c1}"/><rect x="${x-w/2-.5}" y="${yb-hg}" width="${w+1}" height="1" fill="${c2}"/>`;
-    else v+=`<polygon points="${x-w/2-1},${yb-hg} ${x+w/2+1},${yb-hg} ${x+w/2+1},${rg} ${x-w/2-1},${rg}" fill="${c1}"/><polygon points="${x-w/2-1},${rg} ${x+w/2+1},${rg} ${x+w/2+1},${yf-hg+.6} ${x-w/2-1},${yf-hg+.6}" fill="${c2}"/><rect x="${x+w*.2}" y="${rg-3.2}" width="2" height="3.4" fill="#8a7a6a"/>`;
+  const WALLS=['#ece4d2','#f2efe8','#e8d3b4','#d9c9b0','#f0e2c8'];
+  const house=(x0,y0,w,d,hg,rf)=>{const [x,yf]=P(x0,y0+d/2),[,yb]=P(x0,y0-d/2),[c1,c2]=roofs[rf],flat=rf==='F',sx=d*.28,wall=flat?'#d9b98a':WALLS[(R()*5)|0];
+    const L=x-w/2,Rr=x+w/2,et=yf-hg,eb=yb-hg,rg=(et+eb)/2-(flat?0:d*.32),side=shade(wall,-.22),lit=isl.theme==='nacht'||isl.v!=='tag';
+    // Schatten
+    let v=`<polygon points="${L},${yf} ${Rr+sx},${yb} ${Rr+sx+hg*1.1},${yb+hg*.1} ${Rr+hg*1.1},${yf+hg*.15}" fill="#000" opacity=".32" filter="url(#mSh)"/>`;
+    // Seitenwand und Vorderwand
+    v+=`<polygon points="${Rr},${yf} ${Rr+sx},${yb} ${Rr+sx},${eb} ${Rr},${et}" fill="${side}"/>`;
+    v+=`<rect x="${L}" y="${et}" width="${w}" height="${hg}" fill="${wall}"/><rect x="${L}" y="${et}" width="${w}" height="${hg}" fill="url(#mWall)"/><rect x="${L}" y="${yf-1}" width="${w}" height="1" fill="#000" opacity=".15"/>`;
+    for(let i=0;i<Math.floor(w/5);i++){const wx=L+1.6+i*5,on=lit&&(i+isl.i)%2;v+=`<rect x="${wx-.4}" y="${et+1.6}" width="3.2" height="3" fill="#f4f2ec"/><rect x="${wx}" y="${et+2}" width="2.4" height="2.2" fill="${on?'#ffd970':'#4e6f88'}"/><rect x="${wx}" y="${et+2}" width="2.4" height=".7" fill="${on?'#fff2b8':'#a9c6d8'}"/>`}
+    v+=`<rect x="${x-1.1}" y="${yf-3.8}" width="2.2" height="3.8" fill="#6b4a2e"/><rect x="${x-1.6}" y="${yf-.4}" width="3.2" height=".6" fill="#bfb6a4"/>`;
+    if(flat){v+=`<polygon points="${L-.5},${et} ${Rr+.5},${et} ${Rr+sx+.5},${eb} ${L+sx-.5},${eb}" fill="${c1}"/><polygon points="${L-.5},${et} ${Rr+.5},${et} ${Rr+.5},${et+1} ${L-.5},${et+1}" fill="${c2}"/>`}
+    else{
+      // Giebeldreieck rechts, hintere und vordere Dachfläche mit Ziegelreihen, First mit Glanz
+      v+=`<polygon points="${Rr},${et} ${Rr+sx},${eb} ${Rr+sx/2},${rg}" fill="${side}"/>`;
+      v+=`<polygon points="${L+sx-1},${eb} ${Rr+sx+1},${eb} ${Rr+sx/2+1},${rg} ${L+sx/2-1},${rg}" fill="${shade(c1,.08)}"/>`;
+      v+=`<polygon points="${L-1},${et+.6} ${Rr+1},${et+.6} ${Rr+sx/2+1},${rg} ${L+sx/2-1},${rg}" fill="${c2}"/>`;
+      for(let k=1;k<4;k++){const yy=et+.6+(rg-et-.6)*k/4,xo=(sx/2)*k/4;v+=`<line x1="${L-1+xo}" y1="${yy}" x2="${Rr+1+xo}" y2="${yy}" stroke="#000" stroke-opacity=".18" stroke-width=".5"/>`}
+      v+=`<line x1="${L+sx/2-1}" y1="${rg}" x2="${Rr+sx/2+1}" y2="${rg}" stroke="#fff" stroke-opacity=".45" stroke-width=".8"/>`;
+      v+=`<rect x="${x+w*.18}" y="${rg-3.4}" width="2.2" height="4" fill="#8a7a6a"/><rect x="${x+w*.18}" y="${rg-3.4}" width="2.2" height=".7" fill="#5e544a"/>`;
+    }
     add(yf,v)};
   for(let i=0;i<m.houses+Math.floor(isl.size/5);i++){for(let tr=0;tr<12;tr++){const p=samp[R()*samp.length|0],sd=R()<.5?-1:1,x=p.x+sd*(22+R()*16),y=p.y+(R()-.5)*20;
       if(inLand(x,y)&&!samp.some(q=>Math.hypot(q.x-x,q.y-y)<17)){const rf=m.roofs[R()*m.roofs.length|0];house(x,y,11+R()*8,9+R()*4,5+R()*2.5,rf);break}}}
-  if(isl.theme==='hafen'){const [x,y]=P(px0+pdir*30,py0-6);add(y,`<line x1="${x}" y1="${y}" x2="${x}" y2="${y-30}" stroke="#e8a317" stroke-width="2"/><line x1="${x-18}" y1="${y-28}" x2="${x+10}" y2="${y-30}" stroke="#e8a317" stroke-width="1.6"/><line x1="${x-15}" y1="${y-28}" x2="${x-15}" y2="${y-16}" stroke="#333" stroke-width=".6"/>`+
+  if(isl.theme==='hafen'){const [x,y]=P(px0+pdir*70,py0-6);add(y,`<line x1="${x}" y1="${y}" x2="${x}" y2="${y-30}" stroke="#e8a317" stroke-width="2"/><line x1="${x-18}" y1="${y-28}" x2="${x+10}" y2="${y-30}" stroke="#e8a317" stroke-width="1.6"/><line x1="${x-15}" y1="${y-28}" x2="${x-15}" y2="${y-16}" stroke="#333" stroke-width=".6"/>`+
      [0,1,2].map(k=>`<rect x="${x+8+k*9}" y="${y-5}" width="8" height="5" fill="${['#c0392b','#2f80ed','#27ae60'][k]}"/>`).join(''))}
   // Laternen
   for(let i=3;i<samp.length-3;i+=6){const p=samp[i],q=samp[i+1],nx=-(q.y-p.y),ny=q.x-p.x,l=Math.hypot(nx,ny)||1,[x,y]=P(p.x+nx/l*12,p.y+ny/l*12),glow=isl.theme==='nacht'||isl.v!=='tag';
@@ -232,19 +258,21 @@ function scene(isl,Wd,locked){
     const nx=-(y2-y1),ny=x2-x1,l=Math.hypot(nx,ny)||1,x=x1+(x2-x1)*f+nx/l*3*lane,y=y1+(y2-y1)*f+ny/l*3*lane,wd=bus?5:4.4,ht=bus?4:2.2,dg=a*57.3,lt=(c,v)=>shade(c,v);
     add(y,`<g transform="translate(${x} ${y})"><g transform="rotate(${dg})"><rect x="${-len/2+1.5}" y="${-wd/2+1.5}" width="${len}" height="${wd}" rx="1.2" fill="#000" opacity=".35" filter="url(#mSh)"/><rect x="${-len/2}" y="${-wd/2}" width="${len}" height="${wd}" rx="1.2" fill="${lt(col,-.35)}"/></g>`+
       `<g transform="translate(0 ${-ht}) rotate(${dg})"><rect x="${-len/2}" y="${-wd/2}" width="${len}" height="${wd}" rx="1.3" fill="${col}"/>`+
-      (bus?`<rect x="${-len/2+1}" y="${-wd/2+.6}" width="${len-2}" height="${wd-1.2}" rx=".8" fill="${lt(col,.3)}"/>`:`<rect x="${-len*.18}" y="${-wd/2+.5}" width="${len*.42}" height="${wd-1}" rx=".7" fill="${lt(col,.25)}"/><rect x="${len*.24}" y="${-wd/2+.6}" width="1.3" height="${wd-1.2}" fill="#26374c"/>`)+`</g></g>`)};
+      (bus?`<rect x="${-len/2+1}" y="${-wd/2+.6}" width="${len-2}" height="${wd-1.2}" rx=".8" fill="${lt(col,.3)}"/><rect x="${len/2-1.7}" y="${-wd/2+.5}" width="1.3" height="${wd-1}" fill="#26374c"/>`:
+      `<rect x="${len*.2}" y="${-wd/2+.45}" width="1.9" height="${wd-.9}" rx=".5" fill="#26374c"/><rect x="${len*.2+.3}" y="${-wd/2+.6}" width=".6" height="${wd-1.2}" fill="#9ec3dd" opacity=".6"/><rect x="${-len*.36}" y="${-wd/2+.6}" width="1.4" height="${wd-1.2}" rx=".4" fill="#26374c"/><rect x="${-len*.2}" y="${-wd/2+.45}" width="${len*.4}" height="${wd-.9}" rx=".7" fill="${lt(col,.22)}"/><rect x="${-len*.2}" y="${-wd/2+.45}" width="${len*.4}" height=".7" fill="#fff" opacity=".35"/>`)+`</g></g>`)};
   const vc=['#d63a2f','#2f6fd6','#f2f2ee','#3a9a1f','#222831'];
   for(let i=0;i<Math.max(1,Math.floor(isl.size/3));i++)vehicle(2+R()*(samp.length-6),vc[i%5],10,false,R()<.5?1:-1);
   vehicle(3+R()*(samp.length-8),'#f6c90e',17,true,-1);
   // Boote
   const boat=(x0,y0,rot,len)=>{const [x,y]=P(x0,y0);add(y,`<g transform="translate(${x} ${y}) rotate(${rot})"><path d="M${-len*3} -2L0 0L${-len*3} 2" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.2"/><ellipse cx="0" cy="0" rx="${len*.55}" ry="${len*.2}" fill="#f4f4f2"/><ellipse cx="0" cy="-1.2" rx="${len*.35}" ry="${len*.13}" fill="#dfe3e6"/><rect x="${-len*.12}" y="${-len*.12-1.5}" width="${len*.24}" height="${len*.2}" fill="#3d6a8a"/></g>`)};
-  boat(px0+pdir*44,py0+10,pdir<0?6:186,9);boat(pdir<0?Wd-30:30,road[0].y+40,-25,13);
+  boat(px0+pdir*88,py0+12,pdir<0?6:186,9);boat(pdir<0?Wd-30:30,road[0].y+40,-25,13);
   // Menschen und Tiere
   const skin=['#f2cfb3','#c08458','#8a5a3c','#e3b08a'],shirt=['#ef4444','#2f80ed','#f6c90e','#3a9a1f','#ff6fb1','#8e5bd9','#fff'];
-  const human=(x0,y0,i)=>{const [x,y]=P(x0,y0);add(y,sh(x+1.5,y,2.2,.9)+`<line x1="${x-.6}" y1="${y}" x2="${x-.6}" y2="${y-2.6}" stroke="#2b3a55" stroke-width=".9"/><line x1="${x+.6}" y1="${y}" x2="${x+.6}" y2="${y-2.6}" stroke="#2b3a55" stroke-width=".9"/><ellipse cx="${x}" cy="${y-4.1}" rx="1.4" ry="1.9" fill="${shirt[i%7]}"/><circle cx="${x}" cy="${y-6.6}" r="1.05" fill="${skin[i%4]}"/>`)};
+  const human=(x0,y0,i)=>{const [x,y]=P(x0,y0),c=shirt[i%7],sk=skin[i%4];add(y,sh(x+2,y,2.8,1)+`<line x1="${x-.7}" y1="${y}" x2="${x-.7}" y2="${y-3.2}" stroke="#2b3a55" stroke-width="1.1"/><line x1="${x+.7}" y1="${y}" x2="${x+.7}" y2="${y-3.2}" stroke="#2b3a55" stroke-width="1.1"/>`+
+    `<line x1="${x-1.7}" y1="${y-6.2}" x2="${x-2}" y2="${y-3.6}" stroke="${sk}" stroke-width=".8"/><line x1="${x+1.7}" y1="${y-6.2}" x2="${x+2}" y2="${y-3.6}" stroke="${sk}" stroke-width=".8"/><ellipse cx="${x}" cy="${y-5}" rx="1.75" ry="2.3" fill="${c}"/><ellipse cx="${x-.5}" cy="${y-5.6}" rx=".7" ry="1.2" fill="#fff" opacity=".2"/><circle cx="${x}" cy="${y-8.1}" r="1.3" fill="${sk}"/><path d="M${x-1.3} ${y-8.3}a1.3 1.3 0 0 1 2.6 0z" fill="${['#2a1e17','#5e3b22','#c89a4a','#141414'][i%4]}"/>`)};
   const spot=()=>{for(let t=0;t<20;t++){const p=samp[R()*samp.length|0],sd=R()<.5?-1:1,x=p.x+sd*(16+R()*28),y=p.y+(R()-.5)*30;if(inLand(x,y)&&!samp.some(q=>Math.hypot(q.x-x,q.y-y)<12))return [x,y]}return null};
   for(let i=0;i<3+isl.size/3;i++){const sp=spot();if(sp)human(sp[0],sp[1],i+isl.i)}
-  human(px0+pdir*20,py0+3,isl.i+2);
+  human(px0+pdir*60,py0+3,isl.i+2);
   const herd=(fn,c)=>{const sp=spot();if(!sp)return;for(let i=0;i<c;i++){const x=sp[0]+(R()-.5)*20,y=sp[1]+(R()-.5)*12;if(inLand(x,y))fn(x,y)}};
   const cow=(x0,y0)=>{const [x,y]=P(x0,y0),f=R()<.5?-1:1;add(y,sh(x+2,y,4,1.2)+[-2.2,-1,1,2.2].map(d=>`<line x1="${x+d}" y1="${y}" x2="${x+d}" y2="${y-1.8}" stroke="#3a2e26" stroke-width=".7"/>`).join('')+`<ellipse cx="${x}" cy="${y-3}" rx="3.4" ry="1.8" fill="#f4f1ea"/><ellipse cx="${x-1}" cy="${y-3.3}" rx="1.2" ry=".8" fill="#2a2522"/><circle cx="${x+f*3.6}" cy="${y-3.6}" r="1.15" fill="#2a2522"/>`)};
   const sheep=(x0,y0)=>{const [x,y]=P(x0,y0);add(y,sh(x+1.5,y,2.6,.9,.3)+`<circle cx="${x-1}" cy="${y-2.3}" r="1.5" fill="#f3f1ea"/><circle cx="${x+.8}" cy="${y-2.5}" r="1.6" fill="#ece9e0"/><circle cx="${x}" cy="${y-3.3}" r="1.4" fill="#fafaf6"/><circle cx="${x+2.4}" cy="${y-2.6}" r=".8" fill="#2a2522"/>`)};
