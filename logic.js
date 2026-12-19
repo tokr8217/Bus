@@ -62,16 +62,20 @@ function generate(n){
 }
 
 // Spielstand: gone[id]=1 wenn Bus weg vom Parkplatz, bays[i]=[busId,besetzt]|null, qi=Index des nächsten Fahrgasts
+// q (optional): geänderte Warteschlange nach einem Bonus; sonst gilt L.queue
+const MAXEXTRA=2;
+const Qof=(s,L)=>s.q||L.queue;
 const fresh=L=>({gone:L.buses.map(()=>0),bays:Array(L.p.bays).fill(null),qi:0});
-const clone=s=>({gone:s.gone.slice(),bays:s.bays.map(x=>x&&x.slice()),qi:s.qi});
-function valid(s,L){return s&&Array.isArray(s.gone)&&s.gone.length===L.buses.length&&Array.isArray(s.bays)&&s.bays.length===L.p.bays&&s.qi>=0&&s.qi<=L.queue.length}
+const clone=s=>{const c={gone:s.gone.slice(),bays:s.bays.map(x=>x&&x.slice()),qi:s.qi};if(s.q)c.q=s.q;return c};
+function valid(s,L){return !!s&&Array.isArray(s.gone)&&s.gone.length===L.buses.length&&Array.isArray(s.bays)&&s.bays.length>=L.p.bays&&s.bays.length<=L.p.bays+MAXEXTRA&&(!s.q||Array.isArray(s.q))&&s.qi>=0&&s.qi<=Qof(s,L).length}
 function occOf(s,L){const o=new Int16Array(L.p.cols*L.p.rows).fill(-1);for(const b of L.buses)if(!s.gone[b.id])for(const [x,y] of cellsOf(b))o[y*L.p.cols+x]=b.id;return o}
 function blockAt(b,occ,L){const p=pathOf(b,L.p.cols,L.p.rows);for(let i=0;i<p.length;i++){const v=occ[p[i][1]*L.p.cols+p[i][0]];if(v>=0)return {k:i,id:v,len:p.length}}return {k:-1,len:p.length}}
 
 // Einsteigen bis niemand mehr passt; volle Busse fahren sofort ab
 function settle(st,L,ev){
-  while(st.qi<L.queue.length){
-    const c=L.queue[st.qi];
+  const Q=Qof(st,L);
+  while(st.qi<Q.length){
+    const c=Q[st.qi];
     const i=st.bays.findIndex(x=>x&&L.buses[x[0]].color===c&&x[1]<L.buses[x[0]].cap);
     if(i<0)break;
     st.bays[i][1]++;st.qi++;ev.push(['b',i]);
@@ -84,7 +88,36 @@ function apply(s,id,L){
   st.gone[id]=1;st.bays[slot]=[id,0];settle(st,L,ev);
   return {st,ev,slot};
 }
-const won=(s,L)=>s.qi>=L.queue.length;
+const won=(s,L)=>s.qi>=Qof(s,L).length;
+
+// Boni. Jede Funktion gibt {st,ev} zurück oder null, wenn sie gerade nichts bewirkt.
+// Kran: apply() prüft keinen Weg, der Bus wird also auch zugeparkt herausgehoben.
+function addBay(s,L){
+  if(s.bays.length>=L.p.bays+MAXEXTRA)return null;
+  const st=clone(s);st.bays.push(null);return {st,ev:[]};
+}
+// Bus verschwindet samt seinen (noch nicht eingestiegenen) Fahrgästen.
+// Entfernt werden die vordersten Wartenden seiner Farbe.
+function removeBus(s,id,L){
+  const st=clone(s),b=L.buses[id],bi=st.bays.findIndex(x=>x&&x[0]===id);
+  let need;
+  if(bi>=0){need=b.cap-st.bays[bi][1];st.bays[bi]=null}
+  else if(!st.gone[id]){need=b.cap;st.gone[id]=1}
+  else return null;
+  const Q=Qof(s,L).slice();
+  for(let j=st.qi;j<Q.length&&need>0;)if(Q[j]===b.color){Q.splice(j,1);need--}else j++;
+  st.q=Q;const ev=[];settle(st,L,ev);
+  return {st,ev,bay:bi};
+}
+// Wartende (aus den nächsten "win"), die in geparkte Busse passen, rücken nach vorn
+function sortQueue(s,L,win=30){
+  const st=clone(s),Q=Qof(s,L),free={},head=[],rest=[];
+  for(const x of st.bays)if(x){const b=L.buses[x[0]];free[b.color]=(free[b.color]||0)+b.cap-x[1]}
+  for(let j=st.qi;j<Q.length;j++){const c=Q[j];if(j<st.qi+win&&free[c]>0){free[c]--;head.push(c)}else rest.push(c)}
+  if(!head.length)return null;
+  st.q=Q.slice(0,st.qi).concat(head,rest);const ev=[];settle(st,L,ev);
+  return {st,ev};
+}
 const lost=(s,L)=>!won(s,L)&&!s.bays.includes(null);
 
 // Lösungssuche: Es wird nur geparkt, was der nächste Fahrgast braucht.
@@ -92,7 +125,7 @@ const lost=(s,L)=>!won(s,L)&&!s.bays.includes(null);
 // Busse in seinem Weg (rekursiv) heraus. Kandidaten sind die gerade freien
 // Busse dieser Wege. Gemerkte Zustände werden nicht doppelt untersucht.
 function solve(s0,L,budget=40000){
-  const Q=L.queue,N=Q.length,seen=new Set(),{cols,rows}=L.p;let nodes=0;
+  const Q=Qof(s0,L),N=Q.length,seen=new Set(),{cols,rows}=L.p;let nodes=0;
   const paths=L.buses.map(b=>pathOf(b,cols,rows));
   function rec(s){
     if(s.qi>=N)return [];
@@ -125,5 +158,5 @@ function solve(s0,L,budget=40000){
   return {path:r,exhausted:nodes>budget};
 }
 
-G.BP={D,LEVELS,NCOL,params,generate,cellsOf,pathOf,horiz,fresh,clone,valid,occOf,blockAt,apply,won,lost,solve};
+G.BP={D,LEVELS,NCOL,MAXEXTRA,params,generate,cellsOf,pathOf,horiz,Qof,fresh,clone,valid,occOf,blockAt,apply,won,lost,solve,addBay,removeBus,sortQueue};
 })(typeof self!=='undefined'?self:globalThis);
