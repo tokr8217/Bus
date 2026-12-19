@@ -74,6 +74,21 @@ Auf der Inselkarte stehen rechts die Knöpfe Täglich, Shop, Event, Challenge, P
 
 Event- und Challenge-Level zählen nicht für den Inselfortschritt. Speichern und Laden gibt es dort nicht.
 
+## Bedienung und Look
+
+- **Vorschau:** Oben in der Haltestelle steht „Nächste“ mit den nächsten drei Farbgruppen und der Zahl der Fahrgäste.
+- **Leiste:** Unten liegen vier große Knöpfe: Zurück, Hinweis, Boni, Neustart. Neustart fragt nach, wenn schon Züge gemacht wurden. Speichern und Laden stehen im Zahnrad-Menü unter „Spielstand“.
+- **Meldungen** erscheinen oben als Banner und verdecken keine Busse.
+- **Tutorial:** Für neue Spieler zeigen in Level 1 eine Hand und Sprechblasen, was zu tun ist. Bei neuen Elementen (Schranke, Fähre, Weiche usw.) zeigt die Hand direkt auf das Element. Über das Zahnrad lässt sich das Tutorial mit „Nochmal zeigen“ wiederholen.
+- **Farbsymbole:** Ein Schalter im Zahnrad-Menü blendet auf Bussen, Fahrgästen und in der Vorschau Symbole ein (Kreis, Quadrat, Dreieck, Plus, Raute, Stern, Herz, Kreuz). So lassen sich die Farben auch ohne Farbsehen unterscheiden. Der Schalter ist standardmäßig aus.
+- **Animationen:**
+  - Fahrgäste laufen in den Bus, und der Bus federt beim Einsteigen.
+  - Beim Losfahren steigen Staubwölkchen auf.
+  - Die Karte zoomt in das gewählte Level.
+  - Das Siegfenster zeigt den Fortschritt zur Inseltruhe.
+- **Kulisse:** Am Parkplatz ziehen Wolkenschatten und Vögel vorbei. Je nach Insel kommen Schmetterlinge, Schnee, fallendes Laub, Asche oder Glühwürmchen dazu.
+- **Bewegung reduzieren:** Ist die iPhone-Einstellung „Bewegung reduzieren“ aktiv, entfallen diese Animationen.
+
 ## Musik, Sound und Vibration
 
 `audio.js` erzeugt eine eigene Chiptune-Melodie und alle Soundeffekte per Web Audio, ohne Audiodateien.
