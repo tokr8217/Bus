@@ -702,10 +702,10 @@ function personSprite(ci,j,fr,f){
   const dpr=Math.min(2,devicePixelRatio||1);if(PS.dpr!==dpr||PS.cb!==!!SET.cb){PS.c.clear();PS.dpr=dpr;PS.cb=!!SET.cb}
   const k=ci*1000+j*20+fr*2+(f>0?1:0);let cv=PS.c.get(k);
   if(!cv){cv=document.createElement('canvas');cv.width=36*dpr;cv.height=50*dpr;const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
-    person(g,16,44,ci,j,fr?fr*Math.PI/2-Math.PI/4:0,f,1.12);PS.c.set(k,cv)}
+    person(g,16,44,ci,j,fr?fr*Math.PI/3-Math.PI/6:0,f,1.12);PS.c.set(k,cv)}
   return cv;
 }
-function drawP(g,x,y,ci,j,ph,f){const fr=ph?1+(Math.floor(ph/(Math.PI/2))%4+4)%4:0;g.drawImage(personSprite(ci,j%12,fr,f),x-16,y-44,36,50)}
+function drawP(g,x,y,ci,j,ph,f){const fr=ph?1+(Math.floor(ph/(Math.PI/3))%6+6)%6:0;g.drawImage(personSprite(ci,j%8,fr,f),x-16,y-44,36,50)}
 function drawQ(now){
   const g=QV.g||(QV.g=$('qc').getContext('2d')),dpr=DPR();
   g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,QV.W,QV.H);
@@ -730,11 +730,9 @@ function drawQ(now){
     g.globalAlpha=t<.75?1:1-(t-.75)/.25;const x=w.x0+(w.x1-w.x0)*e,y=w.y0+(w.y1-w.y0)*e+9,sc=1-.27*t;g.save();g.translate(x,y);g.scale(sc,sc);drawP(g,0,0,w.c,w.j,now/70,w.x1>w.x0?1:-1);g.restore();g.globalAlpha=1}
 }
 function qloop(now){
-  // Laufende Figuren mit ~30 Bildern pro Sekunde zeichnen: halbiert die Arbeit, sieht gleich aus
-  if(now-QV.last<30){QV.run=requestAnimationFrame(qloop);return}
   const dt=Math.min(.05,(now-QV.last)/1000);QV.last=now;let mv=false;
-  QV.lanes.forEach((ln,k)=>{if(ln.qs<ln.qt){ln.qs=Math.min(ln.qt,ln.qs+dt*Math.max(4,QV.rate+(ln.qt-ln.qs)*4));mv=true}
-    while(ln.sp<ln.qs){const b=QV.board.get(k+':'+ln.sp);if(b){QV.board.delete(k+':'+ln.sp);walker(b.c,ln.items[ln.sp]?ln.items[ln.sp].j:ln.sp,b.bay,k)}ln.sp++}});
+  QV.lanes.forEach((ln,k)=>{if(ln.qs<ln.qt){ln.qs=Math.min(ln.qt,ln.qs+dt*Math.min(24*SP,Math.max(4,QV.rate+(ln.qt-ln.qs)*4)));mv=true}
+    while(ln.sp<ln.qs){const b=QV.board.get(k+':'+ln.sp);const it=ln.items[ln.sp];if(b&&it){QV.board.delete(k+':'+ln.sp);walker(it.c,it.j,b.bay,k)}ln.sp++}});
   QV.walkers=(QV.walkers||[]).filter(w=>now-w.t0<w.dur);
   drawQ(now);
   if(mv||QV.walkers.length)QV.run=requestAnimationFrame(qloop);else QV.run=0;
@@ -808,6 +806,7 @@ function load(n,from,kind='lvl',ev=0){
   const ok=kind==='lvl'&&!!from&&from.v===BP.LVER&&BP.valid(from.st,L);
   G={n,kind,ev,isl,st:ok?BP.clone(from.st):BP.fresh(L),hist:ok&&Array.isArray(from.hist)?from.hist.filter(s=>BP.valid(s,L)):[],helps:ok?from.helps|0:0,over:false,auto:false,hk:null,hid:-1,cs:30,mode:null,tAcc:0,tRun:performance.now()};
   if(kind==='lvl')save.last=n;
+  QV.board.clear();QV.walkers=[];
   if(save.view){save.view=null;store()}
   ['ovWin','ovLose','ovMenu','ovShop','ovSet','ovInfo','ovMap','ovChest','ovLeave','ovDaily','ovStats','ovEvent','ovChal','ovRestart'].forEach(id=>$(id).hidden=true);coachOff();
   if(kind==='event'){$('title').textContent=`Event ${ev+1}/7`;$('isln').textContent=isl.name}
@@ -1075,7 +1074,8 @@ function commit(prev,r,intro){
 function play(prev,ev,intro){
   const vb=prev.bays.map(x=>x&&x.slice());while(vb.length<G.st.bays.length)vb.push(null);
   const vv=vOf(prev);let t=T(120);
-  ensureBays(vb.length);vb.forEach((x,i)=>bayHTML(i,x));renderQueue(vv,true);
+  // Schlange NICHT einrasten: läuft eine frühere Animation noch, holt sie fließend auf
+  ensureBays(vb.length);vb.forEach((x,i)=>bayHTML(i,x));renderQueue(vv,false);
   if(intro&&intro.el){
     ani(intro.el,intro.kf,{duration:intro.dur,easing:intro.ease||'ease-in',fill:'forwards'});
     later(()=>{intro.el.hidden=true;
@@ -1091,15 +1091,16 @@ function play(prev,ev,intro){
   // Fahrgäste steigen einzeln in gleichmäßigem Takt ein. Der Takt passt sich der Menge an
   // (viele Fahrgäste: schneller), damit es natürlich wirkt und trotzdem zügig bleibt.
   const nB=ev.filter(e=>e[0]==='b').length,step=Math.max(38,Math.min(80,1300/Math.max(1,nB)));
-  QV.rate=1000/Math.max(1,T(step));QV.board.clear();
+  QV.rate=1000/Math.max(1,T(step));
+  {const sim={...vv};
+    for(const e of ev){if(e[0]==='s'){sim.act^=1;continue}
+      if(e[0]==='b'){const sl=laneSlot(sim);QV.board.set(sl.k+':'+sl.t,{bay:e[1]});sim.qi++;if(BP.isSw(L)){if(sim.act)sim.ib++;else sim.ia++}}}}
   for(let x=0;x<ev.length;){
     const [k,i]=ev[x];
     if(k==='s'){x++;later(()=>{vv.act^=1;renderQueue({...vv});SND.sfx('click')},t);t+=T(140);continue}
     if(k==='b'){x++;
-      later(()=>{const col=L.buses[vb[i][0]].color,sl=laneSlot(vv);
+      later(()=>{
         vv.qi++;if(BP.isSw(L)){if(vv.act)vv.ib++;else vv.ia++}
-        // merken, in welche Bucht diese Person geht: losgelaufen wird erst, wenn sie vorne ankommt
-        QV.board.set(sl.k+':'+sl.t,{bay:i,c:col});
         vb[i][1]++;renderQueue({...vv});setSeats(i,vb[i]);
         if(vb[i][1]%3===1)SND.sfx('board',Math.round(vb[i][1]/3))},t);
       t+=T(step);continue}
