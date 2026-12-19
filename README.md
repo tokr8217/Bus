@@ -5,11 +5,23 @@ Werbefreies Parkplatz-Puzzle als Web-App fürs iPhone. Keine Werbung, kein Track
 ## Spielprinzip
 
 - Tippe einen Bus an: Er fährt in Pfeilrichtung los, wenn der Weg frei ist, und parkt in einer freien Haltebucht.
-- Fahrgäste steigen der Reihe nach nur in Busse ihrer Farbe ein. Volle Busse fahren ab und machen die Bucht frei.
+- Fahrgäste warten in einer geschwungenen Schlange und steigen der Reihe nach nur in Busse ihrer Farbe ein.
+  Volle Busse fahren ab und machen die Bucht frei.
 - Verloren ist das Level, wenn alle Buchten belegt sind und kein Bus zum nächsten Fahrgast passt.
+- Sind mindestens so viele Buchten frei, wie noch Busse auf dem Parkplatz stehen, fahren die restlichen Busse
+  automatisch und doppelt so schnell in die Buchten. Zum Sieg gibt es Konfetti und Feuerwerk.
 
-220 Level mit steigender Schwierigkeit (größerer Parkplatz bis 8×10, mehr Busse und Farben, stärker gemischte Warteschlange).
-Jedes Level mit Endziffer 1 ab Level 21 ist ein leichteres Level zum Durchatmen.
+220 Level mit steigender Schwierigkeit: Der Parkplatz wächst von 6×8 bis 12×14 Feldern, bekommt Durchfahrten
+und abgeschnittene Ecken, bis etwa 50 Busse und 8 Farben. Jedes Level mit Endziffer 1 ab Level 21 ist leichter.
+Die Level werden mit festem Startwert erzeugt. Jeder Bus wird beim Bauen nur dort platziert, wo er freie Ausfahrt
+hat, deshalb ist jedes Level lösbar. Der Fortschritt wird im Browser gespeichert (localStorage).
+
+## Musik, Sound und Vibration
+
+`audio.js` erzeugt eine eigene Chiptune-Melodie und alle Soundeffekte per Web Audio, ohne Audiodateien.
+Im Einstellungsmenü (Zahnrad) lassen sich Musik, Soundeffekte und Vibration schalten und die Lautstärken regeln.
+Vibration: Android über `navigator.vibrate`; iPhone ab iOS 18 über einen inoffiziellen Weg
+(Antippen eines versteckten Safari-Schalters), der nicht auf jedem Gerät wirkt.
 
 ## Hilfen, Münzen und Boni
 
@@ -39,6 +51,7 @@ Jedes Level mit Endziffer 1 ab Level 21 ist ein leichteres Level zum Durchatmen.
 |---|---|
 | `index.html` | Darstellung und Bedienung |
 | `logic.js` | Spiellogik: Levelbau, Züge, Lösungssuche |
+| `audio.js` | Musik, Soundeffekte, Vibration |
 | `manifest.webmanifest` | Web-App-Manifest |
 | `sw.js` | Offline-Cache |
 | `icon*.png`, `icon.svg` | App-Icons |
