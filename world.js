@@ -145,6 +145,11 @@ ${tex('mAsph',1.3,2,'0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .14 0',3)}
   <feComposite in="r2" in2="brk" operator="in" result="r2b"/><feComponentTransfer in="r2b" result="r2c"><feFuncA type="linear" slope=".45"/></feComponentTransfer>
   <feMerge result="m"><feMergeNode in="r1"/><feMergeNode in="r2c"/></feMerge><feGaussianBlur in="m" stdDeviation="1.1"/></filter>
 <radialGradient id="mDeepG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1f86a8"/><stop offset=".55" stop-color="#11587f"/><stop offset=".92" stop-color="#0b3a5e"/></radialGradient>
+<pattern id="mTile" width="3" height="2.2" patternUnits="userSpaceOnUse"><path d="M0 2.2q1.5 -1.4 3 0" fill="none" stroke="#000" stroke-opacity=".28" stroke-width=".45"/><path d="M0 .6h3" stroke="#fff" stroke-opacity=".12" stroke-width=".3"/></pattern>
+<pattern id="mLog" width="4" height="1.6" patternUnits="userSpaceOnUse"><rect width="4" height="1.6" fill="#7a4e2c"/><rect width="4" height=".5" y="1.1" fill="#4e3018"/><rect width="4" height=".3" fill="#9a6a40"/></pattern>
+<linearGradient id="mGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe6f4"/><stop offset=".45" stop-color="#5f86a3"/><stop offset="1" stop-color="#2b4459"/></linearGradient>
+<linearGradient id="mGlassN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b8"/><stop offset="1" stop-color="#f2b84a"/></linearGradient>
+<linearGradient id="mSolar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5d7fb8"/><stop offset="1" stop-color="#1c2f56"/></linearGradient>
 <linearGradient id="mWall" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>
 ${['#6d9a48:#335f24:#1a3a12','#ffb36b:#d0601c:#7a2f0c','#e8c35a:#b8861c:#6b4a0c','#5f8f52:#2f5a2c:#173416'].map((c,i)=>{const [a,b,d]=c.split(':');return `<radialGradient id="mCr${i}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="${a}"/><stop offset=".6" stop-color="${b}"/><stop offset="1" stop-color="${d}"/></radialGradient>`}).join('')}
 </defs></svg>`;
@@ -225,29 +230,60 @@ function scene(isl,Wd,locked){
   trees.filter(([x,y])=>inLand(x,y)&&!samp.some(p=>Math.hypot(p.x-x,p.y-y)<13)).forEach(t=>tree(...t));
   // Häuser
   const roofs={A:['#b5523a','#8a3a27'],B:['#7f8890','#5a6269'],C:['#cfc8b8','#a39d8f'],S:['#f4f7f9','#cdd6dc'],F:['#d8b98a','#c4a274']};
-  const WALLS=['#ece4d2','#f2efe8','#e8d3b4','#d9c9b0','#f0e2c8'];
-  const house=(x0,y0,w,d,hg,rf)=>{const [x,yf]=P(x0,y0+d/2),[,yb]=P(x0,y0-d/2),[c1,c2]=roofs[rf],flat=rf==='F',sx=d*.28,wall=flat?'#d9b98a':WALLS[(R()*5)|0];
-    const L=x-w/2,Rr=x+w/2,et=yf-hg,eb=yb-hg,rg=(et+eb)/2-(flat?0:d*.32),side=shade(wall,-.22),lit=isl.theme==='nacht'||isl.v!=='tag';
+  const WALLS=['#efe7d6','#f4f1ea','#ead6b6','#dccbb0','#f1e3c8','#e7ddd0'],SHUT=['#3f6b4a','#3d5f86','#7a3b2e'];
+  const placed=[];
+  // Haus in Schrägansicht. kind: g = Satteldach, m = modernes Flachdach, c = Blockhütte (Schnee), f = Lehmhaus (Wüste)
+  const house=(x0,y0,w,d,st,rf,kind)=>{
+    const [x,yf]=P(x0,y0+d/2),[,yb]=P(x0,y0-d/2),sx=d*.3,hg=st*7+2.5,lit=isl.theme==='nacht'||isl.v!=='tag';
+    const wall=kind==='c'?'url(#mLog)':kind==='f'?'#d9b98a':kind==='m'?'#f3f4f2':WALLS[(R()*6)|0],wallC=kind==='c'?'#7a4e2c':kind==='f'?'#d9b98a':kind==='m'?'#f3f4f2':wall;
+    const side=shade(wallC,-.24),L=x-w/2,Rr=x+w/2,et=yf-hg,eb=yb-hg,[c1,c2]=roofs[rf];
+    let v='';
+    // Garten mit Hecke und Weg (Bodenebene, liegt unter dem Haus)
+    if(kind!=='f'&&kind!=='c'){const gx=L-5,gw=w+sx+10,gy=yb-3,gh=yf-yb+11;v+=`<rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" rx="2" fill="#7fa65a" opacity=".55"/><rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" rx="2" fill="none" stroke="#2f5a22" stroke-width="1.6" stroke-dasharray="${gw*.4} 4" opacity=".8"/><rect x="${x-1.6}" y="${yf}" width="3.2" height="8" fill="#cfc6b2"/>`}
     // Schatten
-    let v=`<polygon points="${L},${yf} ${Rr+sx},${yb} ${Rr+sx+hg*1.1},${yb+hg*.1} ${Rr+hg*1.1},${yf+hg*.15}" fill="#000" opacity=".32" filter="url(#mSh)"/>`;
-    // Seitenwand und Vorderwand
-    v+=`<polygon points="${Rr},${yf} ${Rr+sx},${yb} ${Rr+sx},${eb} ${Rr},${et}" fill="${side}"/>`;
-    v+=`<rect x="${L}" y="${et}" width="${w}" height="${hg}" fill="${wall}"/><rect x="${L}" y="${et}" width="${w}" height="${hg}" fill="url(#mWall)"/><rect x="${L}" y="${yf-1}" width="${w}" height="1" fill="#000" opacity=".15"/>`;
-    for(let i=0;i<Math.floor(w/5);i++){const wx=L+1.6+i*5,on=lit&&(i+isl.i)%2;v+=`<rect x="${wx-.4}" y="${et+1.6}" width="3.2" height="3" fill="#f4f2ec"/><rect x="${wx}" y="${et+2}" width="2.4" height="2.2" fill="${on?'#ffd970':'#4e6f88'}"/><rect x="${wx}" y="${et+2}" width="2.4" height=".7" fill="${on?'#fff2b8':'#a9c6d8'}"/>`}
-    v+=`<rect x="${x-1.1}" y="${yf-3.8}" width="2.2" height="3.8" fill="#6b4a2e"/><rect x="${x-1.6}" y="${yf-.4}" width="3.2" height=".6" fill="#bfb6a4"/>`;
-    if(flat){v+=`<polygon points="${L-.5},${et} ${Rr+.5},${et} ${Rr+sx+.5},${eb} ${L+sx-.5},${eb}" fill="${c1}"/><polygon points="${L-.5},${et} ${Rr+.5},${et} ${Rr+.5},${et+1} ${L-.5},${et+1}" fill="${c2}"/>`}
-    else{
-      // Giebeldreieck rechts, hintere und vordere Dachfläche mit Ziegelreihen, First mit Glanz
-      v+=`<polygon points="${Rr},${et} ${Rr+sx},${eb} ${Rr+sx/2},${rg}" fill="${side}"/>`;
-      v+=`<polygon points="${L+sx-1},${eb} ${Rr+sx+1},${eb} ${Rr+sx/2+1},${rg} ${L+sx/2-1},${rg}" fill="${shade(c1,.08)}"/>`;
-      v+=`<polygon points="${L-1},${et+.6} ${Rr+1},${et+.6} ${Rr+sx/2+1},${rg} ${L+sx/2-1},${rg}" fill="${c2}"/>`;
-      for(let k=1;k<4;k++){const yy=et+.6+(rg-et-.6)*k/4,xo=(sx/2)*k/4;v+=`<line x1="${L-1+xo}" y1="${yy}" x2="${Rr+1+xo}" y2="${yy}" stroke="#000" stroke-opacity=".18" stroke-width=".5"/>`}
-      v+=`<line x1="${L+sx/2-1}" y1="${rg}" x2="${Rr+sx/2+1}" y2="${rg}" stroke="#fff" stroke-opacity=".45" stroke-width=".8"/>`;
-      v+=`<rect x="${x+w*.18}" y="${rg-3.4}" width="2.2" height="4" fill="#8a7a6a"/><rect x="${x+w*.18}" y="${rg-3.4}" width="2.2" height=".7" fill="#5e544a"/>`;
+    v+=`<polygon points="${L},${yf} ${Rr+sx},${yb} ${Rr+sx+hg*1.15},${yb+hg*.12} ${Rr+hg*1.15},${yf+hg*.18}" fill="#000" opacity=".34" filter="url(#mSh)"/>`;
+    // Seitenwand mit Fenster
+    v+=`<polygon points="${Rr},${yf} ${Rr+sx},${yb} ${Rr+sx},${eb} ${Rr},${et}" fill="${kind==='c'?'url(#mLog)':side}"/>${kind==='c'?`<polygon points="${Rr},${yf} ${Rr+sx},${yb} ${Rr+sx},${eb} ${Rr},${et}" fill="#000" opacity=".25"/>`:''}`;
+    for(let k=0;k<st;k++)v+=`<polygon points="${Rr+sx*.35},${et+2.2+k*7-sx*.35*(yf-yb)/sx*0} ${Rr+sx*.65},${et+2.2+k*7-(yf-yb)*.3} ${Rr+sx*.65},${et+5.2+k*7-(yf-yb)*.3} ${Rr+sx*.35},${et+5.2+k*7}" fill="${lit?'url(#mGlassN)':'#3e5a70'}" opacity=".9"/>`;
+    // Vorderwand: Putz/Holz, Sockel, Lichtverlauf, Kontaktschatten
+    v+=`<rect x="${L}" y="${et}" width="${w}" height="${hg}" fill="${wall}"/><rect x="${L}" y="${et}" width="${w}" height="${hg}" fill="url(#mWall)"/>`;
+    v+=`<rect x="${L}" y="${yf-1.4}" width="${w}" height="1.4" fill="${kind==='m'?'#b9bcbf':'#8f8576'}"/><rect x="${L}" y="${et}" width="${w}" height="1.3" fill="#000" opacity=".22"/>`;
+    // Fenster je Stockwerk
+    const nWin=Math.max(2,Math.floor(w/6.5)),gap=w/nWin;
+    for(let k=0;k<st;k++)for(let i=0;i<nWin;i++){const wx=L+gap*i+gap/2,wy=et+2.4+k*7;
+      if(k===0&&Math.abs(wx-x)<gap*.5)continue;
+      if(kind==='m'){v+=`<rect x="${wx-gap*.42}" y="${wy-.6}" width="${gap*.84}" height="5" fill="${lit&&(i+k)%2?'url(#mGlassN)':'url(#mGlass)'}"/><rect x="${wx-gap*.42}" y="${wy+4.4}" width="${gap*.84}" height=".5" fill="#9aa0a5"/>`;continue}
+      if(kind==='f'){v+=`<path d="M${wx-1.3} ${wy+3.6}v-2.2a1.3 1.3 0 0 1 2.6 0v2.2z" fill="#3a2a1c"/>`;continue}
+      const on=lit&&(i+k+isl.i)%2;
+      v+=`<rect x="${wx-1.9}" y="${wy-.4}" width="3.8" height="4.3" fill="#f6f3ec"/><rect x="${wx-1.5}" y="${wy}" width="3" height="3.5" fill="${on?'url(#mGlassN)':'url(#mGlass)'}"/><line x1="${wx}" y1="${wy}" x2="${wx}" y2="${wy+3.5}" stroke="#f6f3ec" stroke-width=".35"/><rect x="${wx-2.2}" y="${wy+3.8}" width="4.4" height=".6" fill="#c9c2b4"/>`;
+      if(kind==='g'&&(isl.i+i)%3===0){const sc=SHUT[(isl.i+k)%3];v+=`<rect x="${wx-3}" y="${wy-.2}" width="1" height="4" fill="${sc}"/><rect x="${wx+2}" y="${wy-.2}" width="1" height="4" fill="${sc}"/>`}}
+    // Haustür mit Vordach und Stufe
+    v+=`<rect x="${x-1.6}" y="${yf-5}" width="3.2" height="5" fill="${kind==='m'?'#3c4148':'#6b4a2e'}"/><rect x="${x-1.6}" y="${yf-5}" width="3.2" height=".5" fill="#000" opacity=".3"/><circle cx="${x+.9}" cy="${yf-2.4}" r=".3" fill="#e0c060"/><rect x="${x-2.4}" y="${yf-.2}" width="4.8" height=".9" fill="#bdb5a4"/>`;
+    if(kind==='g'||kind==='c')v+=`<polygon points="${x-3},${yf-5.2} ${x+3},${yf-5.2} ${x+2.2},${yf-6.6} ${x-2.2},${yf-6.6}" fill="${c2}"/>`;
+    // Dach
+    if(kind==='m'||kind==='f'){
+      v+=`<polygon points="${L-.4},${et} ${Rr+.4},${et} ${Rr+sx+.4},${eb} ${L+sx-.4},${eb}" fill="${kind==='m'?'#d3d6d8':'#cfae7c'}"/>`;
+      v+=`<polygon points="${L-.4},${et} ${Rr+.4},${et} ${Rr+.4},${et+1.3} ${L-.4},${et+1.3}" fill="${kind==='m'?'#e9ebec':'#c4a274'}"/><polygon points="${Rr+.4},${et} ${Rr+sx+.4},${eb} ${Rr+sx+.4},${eb+1.3} ${Rr+.4},${et+1.3}" fill="${kind==='m'?'#b9bcbf':'#a98a5f'}"/>`;
+      if(kind==='m')for(let i=0;i<2;i++)v+=`<polygon points="${L+3+i*7},${et-1.5} ${L+9+i*7},${et-1.5} ${L+9+i*7+sx*.4},${et-1.5-(yf-yb)*.4} ${L+3+i*7+sx*.4},${et-1.5-(yf-yb)*.4}" fill="url(#mSolar)" stroke="#c9d2dc" stroke-width=".3"/>`;
+    }else{
+      const rg=(et+eb)/2-d*.36,ov=1.4,snow=kind==='c';
+      const back=`${L+sx-ov},${eb} ${Rr+sx+ov},${eb} ${Rr+sx/2+ov},${rg} ${L+sx/2-ov},${rg}`,front=`${L-ov},${et+1} ${Rr+ov},${et+1} ${Rr+sx/2+ov},${rg} ${L+sx/2-ov},${rg}`;
+      v+=`<polygon points="${Rr},${et} ${Rr+sx},${eb} ${Rr+sx/2},${rg}" fill="${kind==='c'?'#6b4426':side}"/>`;
+      if(st>1||w>18)v+=`<rect x="${Rr+sx/2-1}" y="${(et+eb)/2-1.6}" width="2" height="2.4" fill="${lit?'url(#mGlassN)':'#3e5a70'}"/>`;
+      v+=`<polygon points="${back}" fill="${snow?'#eef3f7':shade(c1,.1)}"/><polygon points="${front}" fill="${snow?'#f8fbfd':c2}"/>`;
+      if(!snow)v+=`<polygon points="${front}" fill="url(#mTile)"/><polygon points="${back}" fill="url(#mTile)" opacity=".6"/>`;
+      else v+=`<polygon points="${front}" fill="#a9c2d6" opacity=".25"/>`;
+      v+=`<line x1="${L-ov}" y1="${et+1}" x2="${Rr+ov}" y2="${et+1}" stroke="#000" stroke-opacity=".35" stroke-width=".7"/><line x1="${L+sx/2-ov}" y1="${rg}" x2="${Rr+sx/2+ov}" y2="${rg}" stroke="${snow?'#fff':shade(c1,.35)}" stroke-width="1.2" stroke-linecap="round"/>`;
+      if(w>19&&!snow){const dx=x-w*.15;v+=`<rect x="${dx-2.2}" y="${rg+(et-rg)*.35}" width="4.4" height="3.6" fill="${wallC}"/><polygon points="${dx-2.8},${rg+(et-rg)*.35} ${dx+2.8},${rg+(et-rg)*.35} ${dx},${rg+(et-rg)*.35-2.2}" fill="${c2}"/><rect x="${dx-1.2}" y="${rg+(et-rg)*.35+.8}" width="2.4" height="2.2" fill="${lit?'url(#mGlassN)':'url(#mGlass)'}"/>`}
+      const cx2=x+w*.22,cy2=rg+(et-rg)*.2;v+=`<rect x="${cx2}" y="${cy2-4.6}" width="2.6" height="5" fill="#9a5a44"/><rect x="${cx2-.3}" y="${cy2-5}" width="3.2" height=".9" fill="#5e4034"/><rect x="${cx2+1.6}" y="${cy2-4.6}" width="1" height="5" fill="#000" opacity=".2"/>`;
     }
-    add(yf,v)};
-  for(let i=0;i<m.houses+Math.floor(isl.size/5);i++){for(let tr=0;tr<12;tr++){const p=samp[R()*samp.length|0],sd=R()<.5?-1:1,x=p.x+sd*(22+R()*16),y=p.y+(R()-.5)*20;
-      if(inLand(x,y)&&!samp.some(q=>Math.hypot(q.x-x,q.y-y)<17)){const rf=m.roofs[R()*m.roofs.length|0];house(x,y,11+R()*8,9+R()*4,5+R()*2.5,rf);break}}}
+    add(yf,v);
+    // manchmal ein Auto vor dem Haus
+    if(kind!=='f'&&R()<.4){const ax=Rr+sx+5,ay=yf-1;add(ay,`<rect x="${ax-4}" y="${ay-1}" width="8" height="3.6" rx="1" fill="#000" opacity=".3" filter="url(#mSh)"/><rect x="${ax-4}" y="${ay-3.2}" width="8" height="3.6" rx="1" fill="${['#c0392b','#2f6fd6','#e9ecef','#2c3e50'][(R()*4)|0]}"/><rect x="${ax-2}" y="${ay-3.2}" width="3.6" height="3.6" rx=".6" fill="#26374c" opacity=".75"/>`)}
+  };
+  const kindOf=()=>isl.theme==='schnee'?'c':isl.theme==='wueste'?'f':(isl.theme==='stadt'||isl.theme==='nacht')&&R()<.35?'m':'g';
+  for(let i=0;i<m.houses+Math.floor(isl.size/5);i++){for(let tr=0;tr<12;tr++){const p=samp[R()*samp.length|0],sd=R()<.5?-1:1,x=p.x+sd*(30+R()*18),y=p.y+(R()-.5)*20;
+      if(inLand(x,y)&&!samp.some(q=>Math.hypot(q.x-x,q.y-y)<26)&&!placed.some(([px,py])=>Math.hypot(px-x,py-y)<34)){placed.push([x,y]);const rf=m.roofs[R()*m.roofs.length|0],k=kindOf();house(x,y,16+R()*10,14+R()*5,k==='c'||k==='f'?1:(R()<.45?2:1),rf,k);break}}}
   if(isl.theme==='hafen'){const [x,y]=P(px0+pdir*70,py0-6);add(y,`<line x1="${x}" y1="${y}" x2="${x}" y2="${y-30}" stroke="#e8a317" stroke-width="2"/><line x1="${x-18}" y1="${y-28}" x2="${x+10}" y2="${y-30}" stroke="#e8a317" stroke-width="1.6"/><line x1="${x-15}" y1="${y-28}" x2="${x-15}" y2="${y-16}" stroke="#333" stroke-width=".6"/>`+
      [0,1,2].map(k=>`<rect x="${x+8+k*9}" y="${y-5}" width="8" height="5" fill="${['#c0392b','#2f80ed','#27ae60'][k]}"/>`).join(''))}
   // Laternen
