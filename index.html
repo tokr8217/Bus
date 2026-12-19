@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Busparkplatz</title>
+<meta name="claude:search" content="Ein werbefreies Puzzlespiel für das Smartphone: Auf einem vollgeparkten Busparkplatz tippt man farbige Busse an, die in Pfeilrichtung herausfahren, wenn der Weg frei ist. An der Haltestelle steigen Fahrgäste in Busse ihrer Farbe ein. Zwanzig Level mit steigender Schwierigkeit, ähnlich wie Bus-Jam- und Parkplatz-Puzzles.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Busparkplatz">
+<meta name="theme-color" content="#1d2a3a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1d2a3a;--ink:#fff;--side:#ebe4d2;--dark:#22303f;--acc:#ffc83d;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg) radial-gradient(120% 60% at 50% 0%,#2a3d55 0%,var(--bg) 70%);color:var(--ink);font:16px/1.4 Fredoka,ui-rounded,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column;max-width:560px;margin:0 auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{display:flex;align-items:center;gap:10px;padding:10px 12px}
+h1{font-size:26px;line-height:1.05;margin:0;flex:1;text-align:center;font-weight:700}
+h1 small{display:block;font-size:13px;font-weight:500;opacity:.7}
+button{font:inherit;color:inherit}
+.ib{width:44px;height:44px;border-radius:14px;border:0;background:#2e425b;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 0 #15202d}
+.ib:active{transform:translateY(2px);box-shadow:0 1px 0 #15202d}
+.ib svg{width:22px;height:22px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#stop{background:var(--side);color:var(--dark);margin:0 10px;border-radius:18px;padding:8px 10px 10px;box-shadow:0 4px 0 #c4bba3}
+.qrow{display:flex;align-items:flex-end;gap:8px;height:36px;margin:0 2px 8px}
+#q{display:flex;gap:3px;align-items:flex-end;flex:1;overflow:hidden;height:30px}
+.pax{width:13px;height:21px;flex:none}
+.pax.first{width:17px;height:28px;animation:hop .25s ease-out}
+@keyframes hop{from{transform:translateY(-5px)}}
+#qn{font-weight:700;font-size:15px;background:var(--dark);color:#fff;border-radius:999px;padding:3px 11px;flex:none}
+#bays{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
+.bay{height:106px;border-radius:12px;border:2px dashed #b3a98f;background:#ddd4bf;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:4px 0 2px;overflow:hidden}
+.bb{width:26px;height:calc(var(--l) * 26px);display:flex;flex-direction:column;align-items:center}
+.bb svg{width:26px;height:100%;display:block}
+.cnt{font-size:13px;font-weight:600;line-height:16px}
+#hint{margin:10px 16px 0;font-size:14px;text-align:center;opacity:.85}
+#lotwrap{flex:1;display:flex;align-items:center;justify-content:center;padding:10px;min-height:0}
+#lot{background:#2b313b;border-radius:22px;box-shadow:inset 0 0 0 3px #59606d,0 12px 30px rgba(0,0,0,.35);overflow:hidden}
+#grid{position:relative;background-color:#454c59;background-image:linear-gradient(90deg,rgba(255,255,255,.14) 1.5px,transparent 1.5px),linear-gradient(rgba(255,255,255,.14) 1.5px,transparent 1.5px);border-radius:6px;outline:2px dashed rgba(255,200,61,.55);outline-offset:var(--off,10px)}
+.bus{position:absolute;padding:0;border:0;background:none;cursor:pointer}
+.bus svg{width:100%;height:100%;display:block;pointer-events:none}
+.bus.hit svg{filter:brightness(1.25) saturate(1.2)}
+#toast{position:fixed;left:50%;bottom:calc(18% + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--dark);color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.4);opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+#toast.on{opacity:1}
+.ov{position:fixed;inset:0;background:rgba(10,16,24,.72);display:grid;place-items:center;padding:20px}
+.ov[hidden]{display:none}
+.card{background:#fff;color:var(--dark);border-radius:22px;padding:24px 20px;text-align:center;width:min(340px,100%)}
+.card h2{margin:0 0 6px;font-size:30px;line-height:1.05}
+.card p{margin:0 0 18px}
+.btn{min-height:48px;padding:0 22px;border-radius:14px;border:0;background:var(--acc);font-weight:600;font-size:18px;color:var(--dark);cursor:pointer;box-shadow:0 3px 0 #c99a1c;margin:4px}
+.btn.alt{background:#e7ecf2;box-shadow:0 3px 0 #b9c3cf}
+#lv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0 16px}
+#lv button{height:48px;border-radius:12px;border:0;background:#e7ecf2;color:var(--dark);font-weight:600;font-size:18px;cursor:pointer}
+#lv button.done{background:var(--acc)}
+#lv button:disabled{opacity:.35;cursor:default}
+@media (prefers-reduced-motion:reduce){.pax.first{animation:none}#toast{transition:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <button class="ib" id="menu" aria-label="Levelauswahl"><svg viewBox="0 0 24 24" fill="#fff"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+    <h1><small>Busparkplatz</small><span id="title">Level 1</span></h1>
+    <button class="ib" id="again" aria-label="Level neu starten"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg></button>
+  </header>
+  <section id="stop" aria-label="Haltestelle">
+    <div class="qrow"><div id="q" aria-hidden="true"></div><span id="qn" aria-label="Wartende Fahrgäste">0</span></div>
+    <div id="bays"></div>
+  </section>
+  <p id="hint">Tippe einen Bus an: Er fährt in Pfeilrichtung los, wenn der Weg frei ist. Fahrgäste steigen nur in Busse ihrer Farbe.</p>
+  <div id="lotwrap"><div id="lot"><div id="grid"></div></div></div>
+</div>
+<div id="toast" role="status"></div>
+<div class="ov" id="ovWin" hidden><div class="card"><h2 id="winT">Geschafft!</h2><p id="winP">Alle Fahrgäste sind unterwegs.</p><button class="btn" id="next">Nächstes Level</button><button class="btn alt" id="winMenu">Levelauswahl</button></div></div>
+<div class="ov" id="ovLose" hidden><div class="card"><h2>Stau an der Haltestelle</h2><p>Alle Buchten sind belegt und kein Bus passt zum nächsten Fahrgast.</p><button class="btn" id="retry">Nochmal versuchen</button></div></div>
+<div class="ov" id="ovMenu" hidden><div class="card"><h2>Level wählen</h2><div id="lv"></div><button class="btn alt" id="close">Schließen</button></div></div>
+<script>
+{
+const PAL=['#e63946','#2f80ed','#f9c80e','#22b07d','#8e5bd9','#ff8a1f','#ff6fb1','#17bfc4'];
+const LEVELS=20, KEY='busparkplatz.v1';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T=ms=>RM?1:ms;
+const $=id=>document.getElementById(id);
+const D={r:[1,0],l:[-1,0],d:[0,1],u:[0,-1]};
+
+let save={unlocked:1,done:[],last:1};
+try{Object.assign(save,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
+
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(a,R){for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+const horiz=b=>b.dir==='r'||b.dir==='l';
+function cellsOf(b){const o=[];for(let i=0;i<b.len;i++)o.push(horiz(b)?[b.c+i,b.r]:[b.c,b.r+i]);return o}
+function front(b){const c=cellsOf(b);return b.dir==='r'||b.dir==='d'?c[c.length-1]:c[0]}
+function pathOf(b,cols,rows){const [dx,dy]=D[b.dir];let [x,y]=front(b);const o=[];for(;;){x+=dx;y+=dy;if(x<0||y<0||x>=cols||y>=rows)return o;o.push([x,y])}}
+
+// Schwierigkeit pro Level
+function params(n){
+  const cols=Math.min(5+Math.floor(n/6),7), rows=Math.min(6+Math.floor(n/4),9);
+  return {cols,rows,
+    target:Math.min(3+n,Math.floor(cols*rows*.85/2.4)),
+    colors:Math.min(3+Math.floor((n-1)/3),8),
+    bays:n<10?4:5,
+    group:n<=2?1:n<=8?2:n<=14?3:4,
+    long:n<4?0:Math.min(.15+n*.02,.5)};
+}
+
+// Levelbau: Jeder neue Bus braucht beim Platzieren freie Ausfahrt.
+// Rückwärts ausgeparkt ist damit jedes Level lösbar.
+function generate(n){
+  const p=params(n);let best=null;
+  for(let at=0;at<60;at++){
+    const R=rng(n*7919+at*104729+1);
+    const occ=new Array(p.cols*p.rows).fill(-1),buses=[];
+    for(let t=0;t<5000&&buses.length<p.target;t++){
+      const len=R()<p.long?3:2,dir='rldu'[R()*4|0],h=dir==='r'||dir==='l';
+      const b={c:R()*(p.cols-(h?len-1:0))|0,r:R()*(p.rows-(h?0:len-1))|0,len,dir};
+      if(cellsOf(b).some(([x,y])=>occ[y*p.cols+x]>=0))continue;
+      if(pathOf(b,p.cols,p.rows).some(([x,y])=>occ[y*p.cols+x]>=0))continue;
+      b.id=buses.length;cellsOf(b).forEach(([x,y])=>occ[y*p.cols+x]=b.id);buses.push(b);
+    }
+    if(!best||buses.length>best.buses.length)best={buses,R};
+    if(buses.length>=p.target)break;
+  }
+  const {buses,R}=best;
+  const pal=shuffle([...PAL.keys()],R).slice(0,p.colors);
+  const cl=shuffle(buses.map((_,i)=>pal[i%pal.length]),R);
+  buses.forEach((b,i)=>{b.color=cl[i];b.cap=b.len*2});
+  // Fahrgäste: Busse in Ausparkreihenfolge, je "group" Busse gemischt.
+  // Mit bays >= group bleibt das Level lösbar.
+  const order=[...buses].reverse(),queue=[];
+  for(let g=0;g<order.length;g+=p.group){
+    const runs=[];
+    order.slice(g,g+p.group).forEach(b=>{let l=b.cap;while(l>0){const s=Math.min(l,1+(R()*3|0));runs.push([b.color,s]);l-=s}});
+    shuffle(runs,R).forEach(([c,s])=>{for(let i=0;i<s;i++)queue.push(c)});
+  }
+  return {p,buses,queue};
+}
+
+function busSVG(L,dir,ci,cap){
+  const col=PAL[ci];
+  const vb=horiz({dir})?`0 0 ${L} 1`:`0 0 1 ${L}`;
+  const tf={r:'',l:`rotate(180 ${L/2} .5)`,d:'translate(1 0) rotate(90)',u:`translate(0 ${L}) rotate(-90)`}[dir];
+  let top='';
+  if(cap){const n=cap/2;for(let i=0;i<n;i++){const x=.33+i*(L-.86)/Math.max(n-1,1);for(const y of[.34,.66])top+=`<circle class="seat" cx="${x}" cy="${y}" r=".11" fill="rgba(0,0,0,.28)"/>`}}
+  else top=`<path d="M${L/2-.14} .33L${L/2+.08} .5L${L/2-.14} .67" fill="none" stroke="#fff" stroke-width=".1" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return `<svg viewBox="${vb}" aria-hidden="true"><g transform="${tf}">`+
+  `<rect x=".1" y=".14" width="${L-.14}" height=".8" rx=".18" fill="rgba(0,0,0,.3)"/>`+
+  `<rect x=".07" y=".1" width="${L-.14}" height=".8" rx=".18" fill="${col}"/>`+
+  `<rect x=".18" y=".2" width="${L-.56}" height=".6" rx=".1" fill="#fff" opacity=".22"/>`+
+  `<rect x="${L-.33}" y=".19" width=".15" height=".62" rx=".06" fill="#1c2633" opacity=".85"/>`+
+  `<circle cx="${L-.11}" cy=".2" r=".05" fill="#fff6c2"/><circle cx="${L-.11}" cy=".8" r=".05" fill="#fff6c2"/>`+
+  top+`</g></svg>`;
+}
+const paxSVG=(c,f)=>`<svg class="pax${f?' first':''}" viewBox="0 0 10 16"><circle cx="5" cy="4" r="3" fill="${PAL[c]}" stroke="#22303f" stroke-width=".7"/><rect x="1.4" y="7.6" width="7.2" height="8" rx="3.4" fill="${PAL[c]}" stroke="#22303f" stroke-width=".7"/></svg>`;
+
+let S=null,toastT=0;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1400)}
+
+function load(n){
+  if(S)clearInterval(S.timer);
+  const g=generate(n);
+  S={n,...g,occ:new Array(g.p.cols*g.p.rows).fill(-1),qi:0,bays:Array(g.p.bays).fill(null),over:false,left:g.buses.length};
+  save.last=n;store();
+  g.buses.forEach(b=>{b.state='lot';cellsOf(b).forEach(([x,y])=>S.occ[y*g.p.cols+x]=b.id)});
+  $('title').textContent='Level '+n;
+  $('hint').hidden=n>2;
+  ['ovWin','ovLose','ovMenu'].forEach(id=>$(id).hidden=true);
+  const gr=$('grid');gr.innerHTML='';
+  g.buses.forEach(b=>{const e=document.createElement('button');e.className='bus';
+    e.setAttribute('aria-label',`Bus, ${b.cap} Plätze, fährt nach ${{r:'rechts',l:'links',u:'oben',d:'unten'}[b.dir]}`);
+    e.innerHTML=busSVG(b.len,b.dir,b.color);e.addEventListener('click',()=>tap(b));b.el=e;gr.appendChild(e)});
+  $('bays').style.setProperty('--n',g.p.bays);
+  $('bays').innerHTML=S.bays.map((_,i)=>`<div class="bay" id="bay${i}"></div>`).join('');
+  renderQueue();layout();
+  S.timer=setInterval(tick,110);
+}
+
+function layout(){
+  if(!S)return;
+  const w=$('lotwrap'),{cols,rows}=S.p;
+  const cs=Math.max(20,Math.floor(Math.min((w.clientWidth-20)/(cols+1),(w.clientHeight-20)/(rows+1))));
+  S.cs=cs;const road=Math.round(cs/2);
+  $('lot').style.padding=road+'px';
+  const g=$('grid');
+  Object.assign(g.style,{width:cols*cs+'px',height:rows*cs+'px',backgroundSize:`${cs}px ${cs}px`});
+  g.style.setProperty('--off',Math.round(road/2-1)+'px');
+  S.buses.forEach(b=>{if(b.state!=='lot')return;const h=horiz(b);
+    Object.assign(b.el.style,{left:b.c*cs+'px',top:b.r*cs+'px',width:(h?b.len:1)*cs+'px',height:(h?1:b.len)*cs+'px'})});
+}
+
+function renderQueue(){
+  $('q').innerHTML=S.queue.slice(S.qi,S.qi+16).map((c,i)=>paxSVG(c,!i)).join('');
+  $('qn').textContent=S.queue.length-S.qi;
+}
+
+function tap(b){
+  if(!S||S.over||b.state!=='lot')return;
+  const {cols,rows}=S.p,path=pathOf(b,cols,rows),cs=S.cs,[dx,dy]=D[b.dir];
+  const k=path.findIndex(([x,y])=>S.occ[y*cols+x]>=0);
+  b.el.getAnimations().forEach(a=>a.cancel());
+  if(k>=0){
+    const d=(k+.1)*cs,dur=T(110+k*60),blk=S.buses[S.occ[path[k][1]*cols+path[k][0]]];
+    b.el.animate([{transform:'none'},{transform:`translate(${dx*d}px,${dy*d}px)`,offset:.5},{transform:'none'}],{duration:dur*2,easing:'ease-in-out'});
+    setTimeout(()=>blk.el.animate([{transform:'none'},{transform:`translate(${dx*5}px,${dy*5}px)`},{transform:'none'}],{duration:T(180)}),dur);
+    b.el.classList.add('hit');setTimeout(()=>b.el.classList.remove('hit'),dur*2);
+    return;
+  }
+  const slot=S.bays.indexOf(null);
+  if(slot<0){toast('Alle Haltebuchten sind belegt');$('bays').animate([{transform:'none'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:T(240)});return}
+  S.bays[slot]={bus:b,filled:0,arrived:false,leaving:false};
+  b.state='out';cellsOf(b).forEach(([x,y])=>S.occ[y*cols+x]=-1);
+  const dist=(path.length+b.len+1)*cs,s=S;
+  const a=b.el.animate([{transform:'none'},{transform:`translate(${dx*dist}px,${dy*dist}px)`}],{duration:T(Math.min(260+path.length*60,650)),easing:'cubic-bezier(.5,0,.9,.6)',fill:'forwards'});
+  a.onfinish=()=>{b.el.remove();if(s===S)arrive(slot)};
+}
+
+function arrive(i){
+  const x=S.bays[i];x.arrived=true;
+  const el=$('bay'+i);
+  el.innerHTML=`<div class="bb" style="--l:${x.bus.len}">${busSVG(x.bus.len,'u',x.bus.color,x.bus.cap)}</div><span class="cnt">0/${x.bus.cap}</span>`;
+  el.firstChild.animate([{transform:'translateY(80%)',opacity:0},{transform:'none',opacity:1}],{duration:T(260),easing:'ease-out'});
+}
+
+function seats(i){
+  const x=S.bays[i],el=$('bay'+i);
+  el.querySelectorAll('.seat').forEach((c,k)=>c.setAttribute('fill',k<x.filled?'#fff':'rgba(0,0,0,.28)'));
+  el.querySelector('.cnt').textContent=x.filled+'/'+x.bus.cap;
+}
+
+function tick(){
+  if(!S||S.over)return;
+  if(S.qi<S.queue.length){
+    const c=S.queue[S.qi];
+    const i=S.bays.findIndex(x=>x&&x.arrived&&!x.leaving&&x.bus.color===c&&x.filled<x.bus.cap);
+    if(i>=0){
+      const x=S.bays[i];x.filled++;S.qi++;renderQueue();seats(i);
+      if(x.filled===x.bus.cap){x.leaving=true;const s=S;setTimeout(()=>s===S&&depart(i),T(260))}
+    }
+  }
+  check();
+}
+
+function depart(i){
+  const s=S,el=$('bay'+i).firstChild;
+  const done=()=>{if(s!==S)return;S.bays[i]=null;$('bay'+i).innerHTML='';S.left--;check()};
+  if(!el)return done();
+  el.animate([{transform:'none',opacity:1},{transform:'translateY(-110%)',opacity:0}],{duration:T(320),easing:'ease-in',fill:'forwards'}).onfinish=done;
+}
+
+function check(){
+  if(S.over)return;
+  if(S.left===0&&S.qi>=S.queue.length){S.over=true;setTimeout(win,T(250));return}
+  if(S.qi<S.queue.length&&S.bays.every(x=>x&&x.arrived&&!x.leaving)){
+    const c=S.queue[S.qi];
+    if(!S.bays.some(x=>x.bus.color===c&&x.filled<x.bus.cap)){S.over=true;setTimeout(()=>{$('ovLose').hidden=false;$('retry').focus()},T(450))}
+  }
+}
+
+function win(){
+  const n=S.n;
+  if(!save.done.includes(n))save.done.push(n);
+  save.unlocked=Math.max(save.unlocked,Math.min(n+1,LEVELS));store();
+  const last=n>=LEVELS;
+  $('winT').textContent=last?'Alle Level geschafft!':'Geschafft!';
+  $('winP').textContent=last?'Der Parkplatz ist leer. Du kannst jedes Level erneut spielen.':`Level ${n} ist leer, alle Fahrgäste sind unterwegs.`;
+  $('next').hidden=last;
+  $('ovWin').hidden=false;(last?$('winMenu'):$('next')).focus();
+}
+
+function menu(){
+  $('lv').innerHTML=Array.from({length:LEVELS},(_,i)=>{const n=i+1;return `<button data-n="${n}" class="${save.done.includes(n)?'done':''}" ${n>save.unlocked?'disabled':''} aria-label="Level ${n}">${n}</button>`}).join('');
+  $('ovMenu').hidden=false;
+}
+
+$('lv').addEventListener('click',e=>{const n=+e.target.dataset.n;if(n)load(n)});
+$('menu').addEventListener('click',menu);
+$('winMenu').addEventListener('click',menu);
+$('close').addEventListener('click',()=>$('ovMenu').hidden=true);
+$('again').addEventListener('click',()=>load(S.n));
+$('retry').addEventListener('click',()=>load(S.n));
+$('next').addEventListener('click',()=>load(S.n+1));
+const ro=new ResizeObserver(layout);ro.observe($('lotwrap'));
+
+window.__bp={generate,params,pathOf,cellsOf,get S(){return S},load,tap};
+
+function start(d){const n=Math.min(Math.max((d&&d.n)|0||save.last|0||1,1),LEVELS);load(Math.min(n,save.unlocked))}
+window.claude?.hot?.snapshot(()=>({n:S?S.n:1}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+
+try{if('serviceWorker' in navigator&&self===top&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
