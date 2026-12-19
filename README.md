@@ -43,6 +43,16 @@ Level damit lösbar. Mit Elementen prüft die Lösungssuche jedes Level vorab. W
 ist, steht in der Tabelle `AT` in `logic.js`. Nach Änderungen an Levelbau oder Lösungssuche mit
 `node tools/attempts.js` neu berechnen. Der Fortschritt wird im Browser gespeichert (localStorage).
 
+## Inseln
+
+Die 220 Level verteilen sich auf 22 Inseln mit je 5 bis 15 Leveln (`world.js`). Es gibt 11 Inselthemen
+(Stadt, Strand, Wald, Hafen, Wüste, Herbst, Schnee, Tropen, Berge, Vulkan, Nacht), jeweils zweimal: erst bei Tag,
+dann am Abend (die Nachtstadt am Morgen). Jede Insel ändert Himmel, Untergrund mit Deko, Haltestellenbelag,
+Gehweg, Buchten und Werkzeugleiste. Die Inselkarte (Knopf oben links) zeigt Fortschritt und Sterne je Insel.
+
+Ist eine Insel komplett gelöst, gibt es eine Truhe je nach Sternquote: Bronze (40 Münzen), Silber ab 67 %
+(80 Münzen und 1 Bonus), Gold ab 90 % (150 Münzen und 2 Boni). Wer später mehr Sterne holt, bekommt die Differenz.
+
 ## Musik, Sound und Vibration
 
 `audio.js` erzeugt eine eigene Chiptune-Melodie und alle Soundeffekte per Web Audio, ohne Audiodateien.
@@ -79,6 +89,7 @@ Vibration: Android über `navigator.vibrate`; iPhone ab iOS 18 über einen inoff
 | `index.html` | Darstellung und Bedienung |
 | `logic.js` | Spiellogik: Levelbau, Züge, Lösungssuche |
 | `audio.js` | Musik, Soundeffekte, Vibration |
+| `world.js` | Inseln, Themen, Inselgrafiken |
 | `manifest.webmanifest` | Web-App-Manifest |
 | `sw.js` | Offline-Cache |
 | `icon*.png`, `icon.svg` | App-Icons |
