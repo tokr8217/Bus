@@ -11,15 +11,21 @@ Werbefreies Parkplatz-Puzzle als Web-App fürs iPhone. Keine Werbung, kein Track
 220 Level mit steigender Schwierigkeit (größerer Parkplatz bis 8×10, mehr Busse und Farben, stärker gemischte Warteschlange).
 Jedes Level mit Endziffer 1 ab Level 21 ist ein leichteres Level zum Durchatmen.
 
-## Hilfen und Sterne
+## Hilfen, Münzen und Boni
 
-- **Zurück** nimmt den letzten Zug zurück (beliebig oft, inklusive eingestiegener Fahrgäste).
-- **Hinweis** lässt den Bus aufleuchten, der als Nächstes sinnvoll ist (Lösungssuche in `logic.js`).
-- **Speichern / Laden**: ein Speicherpunkt pro Level. Zusätzlich wird nach jedem Zug automatisch gespeichert,
-  sodass das Spiel nach dem Schließen an derselben Stelle weitergeht.
-- Sterne: ohne Hilfe 3, mit 1–3 Hilfen 2, sonst 1. Als Hilfe zählen Zurück, Hinweis und Laden.
-Die Level werden mit festem Startwert erzeugt. Jeder Bus wird beim Bauen nur dort platziert, wo er freie Ausfahrt hat,
-deshalb ist jedes Level lösbar. Der Fortschritt wird im Browser gespeichert (localStorage).
+- **Münzen:** Jeder Sieg bringt 10 Münzen pro Stern; eine Wiederholung bringt ein Drittel davon.
+  Beim ersten Start mit dieser Version gibt es 50 Münzen plus eine Gutschrift für schon gewonnene Level.
+- **Zurück** (5 Münzen) nimmt den letzten Zug zurück, beliebig oft.
+- **Hinweis** (10 Münzen) lässt den Bus aufleuchten, der als Nächstes sinnvoll ist (Lösungssuche in `logic.js`).
+  Reichen die Münzen nicht, gehen Zurück und Hinweis trotzdem, kosten dann aber einen Stern.
+- **Speichern / Laden:** ein Speicherpunkt pro Level, Laden ist kostenlos. Zusätzlich wird nach jedem Zug
+  automatisch gespeichert, sodass das Spiel nach dem Schließen an derselben Stelle weitergeht.
+- **Boni** (im Shop kaufen, im Level einsetzen; jeder Einsatz zählt als Hilfe):
+  - Kran (60): hebt einen beliebigen Bus in eine freie Bucht, auch zugeparkt.
+  - Extra-Bucht (100): eine zusätzliche Bucht bis Levelende, höchstens 2 pro Level.
+  - Bus verschwinden lassen (80): ein Bus verschwindet samt seinen wartenden Fahrgästen.
+  - Warteschlange sortieren (50): Wartende, die in geparkte Busse passen, rücken nach vorn.
+- **Sterne:** ohne Hilfe 3, mit 1–3 Hilfen 2, sonst 1.
 
 ## Auf dem iPhone installieren
 

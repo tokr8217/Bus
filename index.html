@@ -57,7 +57,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 
 .seat.on{fill:#fff}
 
 #intro{margin:8px 16px 0;font-size:14px;text-align:center;background:rgba(255,255,255,.75);border-radius:12px;padding:6px 10px}
-#lotwrap{flex:1;display:flex;align-items:center;justify-content:center;padding:12px;min-height:0;
+#lotwrap{position:relative;flex:1;display:flex;align-items:center;justify-content:center;padding:12px;min-height:0;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Ccircle cx='34' cy='40' r='17' fill='%23000' opacity='.12'/%3E%3Ccircle cx='30' cy='34' r='17' fill='%235fa64b'/%3E%3Ccircle cx='24' cy='28' r='9' fill='%2376bf5e'/%3E%3Ccircle cx='124' cy='122' r='12' fill='%23000' opacity='.12'/%3E%3Ccircle cx='121' cy='118' r='12' fill='%235fa64b'/%3E%3Ccircle cx='117' cy='113' r='6' fill='%2376bf5e'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='134' cy='38' r='2.4'/%3E%3Ccircle cx='141' cy='42' r='2.4'/%3E%3Ccircle cx='136' cy='45' r='2.4'/%3E%3C/g%3E%3Ccircle cx='137' cy='41.6' r='1.6' fill='%23ffd23f'/%3E%3Cg fill='%23ff8fb1'%3E%3Ccircle cx='58' cy='132' r='2.4'/%3E%3Ccircle cx='64' cy='128' r='2.4'/%3E%3Ccircle cx='63' cy='135' r='2.4'/%3E%3C/g%3E%3C/svg%3E")}
 #lot{background:#4d5463;border-radius:24px;box-shadow:0 0 0 6px #ece6d6,0 0 0 8px #c8bfa9,0 14px 22px rgba(0,0,0,.25);overflow:hidden}
 #grid{position:relative;background-color:#6d7585;background-image:linear-gradient(90deg,rgba(255,255,255,.32) 2px,transparent 2px),linear-gradient(rgba(255,255,255,.32) 2px,transparent 2px);border-radius:6px;outline:3px dashed rgba(255,255,255,.75);outline-offset:var(--off,10px)}
@@ -67,8 +67,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 
 .bus.hint{z-index:2;animation:hint .7s ease-in-out infinite}
 @keyframes hint{50%{transform:scale(1.1);filter:drop-shadow(0 0 5px #fff6a0) drop-shadow(0 0 3px #ffd400)}}
 
-#tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
-#tools button{height:60px;border:0;border-radius:16px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 0 #5f9c48}
+#tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
+#tools button{position:relative;height:60px;border:0;border-radius:16px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 4px 0 #5f9c48}
 #tools button:active{transform:translateY(3px);box-shadow:0 1px 0 #5f9c48}
 #tools button:disabled{opacity:.5;cursor:default;transform:none;box-shadow:0 4px 0 #5f9c48}
 #tools svg{width:24px;height:24px}
@@ -96,7 +96,34 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 
 #lv button.done{background:#fff1c7}
 #lv button.cur{box-shadow:inset 0 0 0 3px var(--ink)}
 #lv button:disabled{opacity:.35;cursor:default}
-@media (prefers-reduced-motion:reduce){.pax.first,#winStars svg,.bus.hint{animation:none}.bus.hint{filter:drop-shadow(0 0 5px #ffd400)}#toast{transition:none}}
+#tools #boni{background:#ffe3ef}
+.price{position:absolute;top:-7px;right:-3px;background:#fff7d6;border:2px solid #ffc83d;border-radius:99px;font-size:11px;font-weight:700;line-height:15px;padding:0 5px;display:flex;align-items:center;gap:2px;font-style:normal;color:var(--ink)}
+#tools .price svg{width:11px;height:11px}
+.price.star{background:#eef1f5;border-color:#c3ccd7}
+.coin{width:20px;height:20px;flex:none;vertical-align:-4px}
+.coinpill{height:40px;border-radius:99px;border:0;background:#fff;display:flex;align-items:center;gap:5px;padding:0 12px 0 8px;font-weight:700;font-size:17px;cursor:pointer;box-shadow:0 4px 0 #6fa9c4}
+.coinpill.bump{animation:cb .5s ease-out}
+@keyframes cb{30%{transform:scale(1.18)}}
+#modebar{position:absolute;top:6px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:14px;padding:5px 5px 5px 14px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;z-index:3;width:max-content;max-width:94%;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+#modebar[hidden]{display:none}
+#modebar button{height:38px;border:0;border-radius:10px;background:#fff;color:var(--ink);padding:0 12px;font-weight:600;cursor:pointer}
+#grid.pick .bus svg{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 2px #fff)}
+#bays.pick .bay:not(:empty){cursor:pointer;background:rgba(255,255,255,.22)}
+.reward{font-size:22px;font-weight:700;margin:-8px 0 14px!important;display:flex;align-items:center;justify-content:center;gap:6px}
+.reward .coin{width:24px;height:24px}
+.shop{max-height:88vh;overflow-y:auto;text-align:left}
+.shop h2,.shop>p{text-align:center}
+.bal{display:flex;align-items:center;justify-content:center;gap:6px;font-size:18px;margin-bottom:8px!important}
+.bon{display:grid;grid-template-columns:40px minmax(0,1fr);gap:6px 10px;padding:12px 0;border-top:1px solid #e3e9ef}
+.bi svg{width:34px;height:34px}
+.bt b{font-size:17px}
+.have{font-size:13px;margin-left:6px;color:#56657a;font-weight:600}
+.bt small{display:block;font-size:13px;line-height:1.35;color:#56657a;margin-top:2px}
+.bact{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.btn.sm{min-height:42px;font-size:15px;padding:0 14px;display:inline-flex;align-items:center;gap:5px;margin:0}
+.btn:disabled{opacity:.45;cursor:default}
+.note{font-size:13px;color:#56657a;margin:10px 0 12px!important}
+@media (prefers-reduced-motion:reduce){.coinpill.bump{animation:none}.pax.first,#winStars svg,.bus.hint{animation:none}.bus.hint{filter:drop-shadow(0 0 5px #ffd400)}#toast{transition:none}}
 </style>
 </head>
 <body>
@@ -104,6 +131,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 
   <header>
     <button class="ib" id="menu" aria-label="Levelauswahl"><svg viewBox="0 0 24 24" fill="#23324a"><rect x="3" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2"/></svg></button>
     <div style="flex:1"><h1 id="title">Level 1</h1><div id="stars" role="img"></div></div>
+    <button class="coinpill" id="coins" aria-label="Münzen und Boni"><svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffc83d" stroke="#d99a12" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#e3a514" stroke-width="1.8"/></svg><span id="cn">0</span></button>
     <button class="ib" id="again" aria-label="Level neu starten"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg></button>
   </header>
   <section id="stop" aria-label="Haltestelle">
@@ -114,17 +142,19 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 
     <div id="bays"></div>
   </section>
   <p id="intro">Tippe einen Bus an: Er fährt in Pfeilrichtung los, wenn der Weg frei ist. Fahrgäste steigen nur in Busse ihrer Farbe.</p>
-  <div id="lotwrap"><div id="lot"><div id="grid"></div></div></div>
+  <div id="lotwrap"><div id="modebar" hidden><span id="modet"></span><button id="modeX">Abbrechen</button></div><div id="lot"><div id="grid"></div></div></div>
   <nav id="tools" aria-label="Werkzeuge">
-    <button id="undo"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Zurück</button>
-    <button id="hintb"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="#fff6c9"/></svg>Hinweis</button>
+    <button id="undo"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Zurück<i class="price" id="pu"></i></button>
+    <button id="hintb"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="#fff6c9"/></svg>Hinweis<i class="price" id="ph"></i></button>
+    <button id="boni"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2" fill="#fff"/><path d="M12 8v13M3 13h18"/><path d="M12 8c-2-4-6-4-6-1.5S10 8 12 8zm0 0c2-4 6-4 6-1.5S14 8 12 8z"/></svg>Boni</button>
     <button id="saveb"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 3v5h7V3M8 21v-6h8v6"/></svg>Speichern</button>
     <button id="load"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6M9 13l3 3 3-3"/></svg>Laden</button>
   </nav>
 </div>
 <div id="toast" role="status"></div>
-<div class="ov" id="ovWin" hidden><div class="card"><div id="winStars"></div><h2 id="winT">Geschafft!</h2><p id="winP"></p><button class="btn" id="next">Nächstes Level</button><button class="btn alt" id="replay">Nochmal</button><button class="btn alt" id="winMenu">Levelauswahl</button></div></div>
-<div class="ov" id="ovLose" hidden><div class="card"><h2>Stau an der Haltestelle</h2><p>Alle Buchten sind belegt und kein Bus passt zum nächsten Fahrgast.</p><button class="btn" id="lundo">Zug zurücknehmen</button><button class="btn alt" id="retry">Neu starten</button></div></div>
+<div class="ov" id="ovWin" hidden><div class="card"><div id="winStars"></div><h2 id="winT">Geschafft!</h2><p id="winP"></p><p class="reward" id="winC"></p><button class="btn" id="next">Nächstes Level</button><button class="btn alt" id="replay">Nochmal</button><button class="btn alt" id="winMenu">Levelauswahl</button></div></div>
+<div class="ov" id="ovLose" hidden><div class="card"><h2>Stau an der Haltestelle</h2><p>Alle Buchten sind belegt und kein Bus passt zum nächsten Fahrgast.</p><button class="btn" id="lundo">Zug zurücknehmen</button><button class="btn" id="lbonus">Bonus einsetzen</button><button class="btn alt" id="retry">Neu starten</button></div></div>
+<div class="ov" id="ovShop" hidden><div class="card shop"><h2>Boni</h2><p class="bal"><span id="scoin"></span><b id="sc">0</b> Münzen</p><div id="shopl"></div><p class="note">Ein eingesetzter Bonus zählt als Hilfe und kann einen Stern kosten. Münzen gibt es für jeden Sieg: 10 pro Stern, bei Wiederholung ein Drittel.</p><button class="btn alt" id="shopClose">Schließen</button></div></div>
 <div class="ov" id="ovMenu" hidden><div class="card"><h2>Level wählen</h2><p id="lvsum"></p><div id="lv"></div><button class="btn alt" id="close">Schließen</button></div></div>
 <script src="logic.js"></script>
 <script>
@@ -136,15 +166,20 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,T=ms=>RM?1:ms;
 const $=id=>document.getElementById(id);
 
 // Gespeicherte Daten: Fortschritt, Sterne, laufender Spielstand, Speicherpunkte
-let save={unlocked:1,done:[],last:1,stars:{},cur:null,points:{}};
+let save={unlocked:1,done:[],last:1,stars:{},cur:null,points:{},coins:0,inv:{},coinsInit:false};
 try{Object.assign(save,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 if(!save.stars||typeof save.stars!=='object')save.stars={};
 if(!save.points||typeof save.points!=='object')save.points={};
+if(!save.inv||typeof save.inv!=='object')save.inv={};
 if(!Array.isArray(save.done))save.done=[];
 save.unlocked=Math.min(N,Math.max(save.unlocked|0||1,...save.done.map(n=>n+1)));
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
-// Sterne: ohne Hilfe 3, mit 1–3 Hilfen (Zurück, Hinweis, Laden) 2, sonst 1
+// Einmalig: 50 Startmünzen plus Gutschrift für schon gewonnene Level (10 pro Stern, ohne Sterne 10)
+if(!save.coinsInit){save.coins=(save.coins|0)+50+save.done.reduce((a,n)=>a+10*((save.stars[n]|0)||1),0);save.coinsInit=true;store()}
+// Sterne: ohne Hilfe 3, mit 1–3 Hilfen 2, sonst 1.
+// Hilfen: eingesetzte Boni sowie Zurück/Hinweis, wenn die Münzen nicht reichen.
 const starsFor=h=>h===0?3:h<=3?2:1;
+const PRICE={undo:5,hint:10};
 
 function shade(h,f){const n=parseInt(h.slice(1),16),t=f<0?0:255,p=Math.abs(f);const m=v=>Math.round((t-v)*p+v);return '#'+((1<<24)+(m(n>>16)<<16)+(m(n>>8&255)<<8)+m(n&255)).toString(16).slice(1)}
 const starSVG=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6-4.9-4.6 6.6-.8z" fill="${on?'#ffc83d':'rgba(35,50,74,.2)'}" stroke="${on?'#d99a12':'none'}" stroke-width="1.3" stroke-linejoin="round"/></svg>`;
@@ -173,29 +208,41 @@ function paxSVG(ci,j,first){
   return `<svg class="pax${first?' first':''}" viewBox="0 0 12 20"><ellipse cx="6" cy="19.2" rx="4" ry=".9" fill="rgba(0,0,0,.18)"/><rect x="3.3" y="13" width="2.3" height="6" rx="1.1" fill="#3a4660"/><rect x="6.4" y="13" width="2.3" height="6" rx="1.1" fill="#3a4660"/><rect x="2" y="7.4" width="8" height="7.4" rx="3.2" fill="${c}" stroke="${shade(c,-.35)}" stroke-width=".6"/><circle cx="6" cy="4.6" r="3.1" fill="${SKIN[k]}"/><path d="M2.9 4.5a3.1 3.1 0 0 1 6.2 0c-1-.9-2-1.2-3.1-1.2S3.9 3.6 2.9 4.5z" fill="${HAIR[h]}"/></svg>`;
 }
 
+const coinSVG='<svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffc83d" stroke="#d99a12" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#e3a514" stroke-width="1.8"/></svg>';
+const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const BONI=[
+  {k:'crane',name:'Kran',price:60,desc:'Hebt einen beliebigen Bus in eine freie Bucht, auch wenn er zugeparkt ist.',
+   icon:ic('<path d="M3 21h9M7 21V4h13M7 4l4-2M17 4v7" stroke-width="2.2"/><path d="M17 11a2.2 2.2 0 1 1-2.2 2.2" stroke="#ef4444" stroke-width="2.2"/>')},
+  {k:'bay',name:'Extra-Bucht',price:100,desc:`Eine zusätzliche Haltebucht bis zum Levelende (höchstens ${BP.MAXEXTRA} pro Level).`,
+   icon:ic('<rect x="5" y="3" width="14" height="18" rx="2.5" fill="#d7f1ff"/><path d="M12 8v8M8 12h8" stroke="#22b07d" stroke-width="2.6"/>')},
+  {k:'remove',name:'Bus verschwinden lassen',price:80,desc:'Ein Bus auf dem Parkplatz oder in einer Bucht verschwindet samt seinen wartenden Fahrgästen.',
+   icon:ic('<path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M5 19l2.8-2.8M16.2 7.8L19 5" stroke="#8e5bd9" stroke-width="2.2"/><circle cx="12" cy="12" r="2.5" fill="#ffc83d"/>')},
+  {k:'sort',name:'Warteschlange sortieren',price:50,desc:'Wartende, die in geparkte Busse passen, rücken nach vorn und steigen sofort ein.',
+   icon:ic('<path d="M7 4v16M7 4L4 7M7 4l3 3" stroke="#2f80ed" stroke-width="2.2"/><path d="M17 20V4M17 20l-3-3M17 20l3-3" stroke="#ff8a1f" stroke-width="2.2"/>')}];
+
 let L=null,G=null,A=[],TM=[],toastT=0;
 const ani=(el,k,o)=>{const a=el.animate(k,o);A.push(a);return a};
 const later=(f,ms)=>{TM.push(setTimeout(f,ms))};
 function stopAnim(){TM.forEach(clearTimeout);TM=[];A.forEach(a=>{try{a.cancel()}catch(e){}});A=[]}
 function finishAnim(){stopAnim();if(G)renderAll()}
-function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1800)}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2000)}
 function persist(){save.cur={n:G.n,st:G.st,hist:G.hist.slice(-300),helps:G.helps};store()}
+const Q=()=>BP.Qof(G.st,L);
 
 function load(n,from){
-  stopAnim();
+  stopAnim();clearMode();
   L=BP.generate(n);
   const ok=!!from&&BP.valid(from.st,L);
-  G={n,st:ok?BP.clone(from.st):BP.fresh(L),hist:ok&&Array.isArray(from.hist)?from.hist.filter(s=>BP.valid(s,L)):[],helps:ok?from.helps|0:0,over:false,hk:null,hid:-1,cs:30};
+  G={n,st:ok?BP.clone(from.st):BP.fresh(L),hist:ok&&Array.isArray(from.hist)?from.hist.filter(s=>BP.valid(s,L)):[],helps:ok?from.helps|0:0,over:false,hk:null,hid:-1,cs:30,mode:null};
   save.last=n;
-  ['ovWin','ovLose','ovMenu'].forEach(id=>$(id).hidden=true);
+  ['ovWin','ovLose','ovMenu','ovShop'].forEach(id=>$(id).hidden=true);
   $('title').textContent='Level '+n;
   $('intro').hidden=n>2;
   const gr=$('grid');gr.innerHTML='';
   L.buses.forEach(b=>{const e=document.createElement('button');e.className='bus';
     e.setAttribute('aria-label',`Bus, ${b.cap} Plätze, fährt nach ${{r:'rechts',l:'links',u:'oben',d:'unten'}[b.dir]}`);
     e.innerHTML=busSVG(b.len,b.dir,b.color);e.addEventListener('click',()=>tap(b));b.el=e;gr.appendChild(e)});
-  $('bays').style.setProperty('--n',L.p.bays);
-  $('bays').innerHTML=G.st.bays.map((_,i)=>`<div class="bay" id="bay${i}"></div>`).join('');
+  $('bays').innerHTML='';
   renderAll();layout();persist();
   if(BP.lost(G.st,L)){G.over=true;$('ovLose').hidden=false}
 }
@@ -212,9 +259,16 @@ function layout(){
   L.buses.forEach(b=>{const h=BP.horiz(b);Object.assign(b.el.style,{left:b.c*cs+'px',top:b.r*cs+'px',width:(h?b.len:1)*cs+'px',height:(h?1:b.len)*cs+'px'})});
 }
 
+function ensureBays(n){
+  const el=$('bays');
+  if(el.children.length===n)return;
+  el.style.setProperty('--n',n);
+  el.innerHTML=Array.from({length:n},(_,i)=>`<div class="bay" id="bay${i}"></div>`).join('');
+}
 function renderAll(){
   const s=G.st;
   L.buses.forEach(b=>{b.el.hidden=!!s.gone[b.id]});
+  ensureBays(s.bays.length);
   s.bays.forEach((x,i)=>bayHTML(i,x));
   renderQueue(s.qi);renderUI();
 }
@@ -230,19 +284,34 @@ function setSeats(i,x){
   const t=el.querySelector('.cnt');if(t)t.textContent=x[1]+'/'+b.cap;
 }
 function renderQueue(qi){
-  $('q').innerHTML=L.queue.slice(qi,qi+14).map((c,k)=>paxSVG(c,qi+k,!k)).join('');
-  $('qn').textContent=L.queue.length-qi;
+  const q=Q();
+  $('q').innerHTML=q.slice(qi,qi+14).map((c,k)=>paxSVG(c,qi+k,!k)).join('');
+  $('qn').textContent=q.length-qi;
 }
+const priceHTML=k=>save.coins>=PRICE[k]?`${PRICE[k]}${coinSVG}`:'−1★';
 function renderUI(){
   const st=starsFor(G.helps);
   $('stars').innerHTML=[0,1,2].map(i=>starSVG(i<st)).join('');
   $('stars').setAttribute('aria-label',`${st} von 3 Sternen möglich`);
   $('undo').disabled=!G.hist.length;
   $('load').disabled=!save.points[G.n];
+  $('cn').textContent=save.coins;
+  for(const [id,k] of [['pu','undo'],['ph','hint']]){const e=$(id);e.innerHTML=priceHTML(k);e.classList.toggle('star',save.coins<PRICE[k])}
+  $('undo').setAttribute('aria-label',`Zurück, kostet ${save.coins>=PRICE.undo?PRICE.undo+' Münzen':'einen Stern'}`);
+  $('hintb').setAttribute('aria-label',`Hinweis, kostet ${save.coins>=PRICE.hint?PRICE.hint+' Münzen':'einen Stern'}`);
+  const inv=BONI.reduce((a,b)=>a+(save.inv[b.k]|0),0);
+  $('boni').setAttribute('aria-label',`Boni, ${inv} im Vorrat`);
+}
+// Bezahlt Zurück oder Hinweis. Reichen die Münzen nicht, kostet es eine Hilfe (Stern).
+function pay(k){
+  if(save.coins>=PRICE[k]){save.coins-=PRICE[k];store();return}
+  G.helps++;toast('Zu wenig Münzen: Das kostet einen Stern.');
 }
 
 function tap(b){
-  if(!G||G.over||G.st.gone[b.id])return;
+  if(!G)return;
+  if(G.mode)return pick(b);
+  if(G.over||G.st.gone[b.id])return;
   const occ=BP.occOf(G.st,L),bl=BP.blockAt(b,occ,L),[dx,dy]=BP.D[b.dir],cs=G.cs;
   if(bl.k>=0){
     const d=(bl.k+.1)*cs,dur=T(110+bl.k*60),blk=L.buses[bl.id];
@@ -253,22 +322,38 @@ function tap(b){
   }
   if(!G.st.bays.includes(null)){toast('Alle Haltebuchten sind belegt');return}
   finishAnim();
-  const prev=G.st,r=BP.apply(prev,b.id,L);
-  G.hist.push(prev);G.st=r.st;G.hk=null;
-  b.el.classList.remove('hint');
-  if(BP.won(G.st,L)||BP.lost(G.st,L))G.over=true;
-  persist();renderUI();
-  play(b,r.slot,r.ev,prev,bl.len);
+  const prev=G.st,r=BP.apply(prev,b.id,L),dist=(bl.len+b.len+1)*cs;
+  commit(prev,r,{el:b.el,id:b.id,slot:r.slot,dur:T(Math.min(260+bl.len*55,650)),ease:'cubic-bezier(.5,0,.9,.6)',
+    kf:[{transform:'none'},{transform:`translate(${dx*dist}px,${dy*dist}px)`}]});
 }
 
-// Zeigt einen Zug als Animation; die Logik ist schon fertig berechnet
-function play(b,slot,ev,prev,plen){
-  const cs=G.cs,[dx,dy]=BP.D[b.dir],dist=(plen+b.len+1)*cs,dur=T(Math.min(260+plen*55,650));
-  ani(b.el,[{transform:'none'},{transform:`translate(${dx*dist}px,${dy*dist}px)`}],{duration:dur,easing:'cubic-bezier(.5,0,.9,.6)',fill:'forwards'});
-  const vb=prev.bays.map(x=>x&&x.slice());vb[slot]=[b.id,0];let vq=prev.qi;
-  later(()=>{b.el.hidden=true;bayHTML(slot,vb[slot]);const e=$('bay'+slot).firstChild;
-    if(e)ani(e,[{transform:'translateY(70%)',opacity:0},{transform:'none',opacity:1}],{duration:T(260),easing:'ease-out'})},dur);
-  let t=dur+T(240);
+// Übernimmt einen neuen Spielstand und zeigt ihn als Animation
+function commit(prev,r,intro){
+  G.hist.push(prev);G.st=r.st;G.hk=null;
+  G.over=BP.won(G.st,L)||BP.lost(G.st,L);
+  $('ovLose').hidden=true;
+  persist();renderUI();
+  play(prev,r.ev,intro);
+}
+
+// intro: Bus, der zuerst animiert wird (ausfahren, Kran, verschwinden).
+// Mit slot landet er danach in dieser Bucht; mit bay verschwindet er aus einer Bucht.
+function play(prev,ev,intro){
+  const vb=prev.bays.map(x=>x&&x.slice());while(vb.length<G.st.bays.length)vb.push(null);
+  let vq=prev.qi,t=T(120);
+  ensureBays(vb.length);vb.forEach((x,i)=>bayHTML(i,x));renderQueue(vq);
+  if(intro&&intro.el){
+    ani(intro.el,intro.kf,{duration:intro.dur,easing:intro.ease||'ease-in',fill:'forwards'});
+    later(()=>{intro.el.hidden=true;
+      if(intro.slot!=null){vb[intro.slot]=[intro.id,0];bayHTML(intro.slot,vb[intro.slot]);const e=$('bay'+intro.slot).firstChild;
+        if(e)ani(e,[{transform:'translateY(70%)',opacity:0},{transform:'none',opacity:1}],{duration:T(260),easing:'ease-out'})}},intro.dur);
+    t=intro.dur+T(240);
+  }
+  if(intro&&intro.bay!=null&&intro.bay>=0){
+    const i=intro.bay,e=$('bay'+i).firstChild;
+    if(e)ani(e,[{transform:'none',opacity:1},{transform:'scale(1.4) rotate(20deg)',opacity:0}],{duration:T(380),easing:'ease-in',fill:'forwards'});
+    later(()=>{vb[i]=null;bayHTML(i,null)},T(380));t=T(500);
+  }
   for(const [k,i] of ev){
     if(k==='b'){later(()=>{vq++;vb[i][1]++;renderQueue(vq);setSeats(i,vb[i])},t);t+=T(85)}
     else{const t0=t+T(100);
@@ -284,38 +369,43 @@ function endCheck(){
 }
 
 function win(){
-  const n=G.n,s=starsFor(G.helps);
+  const n=G.n,s=starsFor(G.helps),first=!save.done.includes(n),rew=first?10*s:Math.floor(10*s/3);
+  save.coins+=rew;
   save.stars[n]=Math.max(save.stars[n]|0,s);
-  if(!save.done.includes(n))save.done.push(n);
+  if(first)save.done.push(n);
   save.unlocked=Math.max(save.unlocked,Math.min(n+1,N));
   save.cur=null;save.last=Math.min(n+1,N);delete save.points[n];store();
   const last=n>=N;
   $('winStars').innerHTML=[0,1,2].map(i=>starSVG(i<s)).join('');
   $('winT').textContent=last?'Alle Level geschafft!':['','Geschafft!','Gut gemacht!','Perfekt!'][s];
   $('winP').textContent=s===3?`Level ${n} ohne Hilfe gelöst.`:`Level ${n} gelöst mit ${G.helps} ${G.helps===1?'Hilfe':'Hilfen'}. Ohne Hilfe gibt es 3 Sterne.`;
+  $('winC').innerHTML=`+${rew} ${coinSVG}`;
+  $('winC').setAttribute('aria-label',`${rew} Münzen erhalten${first?'':' (Wiederholung)'}`);
   $('next').hidden=last;
+  renderUI();$('coins').classList.remove('bump');void $('coins').offsetWidth;$('coins').classList.add('bump');
   $('ovWin').hidden=false;(last?$('winMenu'):$('next')).focus();
 }
 
 function undo(){
   if(!G||!G.hist.length)return;
-  finishAnim();
-  G.st=G.hist.pop();G.helps++;G.over=false;G.hk=null;
+  finishAnim();clearMode();pay('undo');
+  G.st=G.hist.pop();G.over=false;G.hk=null;
   $('ovLose').hidden=true;renderAll();persist();
+  if(BP.lost(G.st,L)){G.over=true;$('ovLose').hidden=false}
 }
 
 function hint(){
   if(!G||G.over)return;
-  finishAnim();
+  finishAnim();clearMode();
   const k=JSON.stringify(G.st);
   if(G.hk!==k){
     const r=BP.solve(G.st,L);
     if(!r.path){
-      toast(r.exhausted?'Gerade kein Tipp gefunden.':'Von hier geht es nicht mehr. Nimm Züge zurück.');
+      toast(r.exhausted?'Gerade kein Tipp gefunden.':'Von hier geht es nicht mehr. Nimm Züge zurück oder setze einen Bonus ein.');
       if(G.hist.length)ani($('undo'),[{transform:'none'},{transform:'scale(1.12)'},{transform:'none'}],{duration:T(450),iterations:2});
       return;
     }
-    G.hk=k;G.hid=r.path[0];G.helps++;persist();renderUI();
+    pay('hint');G.hk=k;G.hid=r.path[0];persist();renderUI();
   }
   const el=L.buses[G.hid].el;
   el.classList.remove('hint');void el.offsetWidth;el.classList.add('hint');
@@ -328,14 +418,74 @@ function savePoint(){
   save.points[G.n]={st:BP.clone(G.st),hist:G.hist.map(BP.clone),helps:G.helps};
   store();renderUI();toast('Spielstand gespeichert');
 }
+// Laden ist kostenlos. Hilfen gehen dabei nicht verloren (der höhere Stand zählt).
 function loadPoint(){
   const p=save.points[G.n];
   if(!p||!BP.valid(p.st,L))return;
-  finishAnim();
+  finishAnim();clearMode();
   G.st=BP.clone(p.st);G.hist=(p.hist||[]).filter(s=>BP.valid(s,L)).map(BP.clone);
-  G.helps=Math.max(G.helps,p.helps|0)+1;G.over=false;G.hk=null;
+  G.helps=Math.max(G.helps,p.helps|0);G.over=false;G.hk=null;
   $('ovLose').hidden=true;renderAll();persist();toast('Spielstand geladen');
   if(BP.lost(G.st,L)){G.over=true;$('ovLose').hidden=false}
+}
+
+// ---- Boni und Shop ----
+function renderShop(){
+  $('scoin').innerHTML=coinSVG;$('sc').textContent=save.coins;
+  $('shopl').innerHTML=BONI.map(b=>{const n=save.inv[b.k]|0;
+    return `<div class="bon"><span class="bi">${b.icon}</span><div class="bt"><b>${b.name}</b><span class="have">Vorrat: ${n}</span><small>${b.desc}</small></div>`+
+      `<div class="bact"><button class="btn sm" data-use="${b.k}" ${n&&G&&!BP.won(G.st,L)?'':'disabled'}>Einsetzen</button>`+
+      `<button class="btn sm alt" data-buy="${b.k}" ${save.coins>=b.price?'':'disabled'} aria-label="${b.name} kaufen für ${b.price} Münzen">Kaufen · ${b.price}${coinSVG}</button></div></div>`}).join('');
+}
+function shop(){clearMode();renderShop();$('ovLose').hidden=true;$('ovShop').hidden=false}
+function closeShop(){$('ovShop').hidden=true;if(G&&!G.mode&&BP.lost(G.st,L)){G.over=true;$('ovLose').hidden=false}}
+function buy(k){
+  const d=BONI.find(x=>x.k===k);if(!d||save.coins<d.price)return;
+  save.coins-=d.price;save.inv[k]=(save.inv[k]|0)+1;store();renderShop();renderUI();toast(d.name+' gekauft');
+}
+function spend(k){save.inv[k]=(save.inv[k]|0)-1;G.helps++;store()}
+function useBonus(k){
+  if(!G||!(save.inv[k]>0)||BP.won(G.st,L))return;
+  finishAnim();
+  if(k==='crane'){
+    if(!G.st.bays.includes(null))return toast('Keine Bucht frei. Erst Platz schaffen.');
+    $('ovShop').hidden=true;return setMode(k);
+  }
+  if(k==='remove'){$('ovShop').hidden=true;return setMode(k)}
+  const prev=G.st,r=k==='bay'?BP.addBay(prev,L):BP.sortQueue(prev,L);
+  if(!r)return toast(k==='bay'?'Mehr Extra-Buchten gehen in diesem Level nicht.':'Gerade passt niemand in die geparkten Busse.');
+  spend(k);$('ovShop').hidden=true;
+  commit(prev,r,null);
+}
+function setMode(k){
+  G.mode=k;
+  $('modet').textContent=k==='crane'?'Kran: Tippe einen Bus an.':'Tippe den Bus an, der verschwinden soll.';
+  $('modebar').hidden=false;$('grid').classList.add('pick');
+  if(k==='remove')$('bays').classList.add('pick');
+}
+function clearMode(){
+  if(G)G.mode=null;
+  $('modebar').hidden=true;$('grid').classList.remove('pick');$('bays').classList.remove('pick');
+}
+function pick(b){
+  const k=G.mode;
+  if(G.st.gone[b.id])return;
+  const prev=G.st;
+  if(k==='crane'){
+    const r=BP.apply(prev,b.id,L);if(!r)return toast('Keine Bucht frei.');
+    spend(k);clearMode();finishAnim();
+    commit(prev,r,{el:b.el,id:b.id,slot:r.slot,dur:T(600),ease:'ease-in-out',
+      kf:[{transform:'none'},{transform:'translateY(-14px) scale(1.25)',offset:.35},{transform:'translateY(-80px) scale(.7)',opacity:0}]});
+  }else{
+    spend(k);clearMode();finishAnim();
+    commit(prev,BP.removeBus(prev,b.id,L),{el:b.el,dur:T(420),kf:[{transform:'none',opacity:1},{transform:'scale(1.3) rotate(25deg)',opacity:0}]});
+  }
+}
+function pickBay(i){
+  const x=G.st.bays[i];if(!x)return;
+  const prev=G.st,r=BP.removeBus(prev,x[0],L);
+  spend('remove');clearMode();finishAnim();
+  commit(prev,r,{bay:r.bay});
 }
 
 function menu(){
@@ -361,11 +511,18 @@ $('lundo').addEventListener('click',undo);
 $('hintb').addEventListener('click',hint);
 $('saveb').addEventListener('click',savePoint);
 $('load').addEventListener('click',loadPoint);
+$('boni').addEventListener('click',shop);
+$('coins').addEventListener('click',shop);
+$('lbonus').addEventListener('click',shop);
+$('shopClose').addEventListener('click',closeShop);
+$('shopl').addEventListener('click',e=>{const u=e.target.closest('[data-use]'),b=e.target.closest('[data-buy]');if(u&&!u.disabled)useBonus(u.dataset.use);else if(b&&!b.disabled)buy(b.dataset.buy)});
+$('modeX').addEventListener('click',()=>{clearMode();if(BP.lost(G.st,L)){G.over=true;$('ovLose').hidden=false}});
+$('bays').addEventListener('click',e=>{const bay=e.target.closest('.bay');if(bay&&G&&G.mode==='remove')pickBay(+bay.id.slice(3))});
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('.ov:not([hidden])'))return;
-  if(e.key==='z'||e.key==='Backspace')undo();else if(e.key==='h')hint()});
+  if(e.key==='Escape')clearMode();else if(e.key==='z'||e.key==='Backspace')undo();else if(e.key==='h')hint()});
 const ro=new ResizeObserver(layout);ro.observe($('lotwrap'));
 
-window.__bp={get G(){return G},get L(){return L},load,tap,undo,hint,savePoint,loadPoint};
+window.__bp={get G(){return G},get L(){return L},get save(){return save},load,tap,undo,hint,savePoint,loadPoint,buy,useBonus,pickBay};
 
 function start(){
   const c=save.cur;
