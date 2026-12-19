@@ -377,14 +377,13 @@ function layout(){
   G.cs=cs;
   const g=$('grid'),gw=cols*cs,gh=rows*cs;
   Object.assign(g.style,{width:gw+'px',height:gh+'px',left:Math.round((w.clientWidth-gw)/2)+'px',top:Math.round((w.clientHeight-gh)/2)+'px'});
-  // Parkfläche: jede Zelle der Form als Asphalt, darunter ein heller Bordstein
-  let r1='',r2='';
+  // Parkfläche: jede Zelle der Form als Asphalt, ohne Rahmen
+  let r2='';
   for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)if(L.mask[y*cols+x]){
-    r1+=`<rect x="${x*cs-5}" y="${y*cs-5}" width="${cs+10}" height="${cs+10}" rx="8"/>`;
     r2+=`<rect x="${x*cs-1}" y="${y*cs-1}" width="${cs+2}" height="${cs+2}" rx="3"/>`;
   }
   const gs=$('ground');gs.setAttribute('width',gw);gs.setAttribute('height',gh);
-  gs.innerHTML=`<g fill="#000" opacity=".22" transform="translate(0 7)">${r1}</g><g fill="url(#curb)">${r1}</g><g fill="#3d424b" filter="url(#asph)">${r2}</g>`;
+  gs.innerHTML=`<g fill="#3d424b" filter="url(#asph)">${r2}</g>`;
   L.buses.forEach(b=>{const h=BP.horiz(b);Object.assign(b.el.style,{left:b.c*cs+'px',top:b.r*cs+'px',width:(h?b.len:1)*cs+'px',height:(h?1:b.len)*cs+'px'})});
 }
 
