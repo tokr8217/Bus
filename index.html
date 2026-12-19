@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Busparkplatz</title>
-<meta name="claude:search" content="Ein werbefreies Puzzlespiel für das Smartphone in einer sonnigen Spielzeugstadt: Auf einem frei geformten, vollgeparkten Busparkplatz tippt man farbige Busse an, die in Pfeilrichtung herausfahren, wenn der Weg frei ist. Fahrgäste warten in einer geschwungenen Schlange und steigen in Busse ihrer Farbe. 220 Level mit Sternen, Münzen, Boni, Chiptune-Musik und Feuerwerk, ähnlich wie Bus-Jam- und Parkplatz-Puzzles.">
+<meta name="claude:search" content="Ein werbefreies Puzzlespiel für das Smartphone im plastisch-realistischen Stil: Auf einem frei geformten, vollgeparkten Busparkplatz tippt man farbige Busse an, die in Pfeilrichtung herausfahren, wenn der Weg frei ist. Fahrgäste warten in einer geschwungenen Schlange und steigen in Busse ihrer Farbe. 220 Level mit Sternen, Münzen, Boni, Chiptune-Musik und Feuerwerk, ähnlich wie Bus-Jam- und Parkplatz-Puzzles.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -15,54 +15,54 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--sky:#9edcf6;--grass:#84c565;--pave:#f1e8d4;--asph:#5a6272;--ink:#23324a;--acc:#ffc83d;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 html{background:var(--sky)}
-body{margin:0;color:var(--ink);font:16px/1.4 Fredoka,ui-rounded,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{margin:0;color:var(--ink);font:16px/1.4 Rubik,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #app{height:100vh;height:100dvh;display:flex;flex-direction:column;max-width:560px;margin:0 auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
   background:
     radial-gradient(40px 16px at 30% calc(env(safe-area-inset-top) + 20px),#fff 98%,#fff0),
     radial-gradient(28px 14px at 38% calc(env(safe-area-inset-top) + 14px),#fff 98%,#fff0),
     radial-gradient(36px 14px at 74% calc(env(safe-area-inset-top) + 34px),#ffffffd9 98%,#fff0),
-    linear-gradient(var(--sky) calc(env(safe-area-inset-top) + 74px),var(--grass) 0)}
+    linear-gradient(#7fb6d9,#a9d3ea calc(env(safe-area-inset-top) + 74px),#5f7a43 0)}
 header{display:flex;align-items:center;gap:8px;padding:8px 10px 6px}
 .htitle{flex:1;text-align:center}
-h1{font-size:22px;line-height:1.05;margin:0;font-weight:700;white-space:nowrap}
+h1{font-size:22px;line-height:1.05;margin:0;font-weight:800;white-space:nowrap;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.35)}
 #stars{display:flex;justify-content:center;gap:2px;margin-top:2px}
 #stars svg{width:16px;height:16px}
 button{font:inherit;color:inherit}
-.ib{width:42px;height:42px;border-radius:14px;border:0;background:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 0 #6fa9c4;flex:none}
-.ib:active{transform:translateY(3px);box-shadow:0 1px 0 #6fa9c4}
+.ib{width:42px;height:42px;border-radius:14px;border:0;background:linear-gradient(#fdfdfd,#d9e0e7);display:grid;place-items:center;cursor:pointer;box-shadow:inset 0 1px 0 #fff,0 3px 8px rgba(0,0,0,.3);flex:none}
+.ib:active{transform:translateY(1px);box-shadow:inset 0 1px 0 #fff,0 1px 3px rgba(0,0,0,.3)}
 .ib svg{width:21px;height:21px}
 button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--ink)}
 .coin{width:20px;height:20px;flex:none;vertical-align:-4px}
-.coinpill{height:38px;border-radius:99px;border:0;background:#fff;display:flex;align-items:center;gap:4px;padding:0 10px 0 7px;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 4px 0 #6fa9c4;flex:none}
+.coinpill{height:38px;border-radius:99px;border:0;background:#fff;display:flex;align-items:center;gap:4px;padding:0 10px 0 7px;font-weight:700;font-size:16px;cursor:pointer;background:linear-gradient(#fdfdfd,#d9e0e7);box-shadow:inset 0 1px 0 #fff,0 3px 8px rgba(0,0,0,.3);color:#2a3442;flex:none}
 .coinpill.bump{animation:cb .5s ease-out}
 @keyframes cb{30%{transform:scale(1.18)}}
 
 /* Haltestelle: geschwungene Warteschlange (Canvas) und Buchten */
-#stop{margin:0 10px;border-radius:20px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.13);position:relative;z-index:1;background:var(--pave)}
-#snake{height:var(--sh,150px);background:repeating-linear-gradient(90deg,transparent 0 23px,rgba(0,0,0,.05) 23px 24px),repeating-linear-gradient(transparent 0 15px,rgba(0,0,0,.05) 15px 16px),var(--pave);border-top:7px solid #2f9e6a}
+#stop{margin:0 10px;border-radius:18px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.35);position:relative;z-index:1;background:#cfc8b8}
+#snake{height:var(--sh,150px);background:repeating-linear-gradient(90deg,transparent 0 31px,rgba(0,0,0,.07) 31px 32px),repeating-linear-gradient(transparent 0 31px,rgba(0,0,0,.07) 31px 32px),linear-gradient(#d8d2c4,#c9c1b0);border-top:6px solid #4a6b55;box-shadow:inset 0 6px 8px -4px rgba(0,0,0,.35)}
 #qc{position:absolute;left:0;top:0;pointer-events:none;z-index:2}
 .sign{position:absolute;left:8px;width:24px;height:36px;z-index:1}
 #qn{position:absolute;right:8px;top:12px;font-weight:700;font-size:14px;background:var(--ink);color:#fff;border-radius:999px;padding:2px 10px;z-index:3}
 #bays{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:5px;padding:6px 8px 0;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M0 8l4-6 4 6 4-6 4 6' fill='none' stroke='%23ffd400' stroke-width='2'/%3E%3C/svg%3E") repeat-x left bottom 3px,var(--asph)}
-.bay{height:92px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 0 15px;border-inline:3px solid rgba(255,255,255,.8);border-top:3px solid rgba(255,255,255,.8);border-bottom:0;border-radius:6px 6px 0 0;background:none}
-button.bay{border-style:dashed;border-color:rgba(255,255,255,.55);cursor:pointer;justify-content:center;padding:0}
-button.bay span{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.16);color:#9ff0b9;font-size:26px;font-weight:700;line-height:28px}
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M0 8l4-6 4 6 4-6 4 6' fill='none' stroke='%23f2c419' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x left bottom 3px,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"),#3f444d;box-shadow:inset 0 6px 10px rgba(0,0,0,.35)}
+.bay{height:92px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 0 15px;border-inline:2px solid rgba(255,255,255,.85);border-top:2px solid rgba(255,255,255,.85);border-bottom:0;border-radius:3px 3px 0 0;background:none}
+button.bay{border-style:dashed;border-color:rgba(255,255,255,.45);cursor:pointer;justify-content:center;padding:0}
+button.bay span{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.3),rgba(255,255,255,.08));color:#9fe0b0;font-size:24px;font-weight:700;line-height:29px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
 .bb{width:22px;height:calc(var(--l) * 22px)}
 .bb svg{width:22px;height:100%;display:block}
-.cnt{font-size:11px;font-weight:600;line-height:14px;color:#fff;background:rgba(0,0,0,.35);border-radius:99px;padding:0 5px;margin-top:2px}
+.cnt{font-size:11px;font-weight:500;line-height:14px;color:#fff;background:rgba(0,0,0,.55);border-radius:99px;padding:0 5px;margin-top:2px}
 .seat{fill:rgba(0,0,0,.28);transition:fill .15s}
 .seat.on{fill:#fff}
 
-#intro{margin:8px 16px 0;font-size:14px;text-align:center;background:rgba(255,255,255,.75);border-radius:12px;padding:6px 10px}
+#intro{margin:8px 16px 0;font-size:14px;text-align:center;background:rgba(255,255,255,.88);box-shadow:0 3px 8px rgba(0,0,0,.25);border-radius:12px;padding:6px 10px}
 #lotwrap{position:relative;flex:1;min-height:0;overflow:hidden;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Ccircle cx='34' cy='40' r='17' fill='%23000' opacity='.12'/%3E%3Ccircle cx='30' cy='34' r='17' fill='%235fa64b'/%3E%3Ccircle cx='24' cy='28' r='9' fill='%2376bf5e'/%3E%3Ccircle cx='124' cy='122' r='12' fill='%23000' opacity='.12'/%3E%3Ccircle cx='121' cy='118' r='12' fill='%235fa64b'/%3E%3Ccircle cx='117' cy='113' r='6' fill='%2376bf5e'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='134' cy='38' r='2.4'/%3E%3Ccircle cx='141' cy='42' r='2.4'/%3E%3Ccircle cx='136' cy='45' r='2.4'/%3E%3C/g%3E%3Ccircle cx='137' cy='41.6' r='1.6' fill='%23ffd23f'/%3E%3Cg fill='%23ff8fb1'%3E%3Ccircle cx='58' cy='132' r='2.4'/%3E%3Ccircle cx='64' cy='128' r='2.4'/%3E%3Ccircle cx='63' cy='135' r='2.4'/%3E%3C/g%3E%3C/svg%3E")}
+  background:radial-gradient(60px 60px at 8% 12%,rgba(30,60,20,.55),transparent 70%),radial-gradient(70px 70px at 94% 80%,rgba(30,60,20,.5),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .35 0 0 0 0 .1 0 0 0 .45 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),#5f7a43}
 #grid{position:absolute}
 #ground{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 .bus{position:absolute;padding:0;border:0;background:none;cursor:pointer}
@@ -76,13 +76,13 @@ button.bay span{width:30px;height:30px;border-radius:50%;background:rgba(255,255
 #modebar[hidden]{display:none}
 #modebar button{height:38px;border:0;border-radius:10px;background:#fff;color:var(--ink);padding:0 12px;font-weight:600;cursor:pointer}
 
-#tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
-#tools button{position:relative;height:58px;border:0;border-radius:16px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 4px 0 #5f9c48}
-#tools button:active{transform:translateY(3px);box-shadow:0 1px 0 #5f9c48}
-#tools button:disabled{opacity:.5;cursor:default;transform:none;box-shadow:0 4px 0 #5f9c48}
+#tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(#2c3440,#1d232c)}
+#tools button{position:relative;height:58px;border:0;border-radius:14px;background:linear-gradient(#fdfdfd,#d9e0e7);color:#2a3442;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:500;cursor:pointer;box-shadow:inset 0 1px 0 #fff,0 4px 10px rgba(0,0,0,.45)}
+#tools button:active{transform:translateY(1px);box-shadow:inset 0 1px 0 #fff,0 1px 4px rgba(0,0,0,.45)}
+#tools button:disabled{opacity:.45;cursor:default;transform:none}
 #tools svg{width:24px;height:24px}
-#tools #hintb{background:var(--acc)}
-#tools #boni{background:#ffe3ef}
+#tools #hintb{background:linear-gradient(#ffe27a,#f2b51d)}
+#tools #boni{background:linear-gradient(#ffe6f0,#f3b9d1)}
 .price{position:absolute;top:-7px;right:-3px;background:#fff7d6;border:2px solid #ffc83d;border-radius:99px;font-size:11px;font-weight:700;line-height:15px;padding:0 5px;display:flex;align-items:center;gap:2px;font-style:normal;color:var(--ink)}
 #tools .price svg{width:11px;height:11px}
 .price.star{background:#eef1f5;border-color:#c3ccd7}
@@ -93,11 +93,11 @@ button.bay span{width:30px;height:30px;border-radius:50%;background:rgba(255,255
 #fx[hidden]{display:none}
 .ov{position:fixed;inset:0;background:rgba(20,40,60,.55);display:grid;place-items:center;padding:20px;z-index:4}
 .ov[hidden]{display:none}
-.card{background:#fff;border-radius:24px;padding:24px 20px 20px;text-align:center;width:min(360px,100%);box-shadow:0 8px 0 rgba(0,0,0,.15);max-height:88vh;overflow-y:auto}
-.card h2{margin:0 0 6px;font-size:30px;line-height:1.05}
+.card{background:linear-gradient(#ffffff,#f1f4f7);border-radius:22px;padding:24px 20px 20px;text-align:center;width:min(360px,100%);box-shadow:0 20px 50px rgba(0,0,0,.45);max-height:88vh;overflow-y:auto}
+.card h2{margin:0 0 6px;font-size:28px;line-height:1.05;font-weight:800}
 .card p{margin:0 0 18px}
-.btn{min-height:48px;padding:0 22px;border-radius:14px;border:0;background:var(--acc);font-weight:600;font-size:18px;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 #c99a1c;margin:4px}
-.btn.alt{background:#e7eef4;box-shadow:0 3px 0 #b9c6d2}
+.btn{min-height:48px;padding:0 22px;border-radius:14px;border:0;background:linear-gradient(#ffe27a,#f2b51d);font-weight:700;font-size:17px;color:#4a3300;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 3px 8px rgba(0,0,0,.25);margin:4px}
+.btn.alt{background:linear-gradient(#fdfdfd,#dfe6ec);color:#2a3442}
 .btn:disabled{opacity:.45;cursor:default}
 .btn.sm{min-height:42px;font-size:15px;padding:0 14px;display:inline-flex;align-items:center;gap:5px;margin:0}
 #winStars{display:flex;justify-content:center;gap:6px;margin:-4px 0 8px}
@@ -144,7 +144,7 @@ button.bay span{width:30px;height:30px;border-radius:50%;background:rgba(255,255
     <button class="ib" id="menu" aria-label="Levelauswahl"><svg viewBox="0 0 24 24" fill="#23324a"><rect x="3" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2"/></svg></button>
     <button class="ib" id="setb" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     <div class="htitle"><h1 id="title">Level 1</h1><div id="stars" role="img"></div></div>
-    <button class="coinpill" id="coins" aria-label="Münzen und Boni"><svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffc83d" stroke="#d99a12" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#e3a514" stroke-width="1.8"/></svg><span id="cn">0</span></button>
+    <button class="coinpill" id="coins" aria-label="Münzen und Boni"><svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="url(#coing)"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#c88d12" stroke-width="1.4"/></svg><span id="cn">0</span></button>
     <button class="ib" id="again" aria-label="Level neu starten"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg></button>
   </header>
   <section id="stop" aria-label="Haltestelle">
@@ -164,6 +164,7 @@ button.bay span{width:30px;height:30px;border-radius:50%;background:rgba(255,255
     <button id="load"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6M9 13l3 3 3-3"/></svg>Laden</button>
   </nav>
 </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
 <canvas id="fx" hidden aria-hidden="true"></canvas>
 <div id="toast" role="status"></div>
 <div class="ov" id="ovWin" hidden><div class="card"><div id="winStars"></div><h2 id="winT">Geschafft!</h2><p id="winP"></p><p class="reward" id="winC"></p><button class="btn" id="next">Nächstes Level</button><button class="btn alt" id="replay">Nochmal</button><button class="btn alt" id="winMenu">Levelauswahl</button></div></div>
@@ -209,21 +210,43 @@ const PRICE={undo:5,hint:10};
 // ---------- Grafik ----------
 function shade(h,f){const n=parseInt(h.slice(1),16),t=f<0?0:255,p=Math.abs(f);const m=v=>Math.round((t-v)*p+v);return '#'+((1<<24)+(m(n>>16)<<16)+(m(n>>8&255)<<8)+m(n&255)).toString(16).slice(1)}
 const starSVG=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6-4.9-4.6 6.6-.8z" fill="${on?'#ffc83d':'rgba(35,50,74,.2)'}" stroke="${on?'#d99a12':'none'}" stroke-width="1.3" stroke-linejoin="round"/></svg>`;
-const coinSVG='<svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffc83d" stroke="#d99a12" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#e3a514" stroke-width="1.8"/></svg>';
-// Bus von oben, gezeichnet nach rechts fahrend und dann gedreht
+const coinSVG='<svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="url(#coing)"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#c88d12" stroke-width="1.4"/></svg>';
+// Gemeinsame Verläufe und Filter für den realistischen Stil
+{let d=`<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fc9e6"/><stop offset=".35" stop-color="#2d4b66"/><stop offset=".6" stop-color="#1b2d40"/><stop offset="1" stop-color="#3c6687"/></linearGradient>
+<linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#20364c"/><stop offset=".5" stop-color="#6d97b8"/><stop offset="1" stop-color="#20364c"/></linearGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset="1" stop-color="#b8c0c8"/></linearGradient>
+<radialGradient id="coing" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#f5c02a"/><stop offset="1" stop-color="#a8720a"/></radialGradient>
+<radialGradient id="lamp"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff3b0"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></radialGradient>
+<radialGradient id="tail"><stop offset="0" stop-color="#ffb3a8"/><stop offset=".5" stop-color="#e3261b"/><stop offset="1" stop-color="#e3261b" stop-opacity="0"/></radialGradient>
+<linearGradient id="curb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f0ea"/><stop offset="1" stop-color="#a9a597"/></linearGradient>
+<filter id="asph" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" result="n"/><feColorMatrix in="n" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .12 0" result="d"/><feComposite in="d" in2="SourceGraphic" operator="in" result="t"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge></filter>`;
+ PAL.forEach((c,i)=>{d+=`<linearGradient id="rb${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(c,-.45)}"/><stop offset=".12" stop-color="${shade(c,-.1)}"/><stop offset=".38" stop-color="${shade(c,.32)}"/><stop offset=".5" stop-color="${shade(c,.12)}"/><stop offset=".85" stop-color="${shade(c,-.22)}"/><stop offset="1" stop-color="${shade(c,-.5)}"/></linearGradient>`});
+ $('defs').innerHTML=d;}
+// Bus von oben mit Lackverlauf, Fenstern, Klimaanlage; gezeichnet nach rechts fahrend und dann gedreht.
+// Der weiche Schatten besteht aus gestaffelten Flächen (schneller als ein Weichzeichner).
 function busSVG(L,dir,ci,cap,filled){
-  const c=PAL[ci],dk=shade(c,-.32),lt=shade(c,.38);
+  const c=PAL[ci],dk=shade(c,-.5),md=shade(c,-.2);
   const vb=BP.horiz({dir})?`0 0 ${L} 1`:`0 0 1 ${L}`;
   const tf={r:'',l:`rotate(180 ${L/2} .5)`,d:'translate(1 0) rotate(90)',u:`translate(0 ${L}) rotate(-90)`}[dir];
-  let s=`<rect x=".08" y=".15" width="${L-.12}" height=".78" rx=".18" fill="rgba(0,0,0,.25)"/>`;
-  for(const x of[.3,L-.7])s+=`<rect x="${x}" y=".05" width=".3" height=".13" rx=".06" fill="#262a31"/><rect x="${x}" y=".82" width=".3" height=".13" rx=".06" fill="#262a31"/>`;
-  s+=`<rect x=".05" y=".1" width="${L-.1}" height=".8" rx=".18" fill="${c}" stroke="${dk}" stroke-width=".05"/>`+
-    `<rect x=".25" y=".15" width="${L-.7}" height=".08" rx=".04" fill="#d7f1ff"/><rect x=".25" y=".77" width="${L-.7}" height=".08" rx=".04" fill="#d7f1ff"/>`+
-    `<rect x=".18" y=".29" width="${L-.58}" height=".42" rx=".1" fill="${lt}"/>`+
-    `<path d="M${L-.35} .19h.13a.12.12 0 0 1 .12.12v.38a.12.12 0 0 1-.12.12h-.13z" fill="#26374c"/>`+
-    `<circle cx="${L-.1}" cy=".2" r=".05" fill="#fff8c8"/><circle cx="${L-.1}" cy=".8" r=".05" fill="#fff8c8"/>`;
-  if(cap){const n=cap/2;let k=0;for(let i=0;i<n;i++){const x=.42+i*(L-1)/Math.max(n-1,1);for(const y of[.4,.6])s+=`<circle class="seat${k++<filled?' on':''}" cx="${x}" cy="${y}" r=".085"/>`}}
-  else{const cx=(L-.2)/2;s+=`<path d="M${cx-.22} .5h.36M${cx+.04} .36l.14.14-.14.14" fill="none" stroke="#fff" stroke-width=".09" stroke-linecap="round" stroke-linejoin="round"/>`}
+  let s='';
+  for(const [o,e] of[[.06,.16],[.1,.12],[.14,.08]])s+=`<rect x="${.12-o/2}" y="${.2-o/2}" width="${L-.14+o}" height="${.78+o}" rx="${.2+o/2}" fill="#000" opacity="${e}"/>`;
+  for(const x of[.3,L-.72])s+=`<rect x="${x}" y=".04" width=".32" height=".14" rx=".05" fill="#0d0f12"/><rect x="${x}" y=".82" width=".32" height=".14" rx=".05" fill="#0d0f12"/>`;
+  s+=`<rect x="${L-.4}" y="0" width=".07" height=".12" rx=".03" fill="${dk}"/><rect x="${L-.4}" y=".88" width=".07" height=".12" rx=".03" fill="${dk}"/>`+
+     `<rect x=".05" y=".1" width="${L-.1}" height=".8" rx=".18" fill="url(#rb${ci})" stroke="${dk}" stroke-width=".02"/>`+
+     `<rect x=".24" y=".125" width="${L-.7}" height=".085" rx=".03" fill="url(#side)"/><rect x=".24" y=".79" width="${L-.7}" height=".085" rx=".03" fill="url(#side)"/>`;
+  for(let x=.52;x<L-.5;x+=.28)s+=`<rect x="${x}" y=".12" width=".02" height=".095" fill="${md}"/><rect x="${x}" y=".785" width=".02" height=".095" fill="${md}"/>`;
+  const aw=Math.max(.5,L*.3),ax=L*.3;
+  if(!cap){
+    s+=`<rect x="${ax}" y=".33" width="${aw}" height=".34" rx=".05" fill="url(#ac)" stroke="#8b949e" stroke-width=".015"/>`;
+    for(let i=1;i<4;i++)s+=`<line x1="${ax+.06}" y1="${.33+i*.085}" x2="${ax+aw-.06}" y2="${.33+i*.085}" stroke="#9aa3ad" stroke-width=".012"/>`;
+  }
+  s+=`<rect x=".22" y=".4" width=".16" height=".2" rx=".03" fill="${shade(c,-.15)}" stroke="${shade(c,-.35)}" stroke-width=".012"/>`+
+     `<path d="M.2 .25H${L-.45}" stroke="#fff" stroke-width=".025" stroke-linecap="round" opacity=".55"/>`+
+     `<path d="M${L-.36} .17h.13a.13.13 0 0 1 .13.13v.4a.13.13 0 0 1-.13.13h-.13z" fill="url(#glass)"/>`+
+     `<circle cx="${L-.1}" cy=".2" r=".09" fill="url(#lamp)"/><circle cx="${L-.1}" cy=".8" r=".09" fill="url(#lamp)"/>`+
+     `<circle cx=".08" cy=".22" r=".07" fill="url(#tail)"/><circle cx=".08" cy=".78" r=".07" fill="url(#tail)"/>`;
+  if(cap){const n=cap/2;let k=0;for(let i=0;i<n;i++){const x=.48+i*(L-1.05)/Math.max(n-1,1);for(const y of[.4,.6])s+=`<circle class="seat${k++<filled?' on':''}" cx="${x}" cy="${y}" r=".085" stroke="rgba(0,0,0,.35)" stroke-width=".015"/>`}}
+  else{const cx=ax+aw/2;s+=`<path d="M${cx-.18} .5h.26M${cx+.02} .4l.12.1-.12.1" fill="none" stroke="#2a3442" stroke-width=".06" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>`}
   return `<svg viewBox="${vb}" aria-hidden="true"><g transform="${tf}">${s}</g></svg>`;
 }
 
@@ -257,18 +280,22 @@ function pointAt(d){
   return null;
 }
 function person(g,x,y,ci,j,bob,sc=1){
-  const c=PAL[ci];y-=bob;
-  g.fillStyle='rgba(0,0,0,.16)';g.beginPath();g.ellipse(x,y+5.5*sc,4.6*sc,1.7*sc,0,0,7);g.fill();
-  g.fillStyle=c;g.strokeStyle=shade(c,-.35);g.lineWidth=.9;g.beginPath();g.arc(x,y+1.4*sc,5*sc,0,7);g.fill();g.stroke();
-  g.fillStyle=SKIN[(j*7+3)%4];g.beginPath();g.arc(x,y-3.8*sc,3.4*sc,0,7);g.fill();
-  g.fillStyle=HAIR[(j*5+1)%4];g.beginPath();g.arc(x,y-4.3*sc,3.4*sc,Math.PI,0);g.fill();
+  const c=PAL[ci],sk=SKIN[(j*7+3)%4],hr=HAIR[(j*5+1)%4];y-=bob;
+  g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.ellipse(x+.8,y+6*sc,5*sc,1.9*sc,0,0,7);g.fill();
+  let gr=g.createRadialGradient(x-1.8*sc,y,1,x,y+2*sc,6.5*sc);gr.addColorStop(0,shade(c,.35));gr.addColorStop(.6,c);gr.addColorStop(1,shade(c,-.45));
+  g.fillStyle=gr;g.beginPath();g.ellipse(x,y+2*sc,5.4*sc,4.4*sc,0,0,7);g.fill();
+  gr=g.createRadialGradient(x-1.3*sc,y-4.8*sc,.4,x,y-3.6*sc,4.2*sc);gr.addColorStop(0,shade(sk,.35));gr.addColorStop(1,shade(sk,-.3));
+  g.fillStyle=gr;g.beginPath();g.arc(x,y-3.6*sc,3.7*sc,0,7);g.fill();
+  gr=g.createRadialGradient(x-1*sc,y-6.2*sc,.3,x,y-4.4*sc,4*sc);gr.addColorStop(0,shade(hr,.35));gr.addColorStop(1,shade(hr,-.2));
+  g.fillStyle=gr;g.beginPath();g.arc(x,y-4.3*sc,3.7*sc,Math.PI*1.02,-Math.PI*.02);g.closePath();g.fill();
 }
 function drawQ(now){
   const c=$('qc'),g=c.getContext('2d'),dpr=devicePixelRatio||1;
   g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,QV.W,QV.H);
   if(QV.path){g.lineCap='round';g.lineJoin='round';
-    g.strokeStyle='#cdbf9c';g.lineWidth=22;g.stroke(QV.path);
-    g.strokeStyle='#fbf5e6';g.lineWidth=17;g.stroke(QV.path);}
+    g.strokeStyle='rgba(0,0,0,.22)';g.lineWidth=24;g.stroke(QV.path);
+    g.strokeStyle='#ebe5d6';g.lineWidth=20;g.stroke(QV.path);
+    g.strokeStyle='#f7f3ea';g.lineWidth=13;g.stroke(QV.path);}
   const moving=QV.qs<QV.qt-.001,maxN=Math.floor(QV.total/QV.sp)+2,q=QV.q,base=Math.floor(QV.qs);
   for(let j=Math.min(q.length-1,base+maxN);j>=base;j--){
     const d=(j-QV.qs)*QV.sp;if(d<-.5)continue;
@@ -357,7 +384,7 @@ function layout(){
     r2+=`<rect x="${x*cs-1}" y="${y*cs-1}" width="${cs+2}" height="${cs+2}" rx="3"/>`;
   }
   const gs=$('ground');gs.setAttribute('width',gw);gs.setAttribute('height',gh);
-  gs.innerHTML=`<g fill="rgba(0,0,0,.15)" transform="translate(0 6)">${r1}</g><g fill="#ece6d6">${r1}</g><g fill="#5d6574">${r2}</g>`;
+  gs.innerHTML=`<g fill="#000" opacity=".22" transform="translate(0 7)">${r1}</g><g fill="url(#curb)">${r1}</g><g fill="#3d424b" filter="url(#asph)">${r2}</g>`;
   L.buses.forEach(b=>{const h=BP.horiz(b);Object.assign(b.el.style,{left:b.c*cs+'px',top:b.r*cs+'px',width:(h?b.len:1)*cs+'px',height:(h?1:b.len)*cs+'px'})});
 }
 
