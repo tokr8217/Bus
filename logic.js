@@ -1,7 +1,13 @@
 // Busparkplatz: Spiellogik ohne Darstellung (Level bauen, Züge, Lösungssuche)
+// Version 3: vier Bustypen, Baustellen, Schranken, Fluss mit Fähre, verdeckte Busse
 (function(G){
 const D={r:[1,0],l:[-1,0],d:[0,1],u:[0,-1]};
-const LEVELS=220, NCOL=8;
+const LEVELS=220,NCOL=8,LVER=3,MAXEXTRA=2;
+const TYPES=[
+  {len:2,cap:8,name:'Kleinbus'},
+  {len:3,cap:16,name:'Linienbus'},
+  {len:4,cap:24,name:'Gelenkbus'},
+  {len:4,cap:32,name:'Doppeldecker'}];
 
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function shuffle(a,R){for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -10,20 +16,34 @@ function cellsOf(b){const o=[];for(let i=0;i<b.len;i++)o.push(horiz(b)?[b.c+i,b.
 function front(b){const c=cellsOf(b);return b.dir==='r'||b.dir==='d'?c[c.length-1]:c[0]}
 function pathOf(b,cols,rows){const [dx,dy]=D[b.dir];let [x,y]=front(b);const o=[];for(;;){x+=dx;y+=dy;if(x<0||y<0||x>=cols||y>=rows)return o;o.push([x,y])}}
 
-// Schwierigkeit pro Level (Version 2: frei geformter Parkplatz mit kleineren Bussen)
-const LVER=2;
+// Spielelemente pro Level: nach und nach eingeführt, ab Level 125 gemischt.
+// Erstes Auftreten: Baustelle 25, Schranke 50, verdeckte Busse 75, Fähre 100.
+const FIRST={obs:25,gate:50,hidden:75,river:100};
+function features(n){
+  if(n%10===1&&n>20)return {};
+  const R=rng(n*4243+7),f={};
+  if(n>=25&&n<50)f.obs=1;
+  else if(n>=50&&n<75){f.gate=1;if(R()<.35)f.obs=1}
+  else if(n>=75&&n<100){f.hidden=1;if(R()<.4)f[R()<.5?'obs':'gate']=1}
+  else if(n>=100&&n<125){f.river=1;if(R()<.3)f.hidden=1}
+  else if(n>=125){const k=['obs','gate','hidden','river'];shuffle(k,R);const c=1+(R()*(n>170?3:2)|0);k.slice(0,c).forEach(x=>f[x]=1)}
+  return f;
+}
+
+// Schwierigkeit pro Level
 function params(n){
   const t=(n-1)/(LEVELS-1),g=Math.min(1,t*1.6),easy=n>20&&n%10===1;
   let cols=6+Math.round(6*g),rows=8+Math.round(6*g);
   if(easy){cols=Math.max(6,cols-3);rows=Math.max(8,rows-3)}
-  return {cols,rows,
-    dens:Math.min(.92,.72+.2*g)-(easy?.1:0),
+  const w=n<8?[.6,.4,0,0]:n<15?[.45,.35,.2,0]:n<40?[.38,.32,.18,.12]:[.3,.3,.22,.18];
+  return {cols,rows,w,
+    dens:Math.min(.9,.7+.2*g)-(easy?.1:0),
     colors:Math.max(3,3+Math.floor(Math.min(n,60)/12)-(easy?2:0)),
     bays:n<8?4:5,
     group:easy?2:n<=3?1:n<=15?2:n<=60?3:n<=150?4:5,
-    long:n<4?0:Math.min(.15+t*.5,.5),
     streets:n<6?0:n<40?1:2,
-    cut:n<15?0:n<80?1:2};
+    cut:n<15?0:n<80?1:2,
+    f:features(n)};
 }
 
 // Parkplatzform: Rechteck mit Durchfahrten (Straßen) und abgeschnittenen Ecken
@@ -31,7 +51,7 @@ function makeMask(p,R){
   const {cols,rows}=p,m=new Uint8Array(cols*rows).fill(1);
   for(let i=0;i<p.streets;i++){
     if(R()<.5&&cols>=8){const x=3+(R()*(cols-6)|0);for(let y=0;y<rows;y++)m[y*cols+x]=0}
-    else{const y=3+(R()*(rows-6)|0);for(let x=0;x<cols;x++)m[y*cols+x]=0}
+    else if(!p.f.river){const y=3+(R()*(rows-6)|0);for(let x=0;x<cols;x++)m[y*cols+x]=0}
   }
   for(let i=0;i<p.cut;i++){
     const w=2+(R()*Math.max(1,cols/3)|0),h=2+(R()*Math.max(1,rows/4)|0),c=R()*4|0;
@@ -41,49 +61,121 @@ function makeMask(p,R){
   return m;
 }
 
-// Levelbau: Jeder neue Bus braucht beim Platzieren freie Ausfahrt bis zum Rand.
-// Rückwärts ausgeparkt ist damit jedes Level lösbar.
-function generate(n){
-  const p=params(n);let best=null;
-  for(let at=0;at<40;at++){
-    const R=rng(n*7919+at*104729+LVER*31);
-    const mask=makeMask(p,R),cells=mask.reduce((a,v)=>a+v,0);
-    p.target=Math.min(Math.floor(cells*p.dens/(2+p.long)),7+Math.floor(n*.6));
-    const occ=new Array(p.cols*p.rows).fill(-1),buses=[];
-    for(let t=0;t<8000&&buses.length<p.target;t++){
-      const len=R()<p.long?3:2,dir='rldu'[R()*4|0],h=dir==='r'||dir==='l';
-      const b={c:R()*(p.cols-(h?len-1:0))|0,r:R()*(p.rows-(h?0:len-1))|0,len,dir};
-      if(cellsOf(b).some(([x,y])=>!mask[y*p.cols+x]||occ[y*p.cols+x]>=0))continue;
-      if(pathOf(b,p.cols,p.rows).some(([x,y])=>occ[y*p.cols+x]>=0))continue;
-      b.id=buses.length;cellsOf(b).forEach(([x,y])=>occ[y*p.cols+x]=b.id);buses.push(b);
+// ---------- Zeitabhängige Elemente (abhängig vom Zugzähler s.mv) ----------
+const obsActive=(o,s)=>s.mv<o.t;
+const gateOpen=(g,s)=>s.mv%g.k===g.k-1;          // offen bei jedem k-ten Zug
+const ferryBank=s=>s.mv%2;                         // 0 = oberes Ufer, 1 = unteres Ufer
+const riverSide=(b,L)=>b.r<L.river.r0?0:1;
+function gateFor(b,L){
+  for(const g of L.gates){if(g.side!==b.dir)continue;const v=horiz(b)?b.r:b.c;if(v>=g.a&&v<=g.b)return g}
+  return null;
+}
+// Was hält den Bus auf? Andere Busse, aktive Baustelle, Fähre am falschen Ufer, geschlossene Schranke.
+function blockAt(b,occ,L,s){
+  const {cols,rows}=L.p,p=pathOf(b,cols,rows);
+  for(let i=0;i<p.length;i++){
+    const [x,y]=p[i],v=occ[y*cols+x];
+    if(v>=0)return {k:i,id:v,len:p.length};
+    if(s){
+      for(const o of L.obs)if(obsActive(o,s)&&o.set.has(y*cols+x))return {k:i,obs:o,len:p.length};
+      if(L.river&&(y===L.river.r0||y===L.river.r1)&&ferryBank(s)!==riverSide(b,L))return {k:i,ferry:true,len:p.length};
     }
-    if(!best||buses.length>best.buses.length)best={buses,R,mask,target:p.target};
-    if(buses.length>=p.target)break;
   }
-  const {buses,R,mask}=best;p.target=best.target;
+  if(s&&L.gates.length){const g=gateFor(b,L);if(g&&!gateOpen(g,s))return {k:p.length,gate:g,len:p.length}}
+  return {k:-1,len:p.length};
+}
+
+// ---------- Levelbau ----------
+// Jeder neue Bus braucht beim Platzieren freien Weg (nur andere Busse zählen) bis zum Rand.
+// Rückwärts ausgeparkt ist das Level ohne Spielelemente immer lösbar; mit Elementen
+// prüft die Lösungssuche jedes Level, bevor es verwendet wird.
+function build(n,p,at){
+  const R=rng(n*7919+at*104729+LVER*31);
+  const {cols,rows}=p,mask=makeMask(p,R);
+  let river=null;
+  if(p.f.river){const r0=Math.floor(rows/2)-1;for(let x=0;x<cols;x++){mask[r0*cols+x]=0;mask[(r0+1)*cols+x]=0}river={r0,r1:r0+1}}
+  const obs=[],gates=[],block=new Set();
+  if(p.f.obs){
+    const cnt=1+(R()*2|0)+(n>150?1:0);
+    for(let i=0;i<cnt;i++)for(let tr=0;tr<30;tr++){
+      const w=1+(R()*2|0),h=w===1?2:1+(R()*2|0),x0=R()*(cols-w+1)|0,y0=R()*(rows-h+1)|0,set=new Set();
+      let ok=true;for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++){const k=y*cols+x;if(!mask[k]||block.has(k))ok=false;set.add(k)}
+      if(!ok)continue;set.forEach(k=>block.add(k));obs.push({x:x0,y:y0,w,h,set,t:3+(R()*6|0)});break;
+    }
+  }
+  if(p.f.gate){
+    const cnt=1+(n>150&&R()<.5?1:0);
+    for(let i=0;i<cnt;i++){
+      const side='rldu'[R()*4|0],along=side==='r'||side==='l'?rows:cols,len=3+(R()*3|0),a=R()*Math.max(1,along-len)|0;
+      gates.push({side,a,b:Math.min(along-1,a+len-1),k:2+(R()*3|0)});
+    }
+  }
+  const cells=mask.reduce((a,v)=>a+v,0)-block.size;
+  const avg=p.w.reduce((a,v,i)=>a+v*TYPES[i].len,0);
+  const target=Math.min(Math.floor(cells*p.dens/avg),7+Math.floor(n*.6));
+  const occ=new Array(cols*rows).fill(-1),buses=[];
+  // Gewünschte Typen vorher auslosen, dann jeden Bus bis zu 400 Mal zu platzieren versuchen
+  const pickType=()=>{let r=R();for(let i=0;i<4;i++){r-=p.w[i];if(r<0)return i}return 0};
+  const want=Array.from({length:Math.ceil(target*1.15)},pickType);
+  for(let wi=0,t=0;wi<want.length&&buses.length<target;t++){
+    if(t>=400){wi++;t=0;continue}
+    const ty=want[wi],len=TYPES[ty].len,dir='rldu'[R()*4|0],h=dir==='r'||dir==='l';
+    const b={c:R()*(cols-(h?len-1:0))|0,r:R()*(rows-(h?0:len-1))|0,len,dir,type:ty};
+    if(cellsOf(b).some(([x,y])=>!mask[y*cols+x]||block.has(y*cols+x)||occ[y*cols+x]>=0))continue;
+    if(pathOf(b,cols,rows).some(([x,y])=>occ[y*cols+x]>=0))continue;
+    b.id=buses.length;cellsOf(b).forEach(([x,y])=>occ[y*cols+x]=b.id);buses.push(b);wi++;t=-1;
+  }
   const pal=shuffle([...Array(NCOL).keys()],R).slice(0,p.colors);
   const cl=shuffle(buses.map((_,i)=>pal[i%pal.length]),R);
-  buses.forEach((b,i)=>{b.color=cl[i];b.cap=b.len*2});
-  // Fahrgäste: Busse in Ausparkreihenfolge, je "group" Busse gemischt.
-  // Mit bays >= group bleibt das Level lösbar.
+  buses.forEach((b,i)=>{b.color=cl[i];b.cap=TYPES[b.type].cap;b.hidden=false});
+  // Verdeckte Busse: ein Teil der anfangs zugeparkten Busse
+  if(p.f.hidden){
+    const blocked=buses.filter(b=>pathOf(b,cols,rows).some(([x,y])=>occ[y*cols+x]>=0));
+    for(const b of blocked)if(R()<.45)b.hidden=true;
+    if(blocked.length&&!blocked.some(b=>b.hidden))blocked[0].hidden=true;
+  }
+  // Fahrgäste: Busse in Ausparkreihenfolge, je "group" Busse gemischt, in Gruppen von 2–6
   const order=[...buses].reverse(),queue=[];
   for(let g=0;g<order.length;g+=p.group){
     const runs=[];
-    order.slice(g,g+p.group).forEach(b=>{let l=b.cap;while(l>0){const s=Math.min(l,1+(R()*3|0));runs.push([b.color,s]);l-=s}});
+    order.slice(g,g+p.group).forEach(b=>{let l=b.cap;while(l>0){const s=Math.min(l,2+(R()*5|0));runs.push([b.color,s]);l-=s}});
     shuffle(runs,R).forEach(([c,s])=>{for(let i=0;i<s;i++)queue.push(c)});
   }
-  return {n,v:LVER,p,mask,buses,queue};
+  return {n,v:LVER,p,mask,buses,queue,obs,gates,river,target};
+}
+// Gültiger Bauversuch pro Level (vorab mit generateSlow berechnet, damit das Laden schnell ist).
+// Zeichen = Versuchsnummer in Basis 36, "-" = Notfall ohne zeitabhängige Elemente.
+// Nach jeder Änderung an build/params/features/solve neu berechnen (siehe tools/attempts.js).
+const AT="00000000000000000000000000010000000000000000002000000000001100110001010000001000000001001000001010200010010010000201100101000220070ed2131200162200622010912306e01d0024d033012a10111609000603920620316751012931b5500517280550";
+function generateSlow(n){
+  const p=params(n),feat=Object.keys(p.f).some(k=>k!=='hidden');
+  let best=-1,bestN=-1;
+  for(let at=0;at<40;at++){
+    const L=build(n,p,at);
+    if(L.buses.length<L.target*.9&&at<39){if(!feat&&L.buses.length>bestN){best=at;bestN=L.buses.length}continue}
+    if(feat){const r=solve(fresh(L),L,60000,Infinity);if(!r.path)continue}
+    return at;
+  }
+  return feat?-1:best;
+}
+function generate(n){
+  const p=params(n),c=AT.length===LEVELS?AT[n-1]:null;
+  const at=c===null?generateSlow(n):c==='-'?-1:parseInt(c,36);
+  if(at>=0)return build(n,p,at);
+  return build(n,{...p,f:p.f.hidden?{hidden:1}:{}},0);
 }
 
-// Spielstand: gone[id]=1 wenn Bus weg vom Parkplatz, bays[i]=[busId,besetzt]|null, qi=Index des nächsten Fahrgasts
-// q (optional): geänderte Warteschlange nach einem Bonus; sonst gilt L.queue
-const MAXEXTRA=2;
+// ---------- Spielstand ----------
+// gone[id]=1: Bus weg vom Parkplatz; bays[i]=[busId,besetzt]|null; qi: nächster Fahrgast;
+// mv: Zugzähler; q (optional): geänderte Warteschlange nach einem Bonus
 const Qof=(s,L)=>s.q||L.queue;
-const fresh=L=>({gone:L.buses.map(()=>0),bays:Array(L.p.bays).fill(null),qi:0});
-const clone=s=>{const c={gone:s.gone.slice(),bays:s.bays.map(x=>x&&x.slice()),qi:s.qi};if(s.q)c.q=s.q;return c};
-function valid(s,L){return !!s&&Array.isArray(s.gone)&&s.gone.length===L.buses.length&&Array.isArray(s.bays)&&s.bays.length>=L.p.bays&&s.bays.length<=L.p.bays+MAXEXTRA&&(!s.q||Array.isArray(s.q))&&s.qi>=0&&s.qi<=Qof(s,L).length}
+function fresh(L){const s={gone:L.buses.map(()=>0),bays:Array(L.p.bays).fill(null),qi:0,mv:0};normalize(s,L);return s}
+const clone=s=>{const c={gone:s.gone.slice(),bays:s.bays.map(x=>x&&x.slice()),qi:s.qi,mv:s.mv};if(s.q)c.q=s.q;return c};
+function valid(s,L){return !!s&&Array.isArray(s.gone)&&s.gone.length===L.buses.length&&Array.isArray(s.bays)&&s.bays.length>=L.p.bays&&s.bays.length<=L.p.bays+MAXEXTRA&&(!s.q||Array.isArray(s.q))&&Number.isInteger(s.mv)&&s.qi>=0&&s.qi<=Qof(s,L).length}
 function occOf(s,L){const o=new Int16Array(L.p.cols*L.p.rows).fill(-1);for(const b of L.buses)if(!s.gone[b.id])for(const [x,y] of cellsOf(b))o[y*L.p.cols+x]=b.id;return o}
-function blockAt(b,occ,L){const p=pathOf(b,L.p.cols,L.p.rows);for(let i=0;i<p.length;i++){const v=occ[p[i][1]*L.p.cols+p[i][0]];if(v>=0)return {k:i,id:v,len:p.length}}return {k:-1,len:p.length}}
+function anyExit(s,L){const occ=occOf(s,L);return L.buses.some(b=>!s.gone[b.id]&&blockAt(b,occ,L,s).k<0)}
+// Kann gerade kein Bus fahren (nur wegen Schranke, Fähre oder Baustelle), vergehen Wartezüge.
+function normalize(s,L){let w=0;while(w<24&&s.gone.includes(0)&&s.bays.includes(null)&&!anyExit(s,L)){s.mv++;w++}return w}
 
 // Einsteigen bis niemand mehr passt; volle Busse fahren sofort ab
 function settle(st,L,ev){
@@ -99,19 +191,19 @@ function settle(st,L,ev){
 function apply(s,id,L){
   const st=clone(s),ev=[],slot=st.bays.indexOf(null);
   if(slot<0||st.gone[id])return null;
-  st.gone[id]=1;st.bays[slot]=[id,0];settle(st,L,ev);
-  return {st,ev,slot};
+  st.gone[id]=1;st.bays[slot]=[id,0];settle(st,L,ev);st.mv++;
+  const wait=normalize(st,L);
+  return {st,ev,slot,wait};
 }
 const won=(s,L)=>s.qi>=Qof(s,L).length;
+const lost=(s,L)=>!won(s,L)&&!s.bays.includes(null);
 
-// Boni. Jede Funktion gibt {st,ev} zurück oder null, wenn sie gerade nichts bewirkt.
-// Kran: apply() prüft keinen Weg, der Bus wird also auch zugeparkt herausgehoben.
+// ---------- Boni (ohne Zug; geben {st,ev} oder null zurück) ----------
 function addBay(s,L){
   if(s.bays.length>=L.p.bays+MAXEXTRA)return null;
-  const st=clone(s);st.bays.push(null);return {st,ev:[]};
+  const st=clone(s);st.bays.push(null);normalize(st,L);return {st,ev:[]};
 }
-// Bus verschwindet samt seinen (noch nicht eingestiegenen) Fahrgästen.
-// Entfernt werden die vordersten Wartenden seiner Farbe.
+// Bus verschwindet samt seinen (noch nicht eingestiegenen) Fahrgästen: die vordersten seiner Farbe
 function removeBus(s,id,L){
   const st=clone(s),b=L.buses[id],bi=st.bays.findIndex(x=>x&&x[0]===id);
   let need;
@@ -120,68 +212,74 @@ function removeBus(s,id,L){
   else return null;
   const Q=Qof(s,L).slice();
   for(let j=st.qi;j<Q.length&&need>0;)if(Q[j]===b.color){Q.splice(j,1);need--}else j++;
-  st.q=Q;const ev=[];settle(st,L,ev);
+  st.q=Q;const ev=[];settle(st,L,ev);normalize(st,L);
   return {st,ev,bay:bi};
 }
 // Wartende (aus den nächsten "win"), die in geparkte Busse passen, rücken nach vorn
-function sortQueue(s,L,win=30){
+function sortQueue(s,L,win=60){
   const st=clone(s),Q=Qof(s,L),free={},head=[],rest=[];
   for(const x of st.bays)if(x){const b=L.buses[x[0]];free[b.color]=(free[b.color]||0)+b.cap-x[1]}
   for(let j=st.qi;j<Q.length;j++){const c=Q[j];if(j<st.qi+win&&free[c]>0){free[c]--;head.push(c)}else rest.push(c)}
   if(!head.length)return null;
-  st.q=Q.slice(0,st.qi).concat(head,rest);const ev=[];settle(st,L,ev);
+  st.q=Q.slice(0,st.qi).concat(head,rest);const ev=[];settle(st,L,ev);normalize(st,L);
   return {st,ev};
 }
-const lost=(s,L)=>!won(s,L)&&!s.bays.includes(null);
 
-// Lösungssuche: Es wird nur geparkt, was der nächste Fahrgast braucht.
-// Ziel ist ein Bus in der Farbe des nächsten Fahrgasts; vorher müssen alle
-// Busse in seinem Weg (rekursiv) heraus. Kandidaten sind die gerade freien
-// Busse dieser Wege. Gemerkte Zustände werden nicht doppelt untersucht.
+// ---------- Lösungssuche ----------
+// Schnellweg: Busse in umgekehrter Bau-Reihenfolge, sofern sie gerade fahren dürfen.
+// Sonst Tiefensuche: Ziel ist ein Bus in der Farbe des nächsten Fahrgasts samt allen Bussen
+// in seinem Weg; zusätzlich andere fahrbare Busse, damit Zeit vergehen kann.
 function solve(s0,L,budget=400000,ms=2500){
-  // Schnellweg: Busse in umgekehrter Bau-Reihenfolge ausparken. Ihr Weg ist dabei
-  // immer frei; es muss nur jeweils eine Bucht frei sein.
   {let s=s0;const path=[];
-   for(let i=L.buses.length-1;i>=0&&s.qi<Qof(s,L).length;i--){if(s.gone[i])continue;const r=apply(s,i,L);if(!r){s=null;break}s=r.st;path.push(i)}
+   for(let i=L.buses.length-1;i>=0&&s&&!won(s,L);i--){
+     if(s.gone[i])continue;
+     if(blockAt(L.buses[i],occOf(s,L),L,s).k>=0){s=null;break}
+     const r=apply(s,i,L);if(!r){s=null;break}s=r.st;path.push(i)}
    if(s&&won(s,L))return {path,exhausted:false}}
-  const t0=Date.now();
-  const Q=Qof(s0,L),N=Q.length,seen=new Set(),{cols,rows}=L.p;let nodes=0;
+  // Zweiter Schnellweg: Reihenfolge des zuletzt gefundenen Lösungswegs (L.sol)
+  if(L.sol){let s=s0;const path=[];
+   for(const i of L.sol){if(!s||won(s,L))break;if(s.gone[i])continue;
+     if(blockAt(L.buses[i],occOf(s,L),L,s).k>=0){s=null;break}
+     const r=apply(s,i,L);if(!r){s=null;break}s=r.st;path.push(i)}
+   if(s&&won(s,L))return {path,exhausted:false}}
+  const Q=Qof(s0,L),N=Q.length,seen=new Set(),{cols,rows}=L.p,t0=Date.now();let nodes=0;
   const paths=L.buses.map(b=>pathOf(b,cols,rows));
   function rec(s){
     if(s.qi>=N)return [];
     const free=s.bays.filter(x=>!x).length;
     if(!free||++nodes>budget||(nodes%2000===0&&Date.now()-t0>ms&&(nodes=budget+1)))return null;
-    const k=s.gone.join('')+'|'+s.qi+'|'+s.bays.join(';');
+    const k=s.gone.join('')+'|'+s.qi+'|'+s.mv+'|'+s.bays.join(';');
     if(seen.has(k))return null;seen.add(k);
     const occ=occOf(s,L),fc=Q[s.qi],targets=[];
-    // Wann wird eine Farbe (nach den schon geparkten freien Plätzen) wieder gebraucht?
-    const seats={},soon={};
+    const seats={},soon={},cnt={};
     for(const x of s.bays)if(x){const b=L.buses[x[0]];seats[b.color]=(seats[b.color]||0)+b.cap-x[1]}
-    const cnt={};for(let j=s.qi;j<N&&j<s.qi+80;j++){const c=Q[j];cnt[c]=(cnt[c]||0)+1;if(soon[c]===undefined&&cnt[c]>(seats[c]||0))soon[c]=j-s.qi}
-    const cost=v=>{const c=L.buses[v].color;return c===fc?0:1+(soon[c]===undefined?80:soon[c])/20};
+    for(let j=s.qi;j<N&&j<s.qi+200;j++){const c=Q[j];cnt[c]=(cnt[c]||0)+1;if(soon[c]===undefined&&cnt[c]>(seats[c]||0))soon[c]=j-s.qi}
+    const cost=v=>{const c=L.buses[v].color;return c===fc?0:1+(soon[c]===undefined?200:soon[c])/40};
+    const can=id=>blockAt(L.buses[id],occ,L,s).k<0;
     for(const b of L.buses){
       if(s.gone[b.id]||b.color!==fc)continue;
       const vis=new Set([b.id]),st=[b.id],ready=[];let other=0,w=0;
       while(st.length){const id=st.pop();let blocked=false;
         for(const [x,y] of paths[id]){const v=occ[y*cols+x];if(v>=0){blocked=true;if(!vis.has(v)){vis.add(v);st.push(v);if(L.buses[v].color!==fc)other++;w+=cost(v)}}}
-        if(!blocked)ready.push(id)}
+        if(!blocked&&can(id))ready.push(id)}
       if(other<free)targets.push([w,ready]);
     }
+    if(!targets.length)return null;
     targets.sort((a,b)=>a[0]-b[0]);
     const tried=new Set();
-    for(const [,ready] of targets){
-      ready.sort((a,b)=>cost(a)-cost(b));
-      for(const id of ready){
-        if(tried.has(id))continue;tried.add(id);
-        const r=rec(apply(s,id,L).st);
-        if(r){r.unshift(id);return r}
-      }
+    const tryId=id=>{if(tried.has(id))return null;tried.add(id);const r=rec(apply(s,id,L).st);if(r){r.unshift(id);return r}return null};
+    for(const [,ready] of targets){ready.sort((a,b)=>cost(a)-cost(b));for(const id of ready){const r=tryId(id);if(r)return r}}
+    // Zeit überbrücken: andere fahrbare Busse (nur nötig, wenn Elemente den Weg sperren)
+    if(L.obs.length||L.gates.length||L.river){
+      const rest=L.buses.filter(b=>!s.gone[b.id]&&!tried.has(b.id)&&can(b.id)).map(b=>b.id).sort((a,b)=>cost(a)-cost(b));
+      for(const id of rest){const r=tryId(id);if(r)return r}
     }
     return null;
   }
   const r=rec(s0);
+  if(r&&!s0.q)L.sol=r;
   return {path:r,exhausted:nodes>budget};
 }
 
-G.BP={LVER,D,LEVELS,NCOL,MAXEXTRA,params,generate,cellsOf,pathOf,horiz,Qof,fresh,clone,valid,occOf,blockAt,apply,won,lost,solve,addBay,removeBus,sortQueue};
+G.BP={generateSlow,LVER,D,LEVELS,NCOL,MAXEXTRA,TYPES,FIRST,features,params,generate,cellsOf,pathOf,horiz,Qof,fresh,clone,valid,occOf,blockAt,anyExit,apply,won,lost,solve,addBay,removeBus,sortQueue,obsActive,gateOpen,gateFor,ferryBank};
 })(typeof self!=='undefined'?self:globalThis);

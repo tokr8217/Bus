@@ -12,9 +12,36 @@ Werbefreies Parkplatz-Puzzle als Web-App fürs iPhone. Keine Werbung, kein Track
   automatisch und doppelt so schnell in die Buchten. Zum Sieg gibt es Konfetti und Feuerwerk.
 
 220 Level mit steigender Schwierigkeit: Der Parkplatz wächst von 6×8 bis 12×14 Feldern, bekommt Durchfahrten
-und abgeschnittene Ecken, bis etwa 50 Busse und 8 Farben. Jedes Level mit Endziffer 1 ab Level 21 ist leichter.
-Die Level werden mit festem Startwert erzeugt. Jeder Bus wird beim Bauen nur dort platziert, wo er freie Ausfahrt
-hat, deshalb ist jedes Level lösbar. Der Fortschritt wird im Browser gespeichert (localStorage).
+und abgeschnittene Ecken, bis etwa 35 Busse und 8 Farben. Jedes Level mit Endziffer 1 ab Level 21 ist leichter.
+
+### Bustypen
+
+| Typ | Felder | Plätze |
+|---|---|---|
+| Kleinbus | 2 | 8 |
+| Linienbus | 3 | 16 |
+| Gelenkbus (mit Faltenbalg) | 4 | 24 |
+| Doppeldecker (helles Dach) | 4 | 32 |
+
+Die Zahl auf dem Dach zeigt die Plätze. Fahrgäste steigen in Gruppen von bis zu 8 ein.
+
+### Spielelemente
+
+Jedes Element wird beim ersten Auftreten kurz erklärt. Ab Level 125 werden sie gemischt.
+
+- **Baustelle** (ab Level 25): Pylonen sperren Felder und verschwinden nach einer angezeigten Zahl von Zügen.
+- **Schranke** (ab Level 50): sperrt eine Ausfahrt am Rand und öffnet sich nur bei jedem x-ten Zug.
+- **Verdeckte Busse** (ab Level 75): zeigen Farbe und Platzzahl erst, wenn ihr Weg frei ist.
+- **Fluss mit Fähre** (ab Level 100): Die Fähre wechselt nach jedem Zug das Ufer. Wer über den Fluss muss,
+  kann nur losfahren, wenn die Fähre an seinem Ufer liegt.
+- Kann gerade kein Bus fahren, vergehen automatisch Wartezüge.
+
+### Lösbarkeit
+
+Jeder Bus wird beim Bauen nur dort platziert, wo er freie Ausfahrt hat. Ohne zeitabhängige Elemente ist jedes
+Level damit lösbar. Mit Elementen prüft die Lösungssuche jedes Level vorab. Welcher Bauversuch pro Level gültig
+ist, steht in der Tabelle `AT` in `logic.js`. Nach Änderungen an Levelbau oder Lösungssuche mit
+`node tools/attempts.js` neu berechnen. Der Fortschritt wird im Browser gespeichert (localStorage).
 
 ## Musik, Sound und Vibration
 

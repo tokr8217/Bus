@@ -45,20 +45,19 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 
 /* Haltestelle: geschwungene Warteschlange (Canvas) und Buchten */
 #stop{margin:0 10px;border-radius:18px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.35);position:relative;z-index:1;background:#cfc8b8}
-#snake{height:var(--sh,150px);background:repeating-linear-gradient(90deg,transparent 0 31px,rgba(0,0,0,.07) 31px 32px),repeating-linear-gradient(transparent 0 31px,rgba(0,0,0,.07) 31px 32px),linear-gradient(#d8d2c4,#c9c1b0);border-top:6px solid #4a6b55;box-shadow:inset 0 6px 8px -4px rgba(0,0,0,.35)}
+#snake{height:var(--sh,132px);background:repeating-linear-gradient(90deg,transparent 0 31px,rgba(0,0,0,.07) 31px 32px),repeating-linear-gradient(transparent 0 31px,rgba(0,0,0,.07) 31px 32px),linear-gradient(#d8d2c4,#c9c1b0);border-top:6px solid #4a6b55;box-shadow:inset 0 6px 8px -4px rgba(0,0,0,.35)}
 #qc{position:absolute;left:0;top:0;pointer-events:none;z-index:2}
 .sign{position:absolute;left:8px;width:24px;height:36px;z-index:1}
 #qn{position:absolute;right:8px;top:12px;font-weight:700;font-size:14px;background:var(--ink);color:#fff;border-radius:999px;padding:2px 10px;z-index:3}
 #bays{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:5px;padding:6px 8px 0;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M0 8l4-6 4 6 4-6 4 6' fill='none' stroke='%23f2c419' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x left bottom 3px,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"),#3f444d;box-shadow:inset 0 6px 10px rgba(0,0,0,.35)}
-.bay{height:92px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 0 15px;border-inline:2px solid rgba(255,255,255,.85);border-top:2px solid rgba(255,255,255,.85);border-bottom:0;border-radius:3px 3px 0 0;background:none}
+.bay{height:108px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 0 15px;border-inline:2px solid rgba(255,255,255,.85);border-top:2px solid rgba(255,255,255,.85);border-bottom:0;border-radius:3px 3px 0 0;background:none}
 button.bay{border-style:dashed;border-color:rgba(255,255,255,.45);cursor:pointer;justify-content:center;padding:0}
 button.bay span{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.3),rgba(255,255,255,.08));color:#9fe0b0;font-size:24px;font-weight:700;line-height:29px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
-.bb{width:22px;height:calc(var(--l) * 22px)}
-.bb svg{width:22px;height:100%;display:block}
+.bb{width:20px;height:calc(var(--l) * 20px)}
+.bb svg{width:20px;height:100%;display:block}
 .cnt{font-size:11px;font-weight:500;line-height:14px;color:#fff;background:rgba(0,0,0,.55);border-radius:99px;padding:0 5px;margin-top:2px}
-.seat{fill:rgba(0,0,0,.28);transition:fill .15s}
-.seat.on{fill:#fff}
+.fill{transition:width .12s}
 
 #intro{margin:8px 16px 0;font-size:14px;text-align:center;background:rgba(255,255,255,.88);box-shadow:0 3px 8px rgba(0,0,0,.25);border-radius:12px;padding:6px 10px}
 #lotwrap{position:relative;flex:1;min-height:0;overflow:hidden;
@@ -69,6 +68,15 @@ button.bay span{width:30px;height:30px;border-radius:50%;background:radial-gradi
 .bus[hidden]{display:none}
 .bus svg{width:100%;height:100%;display:block;pointer-events:none;overflow:visible}
 .bus.hint{z-index:2;animation:hint .7s ease-in-out infinite}
+#feat{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:1}
+#ferry{transition:transform .45s ease-in-out}
+.badge{font:700 11px Rubik,sans-serif}
+.card.info{text-align:left}
+.info h2{text-align:center}
+.info svg.big{display:block;margin:0 auto 10px;width:120px;height:80px}
+.info ul{margin:0 0 14px;padding-left:18px}
+.info li{margin:4px 0}
+.info .btn{display:block;margin:6px auto 0}
 @keyframes hint{50%{transform:scale(1.12);filter:drop-shadow(0 0 5px #fff6a0) drop-shadow(0 0 3px #ffd400)}}
 #grid.pick .bus svg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 2px #fff)}
 #bays.pick .bay:not(:empty):not(button){cursor:pointer;background:rgba(255,255,255,.22)}
@@ -154,8 +162,8 @@ button.bay span{width:30px;height:30px;border-radius:50%;background:radial-gradi
     <div id="bays"></div>
     <canvas id="qc" aria-hidden="true"></canvas>
   </section>
-  <p id="intro">Tippe einen Bus an: Er fährt in Pfeilrichtung los, wenn der Weg frei ist. Fahrgäste steigen nur in Busse ihrer Farbe.</p>
-  <div id="lotwrap"><div id="modebar" hidden><span id="modet"></span><button id="modeX">Abbrechen</button></div><div id="grid"><svg id="ground" aria-hidden="true"></svg></div></div>
+  <p id="intro">Tippe einen Bus an: Er fährt in Pfeilrichtung los, wenn der Weg frei ist. Fahrgäste steigen nur in Busse ihrer Farbe. Die Zahl auf dem Dach zeigt die Plätze.</p>
+  <div id="lotwrap"><div id="modebar" hidden><span id="modet"></span><button id="modeX">Abbrechen</button></div><div id="grid"><svg id="ground" aria-hidden="true"></svg><svg id="feat" aria-hidden="true"></svg></div></div>
   <nav id="tools" aria-label="Werkzeuge">
     <button id="undo"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Zurück<i class="price" id="pu"></i></button>
     <button id="hintb"><svg viewBox="0 0 24 24" fill="none" stroke="#23324a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="#fff6c9"/></svg>Hinweis<i class="price" id="ph"></i></button>
@@ -171,6 +179,7 @@ button.bay span{width:30px;height:30px;border-radius:50%;background:radial-gradi
 <div class="ov" id="ovLose" hidden><div class="card"><h2>Stau an der Haltestelle</h2><p>Alle Buchten sind belegt und kein Bus passt zum nächsten Fahrgast.</p><button class="btn" id="lundo">Zug zurücknehmen</button><button class="btn" id="lbonus">Bonus einsetzen</button><button class="btn alt" id="retry">Neu starten</button></div></div>
 <div class="ov" id="ovMenu" hidden><div class="card"><h2>Level wählen</h2><p id="lvsum"></p><div id="lv"></div><button class="btn alt" id="close">Schließen</button></div></div>
 <div class="ov" id="ovShop" hidden><div class="card shop"><h2>Boni</h2><p class="bal"><span id="scoin"></span><b id="sc">0</b> Münzen</p><div id="shopl"></div><p class="note">Ein eingesetzter Bonus zählt als Hilfe und kann einen Stern kosten. Münzen gibt es für jeden Sieg: 10 pro Stern, bei Wiederholung ein Drittel.</p><button class="btn alt" id="shopClose">Schließen</button></div></div>
+<div class="ov" id="ovInfo" hidden><div class="card info"><div id="infoB"></div><button class="btn" id="infoOk">Verstanden</button></div></div>
 <div class="ov" id="ovSet" hidden><div class="card set"><h2>Einstellungen</h2>
   <label class="srow" for="sMusic">Musik<input type="checkbox" class="tg" id="sMusic"></label>
   <label class="srow sub" for="sMv">Lautstärke<input type="range" id="sMv" min="0" max="100" step="5"></label>
@@ -221,34 +230,63 @@ const coinSVG='<svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle 
 <linearGradient id="curb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f0ea"/><stop offset="1" stop-color="#a9a597"/></linearGradient>
 <filter id="asph" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" result="n"/><feColorMatrix in="n" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .12 0" result="d"/><feComposite in="d" in2="SourceGraphic" operator="in" result="t"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge></filter>`;
  PAL.forEach((c,i)=>{d+=`<linearGradient id="rb${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(c,-.45)}"/><stop offset=".12" stop-color="${shade(c,-.1)}"/><stop offset=".38" stop-color="${shade(c,.32)}"/><stop offset=".5" stop-color="${shade(c,.12)}"/><stop offset=".85" stop-color="${shade(c,-.22)}"/><stop offset="1" stop-color="${shade(c,-.5)}"/></linearGradient>`});
+ d+=`<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6f8f"/><stop offset=".5" stop-color="#3f8fb2"/><stop offset="1" stop-color="#2a6282"/></linearGradient>
+<linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a2b"/><stop offset="1" stop-color="#5e3b18"/></linearGradient>
+<radialGradient id="cone" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffb066"/><stop offset=".6" stop-color="#f76707"/><stop offset="1" stop-color="#a33f00"/></radialGradient>
+<pattern id="stripe" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="8" fill="#f76707"/><rect x="4" width="4" height="8" fill="#fff"/></pattern>
+<pattern id="bar" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="5" fill="#e03131"/><rect y="5" width="10" height="5" fill="#fff"/></pattern>
+<pattern id="barh" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="5" height="10" fill="#e03131"/><rect x="5" width="5" height="10" fill="#fff"/></pattern>
+<pattern id="baro" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="5" fill="#2b8a3e"/><rect y="5" width="10" height="5" fill="#fff"/></pattern>
+<pattern id="baroh" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="5" height="10" fill="#2b8a3e"/><rect x="5" width="5" height="10" fill="#fff"/></pattern>`;
+d+=`<linearGradient id="rbH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b626b"/><stop offset=".38" stop-color="#c4cad1"/><stop offset="1" stop-color="#4b525b"/></linearGradient>`;
  $('defs').innerHTML=d;}
 // Bus von oben mit Lackverlauf, Fenstern, Klimaanlage; gezeichnet nach rechts fahrend und dann gedreht.
 // Der weiche Schatten besteht aus gestaffelten Flächen (schneller als ein Weichzeichner).
-function busSVG(L,dir,ci,cap,filled){
-  const c=PAL[ci],dk=shade(c,-.5),md=shade(c,-.2);
+// type: 0 Kleinbus, 1 Linienbus, 2 Gelenkbus (Gelenk in der Mitte), 3 Doppeldecker (Panorama-Oberdeck).
+// Mit cap (in den Buchten) zeigt das Dach einen Füllbalken statt Pfeil.
+function busSVG(L,dir,ci,cap,filled,type=0,hidden=false,label){
+  const c=hidden?'#9aa3ad':PAL[ci],gid=hidden?'rbH':'rb'+ci,dk=shade(c,-.5),md=shade(c,-.2),lt=shade(c,.3);
   const vb=BP.horiz({dir})?`0 0 ${L} 1`:`0 0 1 ${L}`;
   const tf={r:'',l:`rotate(180 ${L/2} .5)`,d:'translate(1 0) rotate(90)',u:`translate(0 ${L}) rotate(-90)`}[dir];
   let s='';
   for(const [o,e] of[[.06,.16],[.1,.12],[.14,.08]])s+=`<rect x="${.12-o/2}" y="${.2-o/2}" width="${L-.14+o}" height="${.78+o}" rx="${.2+o/2}" fill="#000" opacity="${e}"/>`;
-  for(const x of[.3,L-.72])s+=`<rect x="${x}" y=".04" width=".32" height=".14" rx=".05" fill="#0d0f12"/><rect x="${x}" y=".82" width=".32" height=".14" rx=".05" fill="#0d0f12"/>`;
+  const wheels=type===2?[.3,L/2-.5,L/2+.2,L-.72]:[.3,L-.72];
+  for(const x of wheels)s+=`<rect x="${x}" y=".04" width=".3" height=".14" rx=".05" fill="#0d0f12"/><rect x="${x}" y=".82" width=".3" height=".14" rx=".05" fill="#0d0f12"/>`;
   s+=`<rect x="${L-.4}" y="0" width=".07" height=".12" rx=".03" fill="${dk}"/><rect x="${L-.4}" y=".88" width=".07" height=".12" rx=".03" fill="${dk}"/>`+
-     `<rect x=".05" y=".1" width="${L-.1}" height=".8" rx=".18" fill="url(#rb${ci})" stroke="${dk}" stroke-width=".02"/>`+
+     `<rect x=".05" y=".1" width="${L-.1}" height=".8" rx=".18" fill="url(#${gid})" stroke="${dk}" stroke-width=".02"/>`+
      `<rect x=".24" y=".125" width="${L-.7}" height=".085" rx=".03" fill="url(#side)"/><rect x=".24" y=".79" width="${L-.7}" height=".085" rx=".03" fill="url(#side)"/>`;
   for(let x=.52;x<L-.5;x+=.28)s+=`<rect x="${x}" y=".12" width=".02" height=".095" fill="${md}"/><rect x="${x}" y=".785" width=".02" height=".095" fill="${md}"/>`;
-  const aw=Math.max(.5,L*.3),ax=L*.3;
-  if(!cap){
+  if(type===3){ // Doppeldecker: helles Dach mit Zierstreifen und Panoramafenster vorn oben
+    s+=`<rect x=".16" y=".24" width="${L-.5}" height=".52" rx=".1" fill="${lt}" opacity=".9"/>`+
+       `<path d="M.2 .3H${L-.42}M.2 .7H${L-.42}" stroke="#fff" stroke-width=".035" opacity=".85"/>`+
+       `<rect x="${L-.72}" y=".26" width=".32" height=".48" rx=".08" fill="url(#glass)" opacity=".95"/>`;
+  }
+  if(type===2){ // Gelenkbus: Faltenbalg in der Mitte
+    s+=`<rect x="${L/2-.13}" y=".11" width=".26" height=".78" fill="#23272e"/>`;
+    for(let i=1;i<4;i++)s+=`<line x1="${L/2-.13+i*.065}" y1=".13" x2="${L/2-.13+i*.065}" y2=".87" stroke="#4a515c" stroke-width=".02"/>`;
+  }
+  const aw=.5,acs=type===2?[.42,L/2+.25]:type===3?[]:L>=3?[L*.3]:[];
+  if(!cap)for(const ax of acs){
     s+=`<rect x="${ax}" y=".33" width="${aw}" height=".34" rx=".05" fill="url(#ac)" stroke="#8b949e" stroke-width=".015"/>`;
     for(let i=1;i<4;i++)s+=`<line x1="${ax+.06}" y1="${.33+i*.085}" x2="${ax+aw-.06}" y2="${.33+i*.085}" stroke="#9aa3ad" stroke-width=".012"/>`;
   }
-  s+=`<rect x=".22" y=".4" width=".16" height=".2" rx=".03" fill="${shade(c,-.15)}" stroke="${shade(c,-.35)}" stroke-width=".012"/>`+
-     `<path d="M.2 .25H${L-.45}" stroke="#fff" stroke-width=".025" stroke-linecap="round" opacity=".55"/>`+
+  s+=`<path d="M.2 .25H${L-.45}" stroke="#fff" stroke-width=".025" stroke-linecap="round" opacity=".5"/>`+
      `<path d="M${L-.36} .17h.13a.13.13 0 0 1 .13.13v.4a.13.13 0 0 1-.13.13h-.13z" fill="url(#glass)"/>`+
      `<circle cx="${L-.1}" cy=".2" r=".09" fill="url(#lamp)"/><circle cx="${L-.1}" cy=".8" r=".09" fill="url(#lamp)"/>`+
      `<circle cx=".08" cy=".22" r=".07" fill="url(#tail)"/><circle cx=".08" cy=".78" r=".07" fill="url(#tail)"/>`;
-  if(cap){const n=cap/2;let k=0;for(let i=0;i<n;i++){const x=.48+i*(L-1.05)/Math.max(n-1,1);for(const y of[.4,.6])s+=`<circle class="seat${k++<filled?' on':''}" cx="${x}" cy="${y}" r=".085" stroke="rgba(0,0,0,.35)" stroke-width=".015"/>`}}
-  else{const cx=ax+aw/2;s+=`<path d="M${cx-.18} .5h.26M${cx+.02} .4l.12.1-.12.1" fill="none" stroke="#2a3442" stroke-width=".06" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>`}
+  if(cap){ // Füllbalken
+    const x0=.25,w=L-.75,f=w*filled/cap;
+    s+=`<rect x="${x0}" y=".36" width="${w}" height=".28" rx=".07" fill="rgba(0,0,0,.45)"/><rect class="fill" data-w="${w}" x="${x0}" y=".36" width="${f}" height=".28" rx=".07" fill="#fff"/>`;
+  }else{
+    const ax=L-.78;
+    s+=`<circle cx="${ax}" cy=".5" r=".2" fill="rgba(255,255,255,.92)"/><path d="M${ax-.1} .5h.15M${ax-.01} .42l.09.08-.09.08" fill="none" stroke="#2a3442" stroke-width=".055" stroke-linecap="round" stroke-linejoin="round"/>`;
+    // Platzzahl auf dem Dach, in Fahrtrichtung lesbar gedreht
+    const t=hidden?'?':String(label),lx=type===2?L/2-.45:.5,rot={r:0,l:180,d:90,u:-90}[dir];
+    s+=`<g transform="translate(${lx} .5) rotate(${-rot})"><text x="0" y=".1" text-anchor="middle" font-size=".3" font-weight="800" font-family="Rubik,sans-serif" fill="#fff" stroke="rgba(0,0,0,.55)" stroke-width=".05" paint-order="stroke">${t}</text></g>`;
+  }
   return `<svg viewBox="${vb}" aria-hidden="true"><g transform="${tf}">${s}</g></svg>`;
 }
+const busOf=(b,cap,filled)=>busSVG(b.len,cap?'u':b.dir,b.color,cap,filled,b.type,!cap&&b.hidden&&!b.shown,b.cap);
 
 // ---------- Warteschlange als Schlangenlinie (Canvas) ----------
 const QV={qs:0,qt:0,q:[],walkers:[],segs:[],total:0,sp:12,W:0,H:0,run:0,last:0,front:{x:0,y:0},path:null};
@@ -307,7 +345,7 @@ function drawQ(now){
 }
 function qloop(now){
   const dt=Math.min(.05,(now-QV.last)/1000);QV.last=now;
-  if(QV.qs<QV.qt)QV.qs=Math.min(QV.qt,QV.qs+dt*14*SP);
+  if(QV.qs<QV.qt)QV.qs=Math.min(QV.qt,QV.qs+dt*Math.max(14,(QV.qt-QV.qs)*6)*SP);
   QV.walkers=QV.walkers.filter(w=>now-w.t0<w.dur);
   drawQ(now);
   if(QV.qs<QV.qt||QV.walkers.length)QV.run=requestAnimationFrame(qloop);else QV.run=0;
@@ -356,23 +394,41 @@ function load(n,from){
   const ok=!!from&&from.v===BP.LVER&&BP.valid(from.st,L);
   G={n,st:ok?BP.clone(from.st):BP.fresh(L),hist:ok&&Array.isArray(from.hist)?from.hist.filter(s=>BP.valid(s,L)):[],helps:ok?from.helps|0:0,over:false,auto:false,hk:null,hid:-1,cs:30,mode:null};
   save.last=n;
-  ['ovWin','ovLose','ovMenu','ovShop','ovSet'].forEach(id=>$(id).hidden=true);
+  ['ovWin','ovLose','ovMenu','ovShop','ovSet','ovInfo'].forEach(id=>$(id).hidden=true);
   $('title').textContent='Level '+n;
   $('intro').hidden=n>2;
   const gr=$('grid');gr.querySelectorAll('.bus').forEach(e=>e.remove());
   L.buses.forEach(b=>{const e=document.createElement('button');e.className='bus';
     e.setAttribute('aria-label',`Bus, ${b.cap} Plätze, fährt nach ${{r:'rechts',l:'links',u:'oben',d:'unten'}[b.dir]}`);
-    e.innerHTML=busSVG(b.len,b.dir,b.color);e.addEventListener('click',()=>tap(b));b.el=e;gr.appendChild(e)});
+    b.shown=false;e.innerHTML=busOf(b);e.addEventListener('click',()=>tap(b));b.el=e;gr.appendChild(e)});
   $('bays').innerHTML='';$('bays').dataset.k='';
   renderAll(true);layout();persist();
   if(BP.lost(G.st,L)){G.over=true;$('ovLose').hidden=false}
   else later(autoCheck,T(400));
+  explain();
+}
+// Kurze Erklärung beim ersten Auftreten von Bustypen und Spielelementen
+const INFO={
+  types:['Vier Bustypen',['Kleinbus: 8 Plätze','Linienbus: 16 Plätze','Gelenkbus (mit Faltenbalg): 24 Plätze','Doppeldecker (helles Dach): 32 Plätze','Die Zahl auf dem Dach zeigt die Plätze. Der Pfeil zeigt die Fahrtrichtung.']],
+  obs:['Neu: Baustelle',['Pylonen sperren Felder.','Die Zahl zeigt, nach wie vielen Zügen die Baustelle verschwindet.']],
+  gate:['Neu: Schranke',['Eine Schranke sperrt eine Ausfahrt am Rand.','Sie öffnet sich nur bei jedem x-ten Zug für einen Zug. Die Zahl zeigt, wie viele Züge es noch dauert.','Grünes Licht: Jetzt ist sie offen.']],
+  hidden:['Neu: verdeckte Busse',['Graue Busse mit Fragezeichen zeigen ihre Farbe und Platzzahl erst, wenn ihr Weg frei ist.']],
+  river:['Neu: Fluss mit Fähre',['Ein Fluss teilt den Parkplatz. Die Fähre wechselt nach jedem Zug das Ufer.','Ein Bus, der über den Fluss muss, kann nur losfahren, wenn die Fähre an seinem Ufer liegt.','Kann gerade kein Bus fahren, vergehen automatisch Wartezüge.']]};
+function explain(){
+  const has={types:true,obs:L.obs.length>0,gate:L.gates.length>0,hidden:L.buses.some(b=>b.hidden),river:!!L.river};
+  if(!save.seen||typeof save.seen!=='object')save.seen={};
+  const k=Object.keys(INFO).find(k=>has[k]&&!save.seen[k]);
+  if(!k)return;
+  save.seen[k]=1;store();
+  const [t,li]=INFO[k];
+  $('infoB').innerHTML=`<h2>${t}</h2><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  $('ovInfo').hidden=false;
 }
 
 function layout(){
   if(!G)return;
   buildSnake();
-  const w=$('lotwrap'),{cols,rows}=L.p,pad=14;
+  const w=$('lotwrap'),{cols,rows}=L.p,pad=24;
   const cs=Math.max(16,Math.min(44,Math.floor(Math.min((w.clientWidth-2*pad)/cols,(w.clientHeight-2*pad)/rows))));
   G.cs=cs;
   const g=$('grid'),gw=cols*cs,gh=rows*cs;
@@ -383,7 +439,12 @@ function layout(){
     r2+=`<rect x="${x*cs-1}" y="${y*cs-1}" width="${cs+2}" height="${cs+2}" rx="3"/>`;
   }
   const gs=$('ground');gs.setAttribute('width',gw);gs.setAttribute('height',gh);
-  gs.innerHTML=`<g fill="#3d424b" filter="url(#asph)">${r2}</g>`;
+  let river='';
+  if(L.river){const y=L.river.r0*cs,h=2*cs;
+    river=`<rect x="${-cs}" y="${y-3}" width="${gw+2*cs}" height="${h+6}" fill="#c9bfa5"/><rect x="${-cs}" y="${y}" width="${gw+2*cs}" height="${h}" fill="url(#water)"/>`;
+    for(let i=0;i<Math.ceil(gw/cs)+2;i++)river+=`<path d="M${i*cs-cs} ${y+h*.35}q${cs/4} -4 ${cs/2} 0t${cs/2} 0M${i*cs-cs*.5} ${y+h*.7}q${cs/4} -4 ${cs/2} 0t${cs/2} 0" stroke="#fff" stroke-opacity=".35" stroke-width="1.5" fill="none"/>`}
+  gs.innerHTML=river+`<g fill="#3d424b" filter="url(#asph)">${r2}</g>`;
+  $('feat').setAttribute('width',gw);$('feat').setAttribute('height',gh);renderFeat();
   L.buses.forEach(b=>{const h=BP.horiz(b);Object.assign(b.el.style,{left:b.c*cs+'px',top:b.r*cs+'px',width:(h?b.len:1)*cs+'px',height:(h?1:b.len)*cs+'px'})});
 }
 
@@ -397,6 +458,7 @@ function ensureBays(n){
 function renderAll(snap){
   const s=G.st;
   L.buses.forEach(b=>{b.el.hidden=!!s.gone[b.id]});
+  reveal();renderFeat();
   ensureBays(s.bays.length);
   s.bays.forEach((x,i)=>bayHTML(i,x));
   renderQueue(s.qi,snap);renderUI();
@@ -405,12 +467,48 @@ function bayHTML(i,x){
   const el=$('bay'+i);if(!el)return;
   if(!x){el.innerHTML='';return}
   const b=L.buses[x[0]];
-  el.innerHTML=`<div class="bb" style="--l:${b.len}">${busSVG(b.len,'u',b.color,b.cap,x[1])}</div><span class="cnt">${x[1]}/${b.cap}</span>`;
+  el.innerHTML=`<div class="bb" style="--l:${b.len}">${busOf(b,b.cap,x[1])}</div><span class="cnt">${x[1]}/${b.cap}</span>`;
 }
 function setSeats(i,x){
-  const el=$('bay'+i),b=L.buses[x[0]];
-  el.querySelectorAll('.seat').forEach((c,k)=>c.classList.toggle('on',k<x[1]));
+  const el=$('bay'+i),b=L.buses[x[0]],f=el.querySelector('.fill');
+  if(f)f.setAttribute('width',f.dataset.w*x[1]/b.cap);
   const t=el.querySelector('.cnt');if(t)t.textContent=x[1]+'/'+b.cap;
+}
+// Verdeckte Busse zeigen Farbe und Platzzahl, sobald kein anderer Bus mehr im Weg steht
+function reveal(){
+  const occ=BP.occOf(G.st,L);
+  for(const b of L.buses){
+    const sh=!b.hidden||G.st.gone[b.id]||BP.blockAt(b,occ,L).k<0;
+    if(b.hidden&&sh!==b.shown){b.shown=sh;b.el.innerHTML=busOf(b);b.el.setAttribute('aria-label',sh?`Bus, ${b.cap} Plätze`:'Verdeckter Bus')}
+  }
+}
+// Baustellen, Schranken und Fähre passend zum aktuellen Zugzähler zeichnen
+function renderFeat(){
+  const cs=G.cs,s=G.st,{cols,rows}=L.p;let h='';
+  const badge=(x,y,t,bg)=>`<g transform="translate(${x} ${y})"><circle r="9" fill="${bg}" stroke="#fff" stroke-width="1.5"/><text class="badge" y="4" text-anchor="middle" fill="#fff">${t}</text></g>`;
+  for(const o of L.obs){if(!BP.obsActive(o,s))continue;
+    for(const k of o.set){const x=(k%cols)*cs,y=Math.floor(k/cols)*cs;
+      h+=`<rect x="${x+2}" y="${y+2}" width="${cs-4}" height="${cs-4}" rx="4" fill="rgba(0,0,0,.25)"/>`+
+         `<path d="M${x+3} ${y+cs*.3}h${cs-6}M${x+3} ${y+cs*.7}h${cs-6}" stroke="url(#stripe)" stroke-width="${cs*.14}"/>`;
+      for(const [fx,fy] of[[.3,.3],[.7,.7]])h+=`<circle cx="${x+cs*fx}" cy="${y+cs*fy}" r="${cs*.16}" fill="url(#cone)"/><circle cx="${x+cs*fx}" cy="${y+cs*fy}" r="${cs*.07}" fill="#fff"/>`;}
+    h+=badge((o.x+o.w/2)*cs,(o.y+o.h/2)*cs,o.t-s.mv,'#e8590c');
+  }
+  for(const g of L.gates){
+    const open=BP.gateOpen(g,s),left=open?'':String(g.k-1-s.mv%g.k),v=g.side==='l'||g.side==='r';
+    const a=g.a*cs,len=(g.b-g.a+1)*cs,e=g.side==='r'?cols*cs+6:g.side==='d'?rows*cs+6:-6;
+    const bar=v?`<rect x="${e-4}" y="${a}" width="8" height="${len}" rx="3" fill="url(#bar${open?'o':''})"/>`:`<rect x="${a}" y="${e-4}" width="${len}" height="8" rx="3" fill="url(#bar${open?'o':''}h)"/>`;
+    const px=v?e:a-4,py=v?a-4:e;
+    h+=(open?`<g opacity=".35">${bar}</g>`:bar)+`<circle cx="${px}" cy="${py}" r="5" fill="${open?'#2fd36b':'#e03131'}" stroke="#fff" stroke-width="1.5"/>`;
+    if(!open)h+=badge(v?e:a+len/2,v?a+len/2:e,left,'#c92a2a');
+  }
+  if(L.river){const bank=BP.ferryBank(s),fx=Math.floor(cols/2)*cs-cs,fy=L.river.r0*cs;
+    h+=`<g id="ferry" style="transform:translateY(${bank?cs*.9:0}px)"><rect x="${fx}" y="${fy+cs*.06}" width="${cs*2}" height="${cs*1.04}" rx="${cs*.18}" fill="#000" opacity=".25" transform="translate(3 4)"/>`+
+       `<rect x="${fx}" y="${fy+cs*.06}" width="${cs*2}" height="${cs*1.04}" rx="${cs*.18}" fill="url(#hull)" stroke="#5a3d1e" stroke-width="1.5"/>`+
+       `<rect x="${fx+cs*.18}" y="${fy+cs*.22}" width="${cs*1.64}" height="${cs*.72}" rx="${cs*.08}" fill="#c9a36b"/>`+
+       `<path d="M${fx+cs*.18} ${fy+cs*.4}h${cs*1.64}M${fx+cs*.18} ${fy+cs*.58}h${cs*1.64}M${fx+cs*.18} ${fy+cs*.76}h${cs*1.64}" stroke="#a7834c" stroke-width="1"/></g>`;
+    h+=`<text class="badge" x="${fx+cs}" y="${fy+(bank?2*cs+14:-6)}" text-anchor="middle" fill="#fff" stroke="rgba(0,0,0,.6)" stroke-width="3" paint-order="stroke">Fähre</text>`;
+  }
+  $('feat').innerHTML=h;
 }
 const priceHTML=k=>save.coins>=PRICE[k]?`${PRICE[k]}${coinSVG}`:'−1★';
 function renderUI(){
@@ -435,13 +533,16 @@ function tap(b){
   if(!G)return;
   if(G.mode)return pick(b);
   if(G.over||G.auto||G.st.gone[b.id])return;
-  const occ=BP.occOf(G.st,L),bl=BP.blockAt(b,occ,L),[dx,dy]=BP.D[b.dir],cs=G.cs;
+  const occ=BP.occOf(G.st,L),bl=BP.blockAt(b,occ,L,G.st),[dx,dy]=BP.D[b.dir],cs=G.cs;
   if(bl.k>=0){
-    const d=(bl.k+.1)*cs,dur=T(110+bl.k*50),blk=L.buses[bl.id];
+    const d=(bl.k+.1)*cs,dur=T(110+bl.k*50),blk=bl.id!=null?L.buses[bl.id]:null;
     SND.sfx('bump');SND.haptic();
     b.el.getAnimations().forEach(a=>a.cancel());
     ani(b.el,[{transform:'none'},{transform:`translate(${dx*d}px,${dy*d}px)`,offset:.5},{transform:'none'}],{duration:dur*2,easing:'ease-in-out'});
-    setTimeout(()=>{if(!blk.el.hidden)ani(blk.el,[{transform:'none'},{transform:`translate(${dx*4}px,${dy*4}px)`},{transform:'none'}],{duration:T(180)})},dur);
+    if(blk)setTimeout(()=>{if(!blk.el.hidden)ani(blk.el,[{transform:'none'},{transform:`translate(${dx*4}px,${dy*4}px)`},{transform:'none'}],{duration:T(180)})},dur);
+    else if(bl.obs)toast(`Baustelle: noch ${bl.obs.t-G.st.mv} ${bl.obs.t-G.st.mv===1?'Zug':'Züge'}`);
+    else if(bl.ferry)toast('Die Fähre liegt am anderen Ufer. Nach dem nächsten Zug ist sie hier.');
+    else if(bl.gate){const n=bl.gate.k-1-G.st.mv%bl.gate.k;toast(`Schranke zu: öffnet in ${n} ${n===1?'Zug':'Zügen'}`)}
     return;
   }
   if(!G.st.bays.includes(null)){SND.sfx('bump');toast('Alle Haltebuchten sind belegt');return}
@@ -451,13 +552,14 @@ function tap(b){
 function drive(b,bl){
   finishAnim();SND.sfx('drive');
   const [dx,dy]=BP.D[b.dir],cs=G.cs,prev=G.st,r=BP.apply(prev,b.id,L),dist=(bl.len+b.len)*cs+260;
+  if(r.wait)later(()=>toast(r.wait===1?'Ein Wartezug: Gerade kann kein Bus fahren.':`${r.wait} Wartezüge: Gerade kann kein Bus fahren.`),T(500));
   commit(prev,r,{el:b.el,id:b.id,slot:r.slot,dur:T(Math.min(320+bl.len*40,700)),ease:'cubic-bezier(.5,0,.9,.6)',
     kf:[{transform:'none',opacity:1},{opacity:1,offset:.7},{transform:`translate(${dx*dist}px,${dy*dist}px)`,opacity:0}]});
 }
 
 // Übernimmt einen neuen Spielstand und zeigt ihn als Animation
 function commit(prev,r,intro){
-  G.hist.push(prev);G.st=r.st;G.hk=null;
+  G.hist.push(prev);G.st=r.st;G.hk=null;renderFeat();
   G.over=BP.won(G.st,L)||BP.lost(G.st,L);
   $('ovLose').hidden=true;
   persist();renderUI();
@@ -483,9 +585,13 @@ function play(prev,ev,intro){
     later(()=>{vb[i]=null;bayHTML(i,null)},T(380));t=T(500);
   }
   const q=Q();
-  for(const [k,i] of ev){
-    if(k==='b'){later(()=>{const j=vq;vq++;vb[i][1]++;renderQueue(vq);walker(q[j],j,i);setSeats(i,vb[i]);SND.sfx('board',vb[i][1])},t);t+=T(85)}
-    else{const t0=t+T(260);
+  // Fahrgäste steigen in Gruppen von bis zu 8 ein, damit große Busse zügig voll werden
+  for(let x=0;x<ev.length;){
+    const [k,i]=ev[x];
+    if(k==='b'){let c=0;while(x<ev.length&&ev[x][0]==='b'&&ev[x][1]===i&&c<8){c++;x++}
+      const cc=c;later(()=>{const j=vq;vq+=cc;vb[i][1]+=cc;renderQueue(vq);for(let w=0;w<Math.min(cc,3);w++)walker(q[j+w],j+w,i);setSeats(i,vb[i]);SND.sfx('board',Math.round(vb[i][1]/3))},t);t+=T(120);continue}
+    x++;
+    {const t0=t+T(260);
       later(()=>{const e=$('bay'+i).firstChild;SND.sfx('horn');if(e)ani(e,[{transform:'none',opacity:1},{transform:'translateY(-130%)',opacity:0}],{duration:T(320),easing:'ease-in',fill:'forwards'})},t0);
       later(()=>bayHTML(i,null),t0+T(330));t+=T(100)}
   }
@@ -506,9 +612,9 @@ function autoCheck(){
 }
 function autoStep(){
   const occ=BP.occOf(G.st,L);
-  const b=L.buses.find(b=>!G.st.gone[b.id]&&BP.blockAt(b,occ,L).k<0);
+  const b=L.buses.find(b=>!G.st.gone[b.id]&&BP.blockAt(b,occ,L,G.st).k<0);
   if(!b||!G.st.bays.includes(null)){G.auto=false;SP=1;return}
-  drive(b,BP.blockAt(b,occ,L));
+  drive(b,BP.blockAt(b,occ,L,G.st));
 }
 
 // ---------- Sieg ----------
@@ -570,6 +676,7 @@ function hint(){
   finishAnim();clearMode();
   const k=JSON.stringify(G.st);
   if(G.hk!==k){
+    if(!G.searching){G.searching=true;toast('Suche Hinweis …');setTimeout(()=>{hint();G.searching=false},40);return}
     const r=BP.solve(G.st,L);
     if(!r.path){
       toast(r.exhausted?'Gerade kein Tipp gefunden.':'Von hier geht es nicht mehr. Nimm Züge zurück oder setze einen Bonus ein.');
@@ -710,6 +817,7 @@ $('bays').addEventListener('click',e=>{
   const bay=e.target.closest('.bay');if(bay&&bay.id&&G&&G.mode==='remove')pickBay(+bay.id.slice(3));
 });
 $('setb').addEventListener('click',openSet);
+$('infoOk').addEventListener('click',()=>$('ovInfo').hidden=true);
 $('setClose').addEventListener('click',()=>$('ovSet').hidden=true);
 ['sMusic','sSfx','sVib','sMv','sSv'].forEach(id=>$(id).addEventListener('input',updSet));
 $('sVib').addEventListener('change',()=>{if(SET.vib)SND.haptic()});
