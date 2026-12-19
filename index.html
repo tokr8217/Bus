@@ -193,7 +193,7 @@ button.bay span{width:30px;height:30px;border-radius:50%;background:radial-gradi
 <script>
 {
 const BP=self.BP, SND=self.SND, N=BP.LEVELS, KEY='busparkplatz.v1';
-const PAL=['#ef4444','#2f80ed','#f6c90e','#22b07d','#8e5bd9','#ff8a1f','#ff6fb1','#17bfc4'];
+const PAL=['#ef4444','#2f80ed','#f6c90e','#3a9a1f','#8e5bd9','#ff8a1f','#ff6fb1','#5fd0ff'];
 const SKIN=['#f6d2b8','#e7b48e','#c68b61','#8a5a3c'],HAIR=['#3b2a20','#7a4f2a','#1f1f1f','#d8a84a'];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let SP=1;                                   // Tempo-Faktor: 2 beim automatischen Levelende
@@ -538,7 +538,7 @@ function tap(b){
     const d=(bl.k+.1)*cs,dur=T(110+bl.k*50),blk=bl.id!=null?L.buses[bl.id]:null;
     SND.sfx('bump');SND.haptic();
     b.el.getAnimations().forEach(a=>a.cancel());
-    ani(b.el,[{transform:'none'},{transform:`translate(${dx*d}px,${dy*d}px)`,offset:.5},{transform:'none'}],{duration:dur*2,easing:'ease-in-out'});
+    ani(b.el,[{transform:'none',easing:'cubic-bezier(.45,0,.6,1)'},{transform:`translate(${dx*d}px,${dy*d}px)`,offset:.55,easing:'cubic-bezier(.3,0,.3,1)'},{transform:`translate(${dx*d*.2}px,${dy*d*.2}px)`,offset:.85,easing:'ease-in-out'},{transform:'none'}],{duration:dur*2.2});
     if(blk)setTimeout(()=>{if(!blk.el.hidden)ani(blk.el,[{transform:'none'},{transform:`translate(${dx*4}px,${dy*4}px)`},{transform:'none'}],{duration:T(180)})},dur);
     else if(bl.obs)toast(`Baustelle: noch ${bl.obs.t-G.st.mv} ${bl.obs.t-G.st.mv===1?'Zug':'Züge'}`);
     else if(bl.ferry)toast('Die Fähre liegt am anderen Ufer. Nach dem nächsten Zug ist sie hier.');
@@ -553,7 +553,7 @@ function drive(b,bl){
   finishAnim();SND.sfx('drive');
   const [dx,dy]=BP.D[b.dir],cs=G.cs,prev=G.st,r=BP.apply(prev,b.id,L),dist=(bl.len+b.len)*cs+260;
   if(r.wait)later(()=>toast(r.wait===1?'Ein Wartezug: Gerade kann kein Bus fahren.':`${r.wait} Wartezüge: Gerade kann kein Bus fahren.`),T(500));
-  commit(prev,r,{el:b.el,id:b.id,slot:r.slot,dur:T(Math.min(320+bl.len*40,700)),ease:'cubic-bezier(.5,0,.9,.6)',
+  commit(prev,r,{el:b.el,id:b.id,slot:r.slot,dur:T(Math.min(480+bl.len*45,850)),ease:'cubic-bezier(.55,0,.85,.45)',
     kf:[{transform:'none',opacity:1},{opacity:1,offset:.7},{transform:`translate(${dx*dist}px,${dy*dist}px)`,opacity:0}]});
 }
 
@@ -576,7 +576,7 @@ function play(prev,ev,intro){
     ani(intro.el,intro.kf,{duration:intro.dur,easing:intro.ease||'ease-in',fill:'forwards'});
     later(()=>{intro.el.hidden=true;
       if(intro.slot!=null){vb[intro.slot]=[intro.id,0];bayHTML(intro.slot,vb[intro.slot]);const e=$('bay'+intro.slot).firstChild;
-        if(e)ani(e,[{transform:'translateY(70%)',opacity:0},{transform:'none',opacity:1}],{duration:T(260),easing:'ease-out'})}},intro.dur);
+        if(e)ani(e,[{transform:'translateY(115%)',opacity:0},{transform:'translateY(40%)',opacity:1,offset:.35},{transform:'none'}],{duration:T(520),easing:'cubic-bezier(.15,.7,.25,1)'})}},intro.dur);
     t=intro.dur+T(240);
   }
   if(intro&&intro.bay!=null&&intro.bay>=0){
@@ -592,10 +592,10 @@ function play(prev,ev,intro){
       const cc=c;later(()=>{const j=vq;vq+=cc;vb[i][1]+=cc;renderQueue(vq);for(let w=0;w<Math.min(cc,3);w++)walker(q[j+w],j+w,i);setSeats(i,vb[i]);SND.sfx('board',Math.round(vb[i][1]/3))},t);t+=T(120);continue}
     x++;
     {const t0=t+T(260);
-      later(()=>{const e=$('bay'+i).firstChild;SND.sfx('horn');if(e)ani(e,[{transform:'none',opacity:1},{transform:'translateY(-130%)',opacity:0}],{duration:T(320),easing:'ease-in',fill:'forwards'})},t0);
-      later(()=>bayHTML(i,null),t0+T(330));t+=T(100)}
+      later(()=>{const e=$('bay'+i).firstChild;SND.sfx('horn');if(e)ani(e,[{transform:'none',opacity:1},{transform:'translateY(-150%)',opacity:0}],{duration:T(520),easing:'cubic-bezier(.6,0,.9,.5)',fill:'forwards'})},t0);
+      later(()=>bayHTML(i,null),t0+T(530));t+=T(100)}
   }
-  later(()=>{finishAnim();endCheck()},t+T(520));
+  later(()=>{finishAnim();endCheck()},t+T(820));
 }
 
 function endCheck(){
