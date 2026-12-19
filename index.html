@@ -1170,20 +1170,57 @@ function undo(){
   $('ovLose').hidden=true;renderAll(true);persist();
   if(BP.lost(G.st,L)){G.over=true;$('ovLose').hidden=false}
 }
+// ---------- Lösungssuche im Hintergrund-Thread (Web Worker) ----------
+// Der Löser läuft auf einem eigenen Kern, die Oberfläche bleibt flüssig.
+// Geht der Worker nicht (z. B. Sandbox ohne Worker), rechnet der Hauptthread wie bisher.
+const SV={w:null,id:0,p:new Map(),lvl:null};
+function solverWorker(){
+  if(SV.w!==null)return SV.w;
+  try{
+    const url=new URL('logic.js',document.baseURI).href;
+    const src=`try{importScripts(${JSON.stringify(url)})}catch(e){postMessage({fail:1})}
+let L=null;onmessage=e=>{const d=e.data;if(d.t==='L'){L=d.L;return}
+  let r;try{r=BP.solve(d.st,L)}catch(err){r={path:null,err:1}}
+  postMessage({id:d.id,path:r.path||null,exhausted:!!r.exhausted,err:r.err})}`;
+    const w=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
+    w.onmessage=e=>{const d=e.data;if(d.fail){killWorker();return}const f=SV.p.get(d.id);if(f){SV.p.delete(d.id);f(d.err?null:d)}};
+    w.onerror=e=>{e.preventDefault&&e.preventDefault();killWorker()};
+    SV.w=w;
+  }catch(e){SV.w=false}
+  return SV.w;
+}
+function killWorker(){try{SV.w&&SV.w.terminate()}catch(e){}SV.w=false;const ps=[...SV.p.values()];SV.p.clear();ps.forEach(f=>f(null))}
+// Level ohne DOM-Bezüge, damit es in den Worker kopiert werden kann
+const plainLevel=Lv=>({...Lv,buses:Lv.buses.map(({el,shown,...b})=>b)});
+function solveAsync(st,Lv){
+  const sync=()=>new Promise(r=>setTimeout(()=>r(BP.solve(st,Lv)),30));
+  const w=solverWorker();if(!w)return sync();
+  return new Promise(res=>{
+    try{if(SV.lvl!==Lv){w.postMessage({t:'L',L:plainLevel(Lv)});SV.lvl=Lv}
+      const id=++SV.id;SV.p.set(id,d=>d?res(d):sync().then(res));w.postMessage({t:'S',id,st})}
+    catch(e){killWorker();sync().then(res)}
+  });
+}
 function hint(){
   if(busy()||G.over)return;
   finishAnim();clearMode();
   const k=JSON.stringify(G.st);
-  if(G.hk!==k){
-    if(!G.searching){G.searching=true;toast('Suche Hinweis …');setTimeout(()=>{hint();G.searching=false},40);return}
-    const r=BP.solve(G.st,L);
+  if(G.hk===k)return showHint();
+  if(G.searching)return;
+  const g0=G,L0=L;g0.searching=true;toast('Suche Hinweis …');
+  solveAsync(BP.clone(G.st),L).then(r=>{
+    g0.searching=false;
+    // Inzwischen weitergespielt oder Level gewechselt: Ergebnis verwerfen
+    if(G!==g0||L!==L0||JSON.stringify(G.st)!==k||G.over)return;
     if(!r.path){
       toast(r.exhausted?'Gerade kein Tipp gefunden.':'Von hier geht es nicht mehr. Nimm Züge zurück oder setze einen Bonus ein.');
       if(G.hist.length)ani($('undo'),[{transform:'none'},{transform:'scale(1.12)'},{transform:'none'}],{duration:T(450),iterations:2});
       return;
     }
-    pay('hint');G.hk=k;G.hid=r.path[0];persist();renderUI();
-  }
+    pay('hint');G.hk=k;G.hid=r.path[0];persist();renderUI();showHint();
+  });
+}
+function showHint(){
   SND.sfx('hint');
   if(G.hid==='S'){const b=$('swb');b.classList.remove('hint');void b.offsetWidth;b.classList.add('hint');clearTimeout(G.ht);G.ht=setTimeout(()=>b.classList.remove('hint'),3200);return}
   const el=L.buses[G.hid].el;
@@ -1679,7 +1716,7 @@ addEventListener('keydown',e=>{SND.unlock();if(e.target.closest&&e.target.closes
 // Größenänderungen (z. B. Safari-Adressleiste) bündeln und nur bei echter Änderung neu aufbauen
 let roT=0,roK='';const ro=new ResizeObserver(()=>{clearTimeout(roT);roT=setTimeout(()=>{const k=[$('lotwrap').clientWidth,$('lotwrap').clientHeight,$('stop').clientWidth,$('stop').clientHeight].join();if(!G||k===roK)return;roK=k;layout();renderQueue(vOf(G.st),true)},120)});ro.observe($('lotwrap'));ro.observe($('stop'));
 
-window.__bp={evState,chState,checkAch,buyDeco,giveLivery,get G(){return G},get L(){return L},get save(){return save},load,tap,undo,hint,savePoint,loadPoint,buy,useBonus,pickBay,plusBay};
+window.__bp={SV,solveAsync,evState,chState,checkAch,buyDeco,giveLivery,get G(){return G},get L(){return L},get save(){return save},load,tap,undo,hint,savePoint,loadPoint,buy,useBonus,pickBay,plusBay};
 
 function start(){
   if(!$('mdefs')){const d=document.createElement('div');d.id='mdefs';d.innerHTML=W.mapDefs();document.body.appendChild(d)}

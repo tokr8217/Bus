@@ -89,6 +89,10 @@ Event- und Challenge-Level zählen nicht für den Inselfortschritt. Speichern un
 - **Kulisse:** Am Parkplatz ziehen Wolkenschatten und Vögel vorbei. Je nach Insel kommen Schmetterlinge, Schnee, fallendes Laub, Asche oder Glühwürmchen dazu.
 - **Bewegung reduzieren:** Ist die iPhone-Einstellung „Bewegung reduzieren“ aktiv, entfallen diese Animationen.
 
+## Technik: Hintergrund-Thread für Hinweise
+
+Der Hinweis-Löser läuft in einem eigenen Hintergrund-Thread (Web Worker), also auf einem anderen CPU-Kern. Die Oberfläche bleibt beim Suchen flüssig. Hat man inzwischen weitergespielt, wird das Ergebnis verworfen. Erlaubt die Umgebung keinen Worker, rechnet das Spiel wie bisher im Hauptthread.
+
 ## Musik, Sound und Vibration
 
 `audio.js` erzeugt eine eigene Chiptune-Melodie und alle Soundeffekte per Web Audio, ohne Audiodateien.
